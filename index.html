@@ -183,6 +183,7 @@ details > summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;al
 .badge{display:inline-block;font-size:.72em;font-weight:700;padding:1px 6px;border-radius:6px;vertical-align:middle} .badge.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
 
 .shline{display:flex;gap:6px;align-items:stretch;margin:0 0 8px}.shline .shrow{flex:1;margin:0}.shro{display:flex;align-items:center;gap:4px;margin:0;padding:0 10px;white-space:nowrap}
+input[readonly]{opacity:.7;cursor:default}
 </style>
 </head>
 <body>
@@ -1275,6 +1276,9 @@ function fixState(o){
   Object.keys(o.scores).forEach(function(k){ var sc = o.scores[k]; if(!sc || typeof sc !== "object") delete o.scores[k]; });
   o.match = Object.assign(d.match, o.match || {});
   o.device = Object.assign(d.device, o.device || {});
+  /* the old "Your name" box (S.device.officer) is gone: outside an RO role it moves into an empty phone name once, then is dropped.
+     On an RO phone with a role it keeps holding the role name (set by roApplyRole). Saved score stamps are untouched. */
+  if(!(o.role === "ro" && o.device.roId) && o.device.officer !== undefined){ var of = String(o.device.officer || "").trim(); if(of && !String(o.device.name || "").trim()) o.device.name = of.slice(0, 60); delete o.device.officer; }
   o.stages = (o.stages || []).map(function(st){ var n = normalizeStage(st); n.no = st.no || 0; return n; });
   renumber(o);
   return o;
@@ -1883,7 +1887,8 @@ function applyStagePack(p, force, asMain){
   if(asMain){ S.role = "main"; S.ro = null; delete S.device.roId; }
   else {
     S.role = "ro";
-    S.ro = { assigned: p.assigned || p.stages.map(function(s){ return s.id; }), main: p.from ? p.from.name : "", packId: p.packId, at: nowISO() };
+    var prevBy = S.ro && S.ro.by; S.ro = { assigned: p.assigned || p.stages.map(function(s){ return s.id; }), main: p.from ? p.from.name : "", packId: p.packId, at: nowISO() };
+    if(p.forRo) S.ro.by = String(p.forRo).trim().slice(0, 60); else if(prevBy && !p.forDevice) S.ro.by = prevBy;   /* live-room pack refreshes keep it */
   }
   if(!S.device.name && p.forDevice) S.device.name = p.forDevice;
   saveState(); return { ok: true, stages: p.stages.length, shooters: p.shooters.length };
@@ -2147,8 +2152,8 @@ function renderConfirm(){
   if(res.lines.length) h += '</div>';
   res.warnings.forEach(function(w){ h += '<div class="msg warn">' + esc(w) + '</div>'; });
   if(U.editing) h += '<label for="editNote">Reason for the change (audit note, required)</label><input id="editNote" value="' + esc(U.note) + '" placeholder="e.g. hit recount with shooter">';
-  h += '<label class="agree' + (U.agree ? " on" : "") + '" id="agreeBox"><input type="checkbox" id="agree"' + (U.agree ? " checked" : "") + '> Shooter agrees with this score</label>';
-  h += '<label>Shooter’s signature (optional)</label><canvas class="sigpad" id="sigpad"></canvas><div class="row" style="justify-content:flex-end;margin-top:4px"><button type="button" class="slim" data-act="sigclear">Clear signature</button></div>';
+  h += '<label class="agree' + (U.agree ? " on" : "") + '" id="agreeBox"><input type="checkbox" id="agree"' + (U.agree ? " checked" : "") + '> Shooter agrees with this score <span class="small muted">(this tick is the sign-off)</span></label>';
+  h += '<label>Shooter’s signature <span class="small muted">– optional, not needed: the tick above is the agreement</span></label><canvas class="sigpad" id="sigpad"></canvas><div class="row" style="justify-content:flex-end;margin-top:4px"><button type="button" class="slim" data-act="sigclear">Clear signature</button></div>';
   h += '<div class="livebar"><div class="live"><span class="small">' + esc(shName(sh)) + '</span><b>' + esc(scoreText(st, res)) + '</b></div><button type="button" data-act="save" id="btnSave">Save ✓</button></div>';
   view().innerHTML = h;
   $("agree").onchange = function(){ U.agree = this.checked; $("agreeBox").classList.toggle("on", U.agree); };
@@ -2208,7 +2213,7 @@ function renderResults(){
     else if(!sr.groups.length) h += '<div class="msg info">No scores on this stage yet.</div>';
     sr.groups.forEach(function(g){ h += stageTable(sr, g); });
   }
-  h += '<div class="grid2" style="margin-top:12px"><button type="button" data-act="csv">Export CSV</button><button type="button" data-act="backup">Full match backup (JSON)</button></div><p class="small muted" style="margin-top:8px">Print the results pack and score sheets from the score sheet archive after publishing.</p>';
+  h += '<button type="button" class="wide" style="margin-top:12px" data-act="csv">Export results CSV</button><p class="small muted" style="margin-top:8px">Print the results pack and score sheets from the score sheet archive after publishing.</p>';
   view().innerHTML = h;
   if(typeof archiveBind === "function") archiveBind();
 }
@@ -2232,7 +2237,7 @@ function byLine(sc){ var b = scoredByOf(sc); return b.name ? '<br><span class="s
 function hitLine(x){ if(!x || x.noCounts || x.model === "lr" || x.model === "qs") return ""; return '<br><span class="small muted">HZ ' + x.hz + ' · PZI ' + x.pz1 + ' · PZII ' + x.pz2 + ' · Miss ' + x.miss + (x.standing ? ' · Steel standing ' + x.standing : "") + (x.ns ? ' · NS ' + x.ns : "") + (x.pen ? ' · Pen ' + x.pen : "") + '</span>'; }
 function renderShooters(){
   var h = '<h2>Shooters (' + S.shooters.length + ')</h2>';
-  if(S.role !== "ro") h += '<div class="grid2"><button type="button" class="primary" data-act="addsh">+ Add shooter</button><button type="button" data-act="import">Import CSV…</button></div><p class="small muted">CSV: a PractiScore registration export or the club roster (First/Last name, Member #, Division or class, Squad, Category/Age, Email).</p>';
+  if(S.role !== "ro") h += '<div class="grid2"><button type="button" class="primary" data-act="addsh">+ Add shooter</button><button type="button" data-act="importcsv">Import CSV…</button></div><p class="small muted">CSV: a PractiScore registration export or the club roster (First/Last name, Member #, Division or class, Squad, Category/Age, Email).</p>';
   else h += '<div class="msg info">Shooters come from the main phone’s stage pack.</div>';
   if(S.role !== "ro" && S.shooters.length) h += SEL ? '<div class="msg info">Tap shooters to select (' + Object.keys(SEL.ids).length + ' selected).</div><div class="grid2"><button type="button" data-act="selcancel">Done</button><button type="button" class="primary" data-act="selmove">Move to squad…</button></div>'
     : '<div class="grid2" style="margin-top:8px"><button type="button" data-act="splitsq">Split squads…</button><button type="button" data-act="selmode">Move shooters…</button></div>' + (SPLIT_UNDO ? '<button type="button" class="wide" style="margin-top:6px" data-act="splitundo">Undo: ' + esc(SPLIT_UNDO.note) + '</button>' : "");
@@ -2333,9 +2338,8 @@ function editShooter(id){
   var gradeH = showGrade ? '<label for="fGrade">Class</label><select id="fGrade"><option value="">– none –</option>' + grades.map(function(c){ return '<option value="' + esc(c) + '"' + (sh.grade === c ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select>' : "";
   o.innerHTML = '<h2>' + (id ? "Edit shooter" : "Add shooter") + '</h2><div class="grid2"><div><label>First name</label><input id="fFirst" value="' + esc(sh.first) + '" autocomplete="off"></div><div><label>Last name</label><input id="fLast" value="' + esc(sh.last) + '" autocomplete="off"></div></div>' +
     discH +
-    '<div class="grid2"><div><label>Squad</label><input id="fSquad" value="' + esc(sh.squad) + '"></div><div><label>Shooter no.</label><input id="fNo" inputmode="numeric" value="' + (sh.no || "") + '"></div></div>' +
-    (id && !ro ? '<div class="small muted" style="margin-top:6px">Move to squad:</div><div id="fQuick">' + squadNames().filter(function(x){ return x !== (sh.squad || ""); }).map(function(x){ return '<button type="button" class="chip" style="font-size:1em;padding:8px 14px" data-qsq="' + esc(x) + '">' + (x ? esc(x) : "No squad") + '</button>'; }).join("") + '<button type="button" class="chip" style="font-size:1em;padding:8px 14px" data-qsq="__new">New…</button></div>' : "") +
-    '<div class="grid2"><div><label>Member no.</label><input id="fMember" value="' + esc(sh.member) + '"></div><div>' + catH + '</div></div>' +
+    '<div class="grid2"><div><label for="fSquad">Squad</label><input id="fSquad" list="fSquadList" autocomplete="off" value="' + esc(sh.squad) + '"><datalist id="fSquadList">' + squadNames().filter(Boolean).map(function(x){ return '<option value="' + esc(x) + '">'; }).join("") + '</datalist></div><div><label for="fNo">Shooter no. (start / bib)</label><input id="fNo" inputmode="numeric" value="' + (sh.no || "") + '"></div></div>' +
+    '<div class="grid2"><div><label for="fMember">Club member no.</label><input id="fMember" value="' + esc(sh.member) + '"></div><div>' + catH + '</div></div>' +
     gradeH +
     '<label>Email (optional)</label><input id="fEmail" type="email" value="' + esc(sh.email) + '">' +
     '<label class="chk" style="margin-top:8px"><input type="checkbox" id="fVisitor"' + (sh.visitor ? " checked" : "") + '> Visitor (not a club member)</label>' +
@@ -2355,16 +2359,18 @@ function editShooter(id){
     if(!n.first && !n.last){ alertMsg("Enter a name."); return; }
     var same = S.shooters.filter(function(s){ return s.id !== id && nameKey(s) === nameKey(n); });
     var commit = function(){
+      var sqTo = n.squad, sqMoved = id && (sh.squad || "") !== sqTo;
+      if(sqMoved) delete n.squad;
       if(id) Object.assign(sh, n); else { n.id = sid(); if(!n.no) n.no = S.shooters.reduce(function(m, s){ return Math.max(m, s.no || 0); }, 0) + 1; S.shooters.push(n); }
       if(same.length){ var me = id ? sh : n; me.dupTag = dupTagOf(me); same.forEach(function(s){ if(!s.dupTag) s.dupTag = dupTagOf(s); }); }
-      saveState(); o.hidden = true; render(); toast(id ? "Shooter updated" : "Shooter added: " + shName(n));
+      if(sqMoved){ var mv = {}; mv[id] = sqTo; moveShooters(mv, shName(sh) + " → squad " + (sqTo || "none")); }
+      saveState(); o.hidden = true; render();
+      if(sqMoved){ var ns = Object.keys(S.scores).filter(function(k){ return S.scores[k].shooter === id; }).length; toast("Shooter updated – moved to squad " + (sqTo || "none") + (ns ? " (their " + ns + " score(s) stay with them)" : ""), undoSquads); }
+      else toast(id ? "Shooter updated" : "Shooter added: " + shName(n));
     };
     if(!same.length) return commit();
     ask("Duplicate name: " + same.map(function(s){ return "“" + (s.first + " " + s.last).trim() + "” (" + dupTagOf(s) + ")"; }).join(", ") + " is already on the list.\nKeep both as separate shooters? They are told apart by member no. (or shooter no.) and keep their own scores.", { ok: "Keep both", cancel: "Don't save" }).then(function(ok){ if(ok) commit(); });
   };
-  Array.prototype.forEach.call(o.querySelectorAll("[data-qsq]"), function(b){ b.onclick = function(e){ e.stopPropagation(); var v = b.dataset.qsq;
-    var go = function(to){ if(to == null) return; to = to.trim(); var n = Object.keys(S.scores).filter(function(k){ return S.scores[k].shooter === id; }).length; o.hidden = true; var m = {}; m[id] = to; moveShooters(m, shName(sh) + " → squad " + (to || "none")); if(n) toast(shName(sh) + " moved to squad " + (to || "none") + " – their " + n + " score(s) stay with them", undoSquads); };
-    if(v === "__new") askSquad("Move " + shName(sh) + " to which squad?", sh.squad).then(go); else go(v); }; });
   var del = $("fDel"); if(del) del.onclick = function(){
     var n = Object.keys(S.scores).filter(function(k){ return S.scores[k].shooter === id; }).length;
     ask(n ? shName(sh) + " has " + n + " score(s). Delete the shooter and those scores?" : "Delete " + shName(sh) + "?", { ok: "Delete", okClass: "danger" }).then(function(ok){
@@ -2377,27 +2383,27 @@ function editShooter(id){
 function renderMatch(){
   var ro = S.role === "ro", h = '<h2>Match</h2>' + dpBanner();
   h += '<div class="card"><h3>Match</h3>' + (ro ? '<div><b>' + esc(S.match.name) + '</b><br>' + esc(S.match.date) + ' · ' + esc(S.match.venue) + '</div>' :
-    '<label>Name</label><input id="mName" value="' + esc(S.match.name) + '"><div class="grid2"><div><label>Date</label><input id="mDate" type="date" value="' + esc(S.match.date) + '"></div><div><label>Match Director</label><input id="mMd" value="' + esc(S.match.md) + '"></div></div><label>Venue</label><input id="mVenue" value="' + esc(S.match.venue) + '"><div class="grid2"><div><label>Scorer(s)</label><input id="mScorer" value="' + esc(S.match.scorer || "") + '" placeholder="names only"></div><div><label>Venue short name</label><input id="mVenueTag" value="' + esc(S.match.venueTag || "") + '" placeholder="e.g. SWPC"></div></div>') + '</div>';
+    '<label>Name</label><input id="mName" value="' + esc(S.match.name) + '"><div class="grid2"><div><label>Date</label><input id="mDate" type="date" value="' + esc(S.match.date) + '"></div><div><label>Match Director</label><input id="mMd" value="' + esc(S.match.md) + '"></div></div><label>Venue</label><input id="mVenue" value="' + esc(S.match.venue) + '"><div class="grid2"><div><label for="mScorer">Scorer(s) on the results pack</label><input id="mScorer" value="' + esc(S.match.scorer || "") + '" placeholder="blank = names on the scores"></div><div><label>Venue short name</label><input id="mVenueTag" value="' + esc(S.match.venueTag || "") + '" placeholder="e.g. SWPC"></div></div>') + '</div>';
   h += notesCard();
-  h += '<div class="card"><h3>This phone</h3><label>Phone name (shown on packs and scores)</label><input id="devName" value="' + esc(S.device.name) + '" placeholder="e.g. Main, RO Stage 2"><div class="small muted" style="margin-top:6px">Scoring model: <b>' + esc(matchModel() || "–") + '</b>' + (isMultiGun() ? " · multi-gun (open rankings)" : "") + '<br>Role: <b>' + (ro ? "RO phone" : "Main phone") + '</b>' + (ro && S.ro ? " – stages " + S.stages.filter(function(s){ return S.ro.assigned.indexOf(s.id) >= 0; }).map(function(s){ return s.no; }).join(", ") + (S.ro.main ? ", from " + esc(S.ro.main) : "") : "") + '</div>' + (ro ? '<button type="button" class="wide" style="margin-top:8px" data-act="makemain">Make this the main phone…</button>' : "") + '</div>';
+  h += '<div class="card"><h3>This phone</h3><label for="devName">Phone name</label><input id="devName" value="' + esc(S.device.name) + '" placeholder="e.g. Main – Gideon"><p class="small muted" style="margin:4px 0 0">Shown on packs, in the live room and on every score. It is also the “Scored by” name when nobody is signed in (RO login or match director) – so include your name, e.g. “Main – Gideon”.</p><div class="small" id="stampAs" style="margin-top:6px">Scores entered here are stamped: <b>' + esc(officerName() || "–") + '</b> <span class="muted">(' + esc(officerSource()) + ')</span></div><div class="small muted" style="margin-top:6px">Scoring model: <b>' + esc(matchModel() || "–") + '</b>' + (isMultiGun() ? " · multi-gun (open rankings)" : "") + '<br>Role: <b>' + (ro ? "RO phone" : "Main phone") + '</b>' + (ro && S.ro ? " – stages " + S.stages.filter(function(s){ return S.ro.assigned.indexOf(s.id) >= 0; }).map(function(s){ return s.no; }).join(", ") + (S.ro.main ? ", from " + esc(S.ro.main) : "") : "") + '</div>' + (ro && !SYNC.on ? '<button type="button" class="wide" style="margin-top:8px" data-act="makemain">Make this the main phone…</button>' : "") + '</div>';
   h += '<div class="card"><h3>Import</h3><button type="button" class="primary wide" data-act="import">Import a file…</button><p class="small muted">Stage Designer match or stage file (any version), shooters CSV, a stage pack, a scores pack or a backup – the type is detected.</p><button type="button" class="wide" data-act="scan">Scan QR codes…</button></div>';
   if(!ro){
-    h += '<div class="card"><h3>Stages (' + S.stages.length + ')</h3>' + (S.stages.length ? '<ul class="list-plain">' + S.stages.map(function(st){ return '<li class="row"><span class="grow"><b>Stage ' + st.no + '</b> – ' + esc(st.title) + (stCancelled(st) ? ' <span class="badge bad">Cancelled</span>' : '') + '<br><span class="small muted">' + st.division + ' · ' + MODELS[st.scoring].n + ' · ' + stageTotal(st).rounds + ' rds · ' + scoredCount(st) + ' scored' + (stCancelled(st) ? ' · not counted' : '') + '</span></span>' + (S.role !== "ro" ? '<button type="button" class="slim" data-cxst="' + st.id + '">' + (stCancelled(st) ? 'Reinstate' : 'Cancel stage') + '</button> <button type="button" class="slim" data-covst="' + st.id + '"' + (coverOn(st) ? '' : ' hidden') + '>Cover items' + (coverItemsOf(st) != null ? ' (' + coverItemsOf(st) + ')' : '') + '</button>' : '') + '<button type="button" class="slim danger" data-delst="' + st.id + '">Remove</button></li>'; }).join("") + '</ul>' + (S.role !== "ro" ? '<div style="margin-top:18px;border-top:1px solid #8884;padding-top:12px"><button type="button" class="danger wide" data-act="clearst">Clear stages…</button></div>' : "") : '<p class="muted">None yet – import the Stage Designer match file.</p>') + '</div>';
-    h += '<div class="card"><h3>RO phones (up to 3)</h3><p class="small muted">Without live sync: give each RO phone a stage pack; it scores offline and sends a scores pack back, which this phone merges.</p><button type="button" class="wide primary" data-act="stagepack"' + (S.stages.length ? "" : " disabled") + '>Make a stage pack for an RO phone…</button>' +
+    h += '<div class="card"><h3>Stages (' + S.stages.length + ')</h3>' + (S.stages.length ? '<ul class="list-plain">' + S.stages.map(function(st){ return '<li class="row"><span class="grow"><b>Stage ' + st.no + '</b> – ' + esc(st.title) + (stCancelled(st) ? ' <span class="badge bad">Cancelled</span>' : '') + '<br><span class="small muted">' + st.division + ' · ' + MODELS[st.scoring].n + ' · ' + stageTotal(st).rounds + ' rds · ' + scoredCount(st) + ' scored' + (stCancelled(st) ? ' · not counted' : '') + '</span></span>' + '<button type="button" class="slim" data-cxst="' + st.id + '">' + (stCancelled(st) ? 'Reinstate' : 'Cancel stage') + '</button> <button type="button" class="slim" data-covst="' + st.id + '"' + (coverOn(st) ? '' : ' hidden') + '>Cover items' + (coverItemsOf(st) != null ? ' (' + coverItemsOf(st) + ')' : '') + '</button>' + '<button type="button" class="slim danger" data-delst="' + st.id + '">Remove</button></li>'; }).join("") + '</ul>' + '<div style="margin-top:18px;border-top:1px solid #8884;padding-top:12px"><button type="button" class="danger wide" data-act="clearst">Clear stages…</button></div>' : '<p class="muted">None yet – import the Stage Designer match file.</p>') + '</div>';
+    h += '<div class="card"><h3>RO phones without live sync</h3><p class="small muted">Give each RO phone a stage pack; it scores offline and sends a scores pack back, which this phone merges. Usually up to 3 phones.</p><button type="button" class="wide primary" data-act="stagepack"' + (S.stages.length ? "" : " disabled") + '>Make a stage pack for an RO phone…</button>' +
       (S.merged.length ? '<div class="small" style="margin-top:8px"><b>Merged:</b><ul class="list-plain">' + S.merged.slice(-6).reverse().map(function(m){ return "<li>" + esc(m.from) + " – " + fmtWhen(m.at) + ": " + m.added + " new, " + m.same + " same, " + m.conflicts + " conflict(s)</li>"; }).join("") + '</ul></div>' : "") +
       (S.conflicts.length ? '<button type="button" class="wide danger" style="margin-top:8px" data-act="merge">Resolve ' + S.conflicts.length + ' conflict(s)</button>' : "") + '</div>';
   } else {
     var n = Object.keys(S.scores).length;
     h += '<div class="card"><h3>Send scores to the main phone</h3><p class="small">' + n + ' score(s) on this phone. Send the whole set every time – the main phone skips the ones it already has.</p><div class="grid2"><button type="button" class="primary" data-act="scorespack"' + (n ? "" : " disabled") + '>Share file</button><button type="button" data-act="scoresqr"' + (n ? "" : " disabled") + '>Show QR</button></div></div>';
   }
-  h += syncCard() + hostCard() + acctCard();
+  h += syncCard() + loginCard();
   if(!ro) h += rolesCard() + archiveCard();
   h += regCard();
-  h += '<div class="card"><h3>Backup</h3>' + dpCardHTML() + cbCardHTML() + '<div class="grid2" style="margin-top:8px"><button type="button" data-act="backup">Save backup file</button><button type="button" data-act="import">Restore…</button></div><p class="small muted">The backup holds everything (match, stages, shooters, scores, signatures, audit trail). Keep one after each stage. Restore… reads a backup file back in (on this or another phone).</p></div>';
+  h += '<div class="card"><h3>Backup</h3>' + dpCardHTML() + cbCardHTML() + '<button type="button" class="wide" style="margin-top:8px" data-act="backup">Save backup file</button><p class="small muted">The backup holds everything (match, stages, shooters, scores, signatures, audit trail). Keep one after each stage. To restore it (on this or another phone), use <b>Import a file…</b> above – backups are recognised.</p></div>';
   h += '<div class="card"><h3>Display</h3><label class="agree' + (PREFS.dark ? " on" : "") + '"><input type="checkbox" id="pDark"' + (PREFS.dark ? " checked" : "") + '> Dark mode</label><label class="agree' + (PREFS.big ? " on" : "") + '"><input type="checkbox" id="pBig"' + (PREFS.big ? " checked" : "") + '> Larger text</label><label class="agree' + (PREFS.autoNext !== false ? " on" : "") + '"><input type="checkbox" id="pNext"' + (PREFS.autoNext !== false ? " checked" : "") + '> After Save, open the next unscored shooter</label></div>';
   if(S.audit.length) h += '<details class="card"><summary>Audit trail (' + S.audit.length + ')</summary><ul class="list-plain small">' + S.audit.slice().reverse().slice(0, 60).map(function(a){ var p = String(a.key || "").split("|"), st = stageById(p[0]), sh = shooterById(p[1]); return "<li>" + fmtWhen(a.at) + " · " + esc(a.device || "") + "<br><b>" + (st ? "Stage " + st.no + " " : "") + esc(sh ? shName(sh) : "") + "</b> " + esc(a.note || "") + (a.from || a.to ? "<br>" + esc(a.from || "") + " → " + esc(a.to || "") : "") + "</li>"; }).join("") + '</ul></details>';
   h += '<details class="card"><summary>How scoring works</summary><div class="small"><p><b>Negative model</b> (shot timer): time + PZI 1 s + PZII 3 s + 7 s per miss + 3 s per procedural/tactical penalty + 7 s per no-shoot hit − cover bonus (1 s imperfect, 2 s good). Lowest wins (§4.2.4).</p><p><b>Positive model</b> (par time): HZ 7 + PZI 3 + PZII 1 − 7 per miss − 3 per penalty − 7 per no-shoot hit + cover bonus (3 / 6). Highest wins.</p><p>Each target counts its best required hits (HZ first); missing hits are misses, filled in automatically. Not engaged = as many misses as the target’s required hits (1-hit plate or slug 1, best 2 = 2, Mozambique 3, fixed N = N, buckshot 2) – also for targets not engaged when the par time ran out. Falling steel must fall (standing = miss). Shotgun on paper: 1 round – slug 1 hit, buckshot the 2 best pairs. No-shoot hits are always penalised; procedural, tactical and other penalties only when briefed.</p><p><b>One scoring model per match.</b> Negative match: total time, lowest wins. Positive match: total points, highest wins (equal stage points: faster time ahead). Overall ties: most HZ hits, then shared place.</p><p>Long-Range stages: within par, most hits, fewest shots, then time (§4.3) – ranked on their own, not added to a negative/positive total. QS stages: pass/fail.</p><p>Cover bonus per discrete use of cover: imperfect −1 s / +3 pts, good −2 s / +6 pts.</p><p>Single-firearm match: class rankings (p.17) plus open. Multi-gun match: open rankings only – full match, per firearm (stages using only that firearm) and per stage.</p><p>Full-match overall: only shooters who completed every stage. A DNF still allows a firearm overall where all that firearm’s stages were completed. DQ: the RO records it on the stage where it happened and ticks the stages the shooter had already shot. Those stay ranked; the DQ stage shows DQ; any other stage is “After DQ” (not ranked). The shooter is removed from every overall.</p></div></details>';
-  h += '<div class="card"><h3>Start again</h3><button type="button" class="danger wide" data-act="newmatch">New match (clear this phone)…</button></div>';
+  h += '<div class="card"><h3>Start again</h3><button type="button" class="danger wide" data-act="newmatch">New match (clear this phone)…</button><p class="small muted">Checks first that the match is safely in the archive; otherwise it asks you to type CLEAR. Save a backup file first.</p></div>';
   h += '<p class="small muted" style="text-align:center">Spectre Scoring ' + SS_VER + ' · works offline · data stays on this phone<br>Scoring per Spectre Tactical Shooting Rules, 2nd Edition (2026), Ch. 4</p>';
   view().innerHTML = h;
   cbBindCard();
@@ -2406,26 +2412,33 @@ function renderMatch(){
   bind("mMd", function(){ S.match.md = this.value; saveState(); }); bind("mVenue", function(){ S.match.venue = this.value; saveState(); });
   bind("mScorer", function(){ S.match.scorer = this.value.trim(); saveState(); }); bind("mVenueTag", function(){ S.match.venueTag = this.value.trim(); saveState(); });
   bind("devName", function(){ S.device.name = this.value.trim(); saveState(); render(); });
-  syncBind(); hostBind(); acctBind(); regBind(); rolesBind(); archiveBind(); notesBind();
+  syncBind(); loginBind(); regBind(); rolesBind(); archiveBind(); notesBind();
   bind("pDark", function(){ PREFS.dark = this.checked; savePrefs(); render(); }); bind("pBig", function(){ PREFS.big = this.checked; savePrefs(); render(); }); bind("pNext", function(){ PREFS.autoNext = this.checked; savePrefs(); render(); });
 }
 function fmtWhen(iso){ if(!iso) return ""; var d = new Date(iso); return d.toLocaleDateString("en-ZA", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" }); }
-function needName(){ if(S.device.name) return Promise.resolve(true); return ask("Give this phone a name first (e.g. Main, RO Stage 2).", { input: true, required: true, ok: "Save" }).then(function(v){ if(!v) return false; S.device.name = v.trim(); saveState(); render(); return true; }); }
+function needName(){ if(S.device.name) return Promise.resolve(true); return ask("Give this phone a name first (e.g. Main – Gideon, RO Stage 2). Scores entered here are stamped with it when nobody is signed in.", { input: true, required: true, ok: "Save" }).then(function(v){ if(!v) return false; S.device.name = v.trim(); saveState(); render(); return true; }); }
 
-/* ---- stage pack dialog ---- */
+/* ---- stage pack dialog ----
+   The RO is picked from the Range Officers list (or typed); a listed RO's name travels with the pack (forRo) and stamps the
+   scores on that phone when nobody is signed in there. Usually up to 3 RO phones: a 4th asks first (warning, not a cap). */
 function stagePackDialog(){
   needName().then(function(ok){ if(!ok) return;
-    var o = $("overlay");
-    o.innerHTML = '<h2>Stage pack for an RO phone</h2><label>RO phone name</label><input id="spName" placeholder="e.g. RO Stage 2"><label>Stages this phone scores</label>' + S.stages.map(function(st){ return '<label class="agree"><input type="checkbox" data-sp="' + st.id + '"> Stage ' + st.no + ' – ' + esc(st.title) + '</label>'; }).join("") +
+    var o = $("overlay"), ros = S.ros || [];
+    o.innerHTML = '<h2>Stage pack for an RO phone</h2><label for="spName">Range Officer</label><input id="spName" list="spRoList" maxlength="60" autocomplete="off" placeholder="' + (ros.length ? "pick an RO or type a name" : "e.g. Jan Smit or RO Stage 2") + '"><datalist id="spRoList">' + ros.map(function(r){ return '<option value="' + esc(roName(r)) + '">'; }).join("") + '</datalist>' +
+      '<p class="small muted" style="margin:4px 0 0">' + (ros.length ? "Pick from the Range Officers list (their stages are ticked for you) – the phone then stamps its scores with that name." : "Add ROs under Range Officers to pick them here.") + ' The name also becomes the phone name if that phone has none.</p>' +
+      '<label>Stages this phone scores</label>' + S.stages.map(function(st){ return '<label class="agree"><input type="checkbox" data-sp="' + st.id + '"> Stage ' + st.no + ' – ' + esc(st.title) + '</label>'; }).join("") +
       '<p class="small muted">' + S.shooters.length + ' shooters are included.</p><div class="grid2"><button type="button" class="primary" id="spFile">Share file</button><button type="button" id="spQR">Show QR</button></div><button type="button" class="wide" style="margin-top:10px" id="spClose">Close</button>';
     o.hidden = false; window.scrollTo(0, 0);
-    function pack(){ var nm = $("spName").value.trim(); if(!nm){ alertMsg("Name the RO phone (e.g. RO Stage 2)."); return null; }
-      S.issued = S.issued || []; var known = S.issued.map(function(x){ return x.toLowerCase(); });
-      if(known.indexOf(nm.toLowerCase()) < 0){ if(S.issued.length >= 3){ alertMsg("Up to 3 RO phones per match: " + S.issued.join(", ") + ". Reuse one of these names to send that phone a new pack."); return null; } S.issued.push(nm); saveState(); }
-      var ids = Array.prototype.filter.call(o.querySelectorAll("[data-sp]"), function(c){ return c.checked; }).map(function(c){ return c.dataset.sp; }); if(!ids.length){ alertMsg("Tick at least one stage."); return null; } return makeStagePack(ids, $("spName").value.trim()); }
+    var roOf = function(nm){ nm = String(nm || "").trim().toLowerCase(); return ros.filter(function(r){ return roName(r).toLowerCase() === nm; })[0] || null; };
+    $("spName").oninput = function(){ var r = roOf(this.value); if(r && (r.stages || []).length) Array.prototype.forEach.call(o.querySelectorAll("[data-sp]"), function(c){ c.checked = r.stages.indexOf(c.dataset.sp) >= 0; c.parentNode.classList.toggle("on", c.checked); }); };
+    function pack(){ var nm = $("spName").value.trim(); if(!nm){ alertMsg("Pick or type the Range Officer for this phone."); return Promise.resolve(null); }
+      var ids = Array.prototype.filter.call(o.querySelectorAll("[data-sp]"), function(c){ return c.checked; }).map(function(c){ return c.dataset.sp; }); if(!ids.length){ alertMsg("Tick at least one stage."); return Promise.resolve(null); }
+      S.issued = S.issued || []; var known = S.issued.map(function(x){ return x.toLowerCase(); }), isNew = known.indexOf(nm.toLowerCase()) < 0;
+      var go = isNew && S.issued.length >= 3 ? ask("This would be RO phone " + (S.issued.length + 1) + " (already: " + S.issued.join(", ") + "). More phones mean more scores packs to merge. Make it anyway?", { ok: "Make it" }) : Promise.resolve(true);
+      return go.then(function(yes){ if(!yes) return null; if(isNew){ S.issued.push(nm); saveState(); } var p = makeStagePack(ids, nm), r = roOf(nm); if(r) p.forRo = roName(r); return p; }); }
     $("spClose").onclick = function(){ o.hidden = true; };
-    $("spFile").onclick = function(){ var p = pack(); if(!p) return; shareOrDownload("spectre-stagepack-" + slugify(p.forDevice || "ro") + "-" + slugify(S.match.name) + ".json", JSON.stringify(p), "application/json").then(function(r){ if(r !== "cancelled") toast("Stage pack " + (r === "shared" ? "shared" : "saved")); }); };
-    $("spQR").onclick = function(){ var p = pack(); if(!p) return; showQR(p, "stagepack"); };
+    $("spFile").onclick = function(){ pack().then(function(p){ if(!p) return; shareOrDownload("spectre-stagepack-" + slugify(p.forDevice || "ro") + "-" + slugify(S.match.name) + ".json", JSON.stringify(p), "application/json").then(function(r){ if(r !== "cancelled") toast("Stage pack " + (r === "shared" ? "shared" : "saved")); }); }); };
+    $("spQR").onclick = function(){ pack().then(function(p){ if(p) showQR(p, "stagepack"); }); };
   });
 }
 function sendScores(qr){
@@ -2790,7 +2803,7 @@ function syncBoxInner(){
   if(!syncConfigured()) return '<p class="small muted">Live sync is not set up yet (no Firebase project). Use stage packs and scores packs (file or QR).</p>';
   if(!SYNC.on) return '<p class="small muted">Optional. Needs signal; scoring always works offline and catches up later. Stage and scores packs keep working.</p>' +
     (S.role !== "ro" ? '<button type="button" class="wide primary" id="syncCreateB"' + (S.stages.length ? "" : " disabled") + '>Create a live match room</button>' : "") +
-    (typeof hostOn === "function" && hostOn() ? '<button type="button" class="wide" style="margin-top:8px" id="syncTakeB">Open a room as match director…</button>' : "") +
+    (typeof hostOn === "function" && hostOn() ? '<button type="button" class="wide" style="margin-top:8px" id="syncTakeB">Take over as main phone (match director)…</button>' : "") +
     '<button type="button" class="wide" style="margin-top:8px" id="syncJoinB">Join a room with a match code…</button>';
   var n = syncPending().length, st = esc(SYNCRT.status === "connected" ? "connected" : SYNCRT.status === "connecting" ? "connecting…" : SYNCRT.status === "error" ? "error" : "offline – will catch up");
   if(SYNC.view) return '<div><b>Room ' + esc(SYNC.code) + '</b> · viewing results only (this phone does not score)</div><div class="small" style="margin:6px 0">Status: <b>' + st + '</b></div>' + syncBoardHTML() +
@@ -2798,11 +2811,11 @@ function syncBoxInner(){
   return '<div><b>Room ' + esc(SYNC.code) + '</b> · ' + (SYNC.host ? "main phone (merges scores)" : "RO phone (sends scores)") + '</div>' + (!SYNC.host && S.device.roId ? '<div class="small" id="roMeLine">Scoring as <b>' + esc(officerName()) + '</b> – ' + esc(scoringStages().map(function(s){ return "stage " + s.no; }).join(", ") || "no stages assigned") + '</div>' : "") +
     '<div class="small" style="margin:6px 0">Status: <b>' + esc(SYNCRT.status === "connected" ? "connected" : SYNCRT.status === "connecting" ? "connecting…" : SYNCRT.status === "error" ? "error" : "offline – will catch up") + '</b> · ' + n + ' pending' + (SYNCRT.err ? '<br><span class="muted">' + esc(SYNCRT.err) + '</span>' : "") + '</div>' +
     (SYNC.host ? '<div class="syncqr" id="syncQR"></div><p class="small muted">RO phones: Match → Live sync → Join, then scan this code or type ' + esc(SYNC.code) + '.</p>' : "") +
-    (SYNC.host ? '<div class="grid2" style="margin-top:8px"><button type="button" id="syncPubB">Publish results</button><button type="button" id="syncUnpubB"' + (SYNC.published ? "" : " disabled") + '>Unpublish</button></div><p class="small muted">' + (SYNC.published ? "Results published " + esc(syncHHMM(SYNC.published)) + " – press again to update." : "Results are not shared until you press Publish.") + '</p>' : '<h4 style="margin:10px 0 4px">Published results</h4>' + syncBoardHTML()) +
+    (SYNC.host ? '<div class="grid2" style="margin-top:8px"><button type="button" id="syncPubB">Publish live leaderboard</button><button type="button" id="syncUnpubB"' + (SYNC.published ? "" : " disabled") + '>Hide leaderboard</button></div><p class="small muted">' + (SYNC.published ? "Leaderboard published " + esc(syncHHMM(SYNC.published)) + " – press again to update." : "The leaderboard is not shared until you press Publish.") + ' It is the read-only results RO and viewer phones see during the match. The members’ archive is separate (Score sheet archive card); once the match is in the archive, publishing the leaderboard updates the archive too.</p>' : '<h4 style="margin:10px 0 4px">Live leaderboard</h4>' + syncBoardHTML()) +
     (SYNC.host && typeof hostOn === "function" && hostOn() ? '<button type="button" class="wide" style="margin-top:8px" id="syncRelB">Release main phone…</button><p class="small muted">Release only if you prepared this room and another director will run the day. Scores stay on this phone.</p>' : "") +
     '<button type="button" class="wide danger" style="margin-top:8px" id="syncLeaveB">Leave room (turn live sync off)</button>';
 }
-function syncCard(){ return '<div class="card"><h3><label class="agree' + (SYNC.on ? " on" : "") + '" style="display:inline"><input type="checkbox" id="syncToggle"' + (SYNC.on ? " checked" : "") + (syncConfigured() ? "" : " disabled") + '> Live sync</label></h3><div id="syncBox">' + syncBoxInner() + '</div></div>'; }
+function syncCard(){ return '<div class="card"><h3>Live sync <span class="chip' + (SYNC.on ? " ok" : "") + '" id="syncState">' + (!syncConfigured() ? "not set up" : SYNC.on ? (SYNC.view ? "viewing " : "on · room ") + esc(SYNC.code) : "off") + '</span></h3><div id="syncBox">' + syncBoxInner() + '</div></div>'; }
 function syncBind(){
   var box = $("syncBox"); if(!box) return;
   box.onclick = function(e){ var b = e.target.closest("button"); if(!b) return;
@@ -2812,11 +2825,10 @@ function syncBind(){
     if(b.id === "syncRelB") ask("Release the main phone on room " + SYNC.code + "? Another director can then take it. Scores stay on this phone.", { ok: "Release" }).then(function(ok){ if(!ok) return; syncRelease().then(function(){ toast("Main phone released"); render(); }).catch(function(er){ alertMsg(er.message); }); });
     if(b.dataset.rtab != null){ SYNCRT.resTab = +b.dataset.rtab; syncPaint(); }
     if(b.id === "syncPubB"){ var nc = (S.conflicts || []).length;
-      (nc ? ask(nc + " merge conflict" + (nc > 1 ? "s are" : " is") + " not resolved – the published results use the scores currently on this phone. Publish anyway?", { ok: "Publish anyway" }) : Promise.resolve(true)).then(function(ok){ if(ok) syncPublishResults(false).then(function(at){ toast("Results published " + syncHHMM(at)); }).catch(function(er){ alertMsg(er.message); }); }); }
-    if(b.id === "syncUnpubB") syncPublishResults(true).then(function(){ toast("Results unpublished"); }).catch(function(er){ alertMsg(er.message); });
+      (nc ? ask(nc + " merge conflict" + (nc > 1 ? "s are" : " is") + " not resolved – the leaderboard uses the scores currently on this phone. Publish anyway?", { ok: "Publish anyway" }) : Promise.resolve(true)).then(function(ok){ if(ok) syncPublishResults(false).then(function(at){ toast("Leaderboard published " + syncHHMM(at)); }).catch(function(er){ alertMsg(er.message); }); }); }
+    if(b.id === "syncUnpubB") syncPublishResults(true).then(function(){ toast("Leaderboard hidden"); }).catch(function(er){ alertMsg(er.message); });
     if(b.id === "syncLeaveB") ask("Leave live room " + SYNC.code + "? Scores stay on this phone" + (syncPending().length ? " (" + syncPending().length + " not yet sent – send a scores pack instead)" : "") + ".", { ok: "Leave", okClass: "danger" }).then(function(ok){ if(ok){ syncLeave(); render(); } });
   };
-  var tg = $("syncToggle"); if(tg) tg.onchange = function(){ if(this.checked){ this.checked = false; if(S.role !== "ro" && S.stages.length) box.querySelector("#syncCreateB") && box.querySelector("#syncCreateB").focus(); toast("Create or join a room below"); } else { this.checked = true; box.querySelector("#syncLeaveB").click(); } };
   syncDrawQR();
 }
 /* room QR: drawn every time the card is (re)painted – syncPaint rewrites #syncBox on each status change */
@@ -2836,10 +2848,14 @@ function syncJoinDialog(pre, preRo){ if(preRo) pre = pre + "-" + preRo;
         var roles = p.__roles || {}, ids = Object.keys(roles);
         if(ids.length){
           var pick = ac && roles[ac.ro] ? ac.ro : "";
+          /* signed in with an RO login: preselect the role with the same name (not auto-joined – they still tap Join) */
+          var me = typeof ACCT !== "undefined" && ACCT.uid && ACCT.state !== "off" ? String(ACCT.name || "").trim().toLowerCase() : "";
+          var mine = !pick && me ? ids.filter(function(id){ return String(roles[id].n || "").trim().toLowerCase() === me; })[0] || "" : "";
           $("sjStages").innerHTML = '<p><b>' + esc(p.match && p.match.name) + '</b> – ' + p.shooters.length + ' shooters. Who are you?</p>' + ids.sort(function(a, b){ return roles[a].n.localeCompare(roles[b].n); }).map(function(id){ var r = roles[id];
-            return '<label class="agree' + (id === pick ? " on" : "") + '"><input type="radio" name="sjRo" data-sjro="' + id + '"' + (id === pick ? " checked" : "") + '> ' + esc(r.n) + ' <span class="small muted">' + esc((r.s || []).map(function(s){ var st = p.stages.filter(function(x){ return x.id === s; })[0]; return st ? "stage " + st.no : ""; }).filter(Boolean).join(", ") || "no stages yet") + '</span></label>'; }).join("") + '<button type="button" class="primary wide" id="sjGo">Join as this RO</button>';
+            var sel = id === pick || id === mine; return '<label class="agree' + (sel ? " on" : "") + '"><input type="radio" name="sjRo" data-sjro="' + id + '"' + (sel ? " checked" : "") + '> ' + esc(r.n) + ' <span class="small muted">' + esc((r.s || []).map(function(s){ var st = p.stages.filter(function(x){ return x.id === s; })[0]; return st ? "stage " + st.no : ""; }).filter(Boolean).join(", ") || "no stages yet") + '</span></label>'; }).join("") + '<button type="button" class="primary wide" id="sjGo">Join as this RO</button>';
           $("sjGo").onclick = function(){ var c = o.querySelector("[data-sjro]:checked"); if(!c) return alertMsg("Pick your name.");
-            syncJoin(code, null, c.dataset.sjro).then(function(){ o.hidden = true; o.innerHTML = ""; toast("Joined live room " + SYNC.code + " as " + officerName()); render(); }).catch(function(er){ alertMsg(er.message); }); };
+            var rn = String(roles[c.dataset.sjro].n || "").trim(), warn = me && rn.toLowerCase() !== me ? ask("You are signed in as " + ACCT.name + ", but this RO role is “" + rn + "”. Scores from this phone are stamped “" + rn + "” (the role) and still carry your login. Join as " + rn + "?", { ok: "Join as " + rn }) : Promise.resolve(true);
+            warn.then(function(go){ if(!go) return; return syncJoin(code, null, c.dataset.sjro).then(function(){ o.hidden = true; o.innerHTML = ""; toast("Joined live room " + SYNC.code + " as " + officerName()); render(); }); }).catch(function(er){ alertMsg(er.message); }); };
           if(pick) $("sjGo").click();
           return;
         }
@@ -2851,7 +2867,7 @@ function syncJoinDialog(pre, preRo){ if(preRo) pre = pre + "-" + preRo;
 }
 function syncTakeDialog(){
   var o = $("overlay");
-  o.innerHTML = '<h2>Open a live room as match director</h2><p class="small muted">Use this at the start of the day if someone else prepared the room. If scoring has already started on another phone, restore that phone’s backup file on this phone first. You cannot take a room another director already holds.</p><label>Match code</label><input id="stCode" autocapitalize="characters" maxlength="8" placeholder="e.g. K7M2QX" style="text-transform:uppercase"><div class="grid2" style="margin-top:8px"><button type="button" class="primary" id="stGo">Take as main phone</button><button type="button" id="stClose">Cancel</button></div>';
+  o.innerHTML = '<h2>Take over a live room as main phone</h2><p class="small muted">Use this at the start of the day if someone else prepared the room. If scoring has already started on another phone, restore that phone’s backup file on this phone first. You cannot take a room another director already holds.</p><label>Match code</label><input id="stCode" autocapitalize="characters" maxlength="8" placeholder="e.g. K7M2QX" style="text-transform:uppercase"><div class="grid2" style="margin-top:8px"><button type="button" class="primary" id="stGo">Take as main phone</button><button type="button" id="stClose">Cancel</button></div>';
   o.hidden = false; window.scrollTo(0, 0);
   $("stClose").onclick = function(){ o.hidden = true; o.innerHTML = ""; };
   $("stGo").onclick = function(){
@@ -2915,7 +2931,7 @@ function acctRefresh(){
 }
 function acctStatusText(){ return ACCT.state === "active" ? "Active" : ACCT.state === "off" ? "Deactivated" : "Waiting for the admin to activate it"; }
 function acctCard(){
-  var h = '<div class="card" id="acctCard"><h3>RO login</h3>', m = ACCTRT.msg ? '<div class="small" id="acctMsg" style="margin:6px 0"><b>' + esc(ACCTRT.msg) + '</b></div>' : "";
+  var h = '<div id="acctCard">', m = ACCTRT.msg ? '<div class="small" id="acctMsg" style="margin:6px 0"><b>' + esc(ACCTRT.msg) + '</b></div>' : "";
   if(!syncConfigured()) return h + '<p class="small muted">Not available in this build.</p></div>';
   if(ACCT.uid){
     h += '<div>Signed in as <b id="acctName">' + esc(ACCT.name || ACCT.user) + '</b> <span class="small muted">(' + esc(ACCT.user) + ')</span></div><div class="small">Status: <b id="acctState" data-st="' + esc(ACCT.state) + '">' + esc(acctStatusText()) + '</b></div>' + m +
@@ -2924,7 +2940,7 @@ function acctCard(){
     return h + '</div>';
   }
   var v = ACCTRT.view;
-  h += '<p class="small muted">For range officers. A login keeps your scores tied to you on any phone or the Android app. Only a username, your name and a password – never ID or cell numbers.</p>' + m;
+  h += '<p class="small muted">For range officers. A login keeps your scores tied to you on any phone or the Android app, and your name (not the phone name) becomes the “Scored by” name. Only a username, your name and a password – never ID or cell numbers.</p>' + m;
   if(v === "in" || v === "new") h += (v === "new" ? '<label>Your name (as on the score sheets)</label><input id="acctNm" maxlength="60" autocomplete="name">' : "") +
     '<label>Username</label><input id="acctUser" maxlength="30" autocapitalize="off" autocomplete="username" placeholder="e.g. robert">' +
     '<label>Password' + (v === "new" ? " (8+ characters)" : "") + '</label><input id="acctPw" type="password" autocomplete="' + (v === "new" ? "new-password" : "current-password") + '">' +
@@ -3001,7 +3017,7 @@ function hostRefresh(){
 }
 function hostStatusText(){ return HOST.state === "ok" ? "This phone is signed in as a match director." : HOST.state === "waiting" ? "Signed in, but this account is not on the match director list yet. Ask the club admin to add it in the Firebase console (Firestore › hosts)." : ""; }
 function hostCard(){
-  var h = '<div class="card" id="hostCard"><h3>Match director</h3>', m = HOSTRT.msg ? '<div class="small" id="hostMsg" style="margin:6px 0"><b>' + esc(HOSTRT.msg) + '</b></div>' : "";
+  var h = '<div id="hostCard">', m = HOSTRT.msg ? '<div class="small" id="hostMsg" style="margin:6px 0"><b>' + esc(HOSTRT.msg) + '</b></div>' : "";
   if(!syncConfigured()) return h + '<p class="small muted">Not available in this build.</p></div>';
   if(HOST.uid){
     h += '<div>Signed in as <b id="hostWho">' + esc(hostName() || HOST.email) + '</b>' + (HOST.email ? ' <span class="small muted">(' + esc(HOST.email) + ')</span>' : "") + '</div>';
@@ -3060,6 +3076,27 @@ function hostGo(){
     if(u && u.isAnonymous) return ask("Signing in switches this phone to your club login. This phone’s own anonymous ID (and its cloud backups or archive approval, if any) is left behind. Scores on this phone stay. Carry on?", { ok: "Sign in" }).then(function(ok){ if(ok) return go(); });
     return go();
   }, function(er){ HOSTRT.msg = hostErr(er); render(); });
+}
+
+/* ===================== One "Sign in" card (Match tab) =====================
+   A phone holds ONE Firebase login: an RO login (username) or a match director login (club e-mail). Signing in to one
+   replaces the other, so they share one card: pick the kind, and the card shows which login is active. */
+var LOGINRT = { pick: "" };
+function loginCard(){
+  var h = '<div class="card" id="loginCard"><h3>Sign in</h3>';
+  if(!syncConfigured()) return h + '<p class="small muted">Not available in this build.</p></div>';
+  var on = ACCT.uid ? "ro" : HOST.uid ? "md" : "", who = on || LOGINRT.pick;
+  h += '<div class="small" id="loginActive" data-on="' + on + '" style="margin-bottom:6px">Active login: <b>' + (on === "ro" ? "Range officer" : on === "md" ? "Match director" : "none") + '</b></div>';
+  if(!on) h += '<p class="small muted">Optional – scoring works without it. One login per phone: a <b>range officer</b> login (username) or a <b>match director</b> login (club e-mail). When signed in, your name is the “Scored by” name instead of the phone name.</p>' +
+    '<div class="grid2" id="loginPick"><button type="button" id="loginPickRo" class="' + (who === "ro" ? "primary" : "") + '" aria-pressed="' + (who === "ro") + '">Range officer</button><button type="button" id="loginPickMd" class="' + (who === "md" ? "primary" : "") + '" aria-pressed="' + (who === "md") + '">Match director</button></div>';
+  else h += '<p class="small muted">One login per phone – sign out first to use the other kind.</p>';
+  if(who === "ro") h += '<div style="margin-top:8px">' + acctCard() + '</div>'; else if(who === "md") h += '<div style="margin-top:8px">' + hostCard() + '</div>';
+  return h + '</div>';
+}
+function loginBind(){
+  var pick = function(k){ return function(){ LOGINRT.pick = LOGINRT.pick === k ? "" : k; ACCTRT.msg = ""; HOSTRT.msg = ""; ACCTRT.view = ""; HOSTRT.view = ""; render(); }; };
+  var a = $("loginPickRo"), b = $("loginPickMd"); if(a) a.onclick = pick("ro"); if(b) b.onclick = pick("md");
+  acctBind(); hostBind();
 }
 /* ===================== Shooter registration – shared by the scoring app (organiser) and register.html (shooters) =====================
    regs/{CODE}                 match registration (name, date, divisions, squads {id:{n,max}}, closesMs, closed) – no personal data
@@ -3198,7 +3235,7 @@ function regInner(){
     var held = hostHeldByOther(r, myUid);
     var h0 = '<div><b>' + esc(r.name) + '</b> · ' + esc(r.date) + ' · code ' + esc(REG.code) + '</div>';
     if(held) h0 += '<div class="msg warn" id="regHeld">' + esc(hostHeldMsg(r)) + '</div>';
-    else if(hostOn()) h0 += '<p class="small">This registration was created on another phone and is not claimed yet.</p><button type="button" class="wide primary" id="regTakeB">Take as match director…</button>';
+    else if(hostOn()) h0 += '<p class="small">This registration was created on another phone and is not claimed yet.</p><button type="button" class="wide primary" id="regTakeB">Take over as main phone (match director)…</button>';
     else h0 += '<p class="small muted">This registration was created on another phone. Sign in as a match director to take it for the day.</p>';
     h0 += '<button type="button" class="wide" style="margin-top:8px" id="regForgetB">Forget on this phone</button>';
     return h0;
@@ -3270,7 +3307,10 @@ function regForm(r){
   var md = S.match.date || "", close = edit ? regLocalDT(r.closesMs) : (md ? md + "T18:00" : regLocalDT(Date.now() + 7 * 864e5).slice(0, 11) + "18:00");
   if(!edit && md){ var dd = new Date(md + "T18:00"); dd.setDate(dd.getDate() - 1); close = regLocalDT(dd.getTime()); }
   o.innerHTML = '<h2>' + (edit ? "Edit registration " + esc(REG.code) : "New shooter registration") + '</h2>' +
-    '<label>Match name</label><input id="rgName" maxlength="120" value="' + esc(edit ? r.name : S.match.name) + '"><div class="grid2"><div><label>Date</label><input id="rgDate" type="date" value="' + esc(edit ? r.date : md) + '"></div><div><label>Venue</label><input id="rgVenue" maxlength="120" value="' + esc(edit ? r.venue : S.match.venue || "") + '"></div></div>' +
+    /* match name, date and venue come from the Match card (read-only here) – one place to edit them */
+    '<label for="rgName">Match name <span class="small muted">(from Match)</span></label><input id="rgName" maxlength="120" readonly value="' + esc(S.match.name || "") + '"><div class="grid2"><div><label for="rgDate">Date <span class="small muted">(from Match)</span></label><input id="rgDate" type="date" readonly value="' + esc(md) + '"></div><div><label for="rgVenue">Venue <span class="small muted">(from Match)</span></label><input id="rgVenue" maxlength="120" readonly value="' + esc(S.match.venue || "") + '"></div></div>' +
+    '<p class="small muted" style="margin:4px 0 0" id="rgFromMatch">To change these, edit the Match card (Match tab) and open this form again.</p>' +
+    (edit && (r.name !== (S.match.name || "") || r.date !== md || r.venue !== (S.match.venue || "")) ? '<div class="msg warn small" id="rgDiffers">Saving updates the registration to this phone’s Match details (it now shows: ' + esc([r.name, r.date, r.venue].filter(Boolean).join(" · ")) + ').</div>' : "") +
     '<label>Registration closes</label><input id="rgClose" type="datetime-local" value="' + esc(close) + '">' +
     '<label>Divisions shooters can choose, per discipline</label><p class="small muted">Shooters pick one division in each discipline they enter (at least one). Handgun and rifle also get a power factor (minor/major).</p>' +
     DISCS.map(function(k){ return '<div class="small" style="margin-top:6px"><b>' + DISC_N[k] + '</b><div style="columns:2">' + CLASSES.filter(function(c){ return discOfCls(c.c) === k; }).map(function(c){ return '<label style="display:block"><input type="checkbox" data-rgdiv="' + c.c + '"' + (divs.indexOf(c.c) >= 0 ? " checked" : "") + '> ' + c.c + '</label>'; }).join("") + '</div></div>'; }).join("") +
@@ -3285,7 +3325,7 @@ function regForm(r){
     var list = function(v){ return v.split(",").map(function(x){ return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 20); };
     var dv = Array.prototype.filter.call(o.querySelectorAll("[data-rgdiv]"), function(c){ return c.checked; }).map(function(c){ return c.dataset.rgdiv + " – " + CLS[c.dataset.rgdiv].n; });
     var closesMs = new Date($("rgClose").value).getTime(), name = $("rgName").value.trim();
-    if(!name) return alertMsg("Enter the match name."); if(!dv.length) return alertMsg("Tick at least one division."); if(isNaN(closesMs)) return alertMsg("Set the closing date and time.");
+    if(!name) return alertMsg("Fill in the match name on the Match card first."); if(!dv.length) return alertMsg("Tick at least one division."); if(isNaN(closesMs)) return alertMsg("Set the closing date and time.");
     var squads = {}, err = "", byName = {}; if(edit) regSquadIds(r).forEach(function(id){ byName[r.squads[id].n.toLowerCase()] = id; });
     var next = edit ? regSquadIds(r).reduce(function(m, id){ return Math.max(m, parseInt(id.slice(1), 10) || 0); }, 0) : 0;
     $("rgSq").value.split(/\r?\n/).forEach(function(line){ line = line.trim(); if(!line) return; var m = line.match(/^(.*?)[:=\s]\s*(\d+)$/); if(!m){ err = err || 'Squad line "' + line + '" needs a slot number, e.g. "Squad 1: 10".'; return; }
@@ -3482,9 +3522,28 @@ function notesBind(){
    The main phone keeps S.ros = [{ id, name, stages:[stageIds] }] and publishes them on the live room as roles { id: { n, s } }.
    An RO phone picks its name (or gets it from an assignment code "ROOM-ID" / QR "SSLIVE|ROOM|ID"); it is then limited to the
    role's stages, every score it sends is stamped with that RO, and firestore.rules check the stamp and the stage.
-   Scores entered on the main phone are stamped with the main phone user's own name (S.device.officer).            */
+   Who stamps a score (officerName): on an RO phone with a role, the role's name (firestore.rules require it; S.device.officer
+   holds it and is set only by roApplyRole); otherwise the signed-in RO login's name, then the signed-in match director's
+   name, then the phone name. There is no separate "Your name" box any more (old S.device.officer values on main phones
+   are moved into an empty phone name once, then ignored – see fixState). Saved stamps (sc.by) never change.            */
 var RO_ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-function officerName(){ return String(S.device.officer || S.device.name || "").trim(); }
+function officerName(){
+  if(S.role === "ro" && S.device.roId && String(S.device.officer || "").trim()) return String(S.device.officer).trim();
+  var a = typeof ACCT !== "undefined" && ACCT.uid && ACCT.state !== "off" ? String(ACCT.name || "").trim() : "";
+  if(a) return a;
+  var d = typeof HOST !== "undefined" && HOST.uid ? String(HOST.name || "").trim() : "";   /* name only – never the e-mail */
+  if(d) return d;
+  if(S.role === "ro" && !S.device.roId && S.ro && String(S.ro.by || "").trim()) return String(S.ro.by).trim();   /* stage pack made for a listed RO */
+  return String(S.device.name || "").trim();
+}
+/* what decides the stamp, for the "This phone" card */
+function officerSource(){
+  if(S.role === "ro" && S.device.roId && String(S.device.officer || "").trim()) return "your RO role in the live room";
+  if(typeof ACCT !== "undefined" && ACCT.uid && ACCT.state !== "off" && String(ACCT.name || "").trim()) return "your RO login";
+  if(typeof HOST !== "undefined" && HOST.uid && String(HOST.name || "").trim()) return "your match director login";
+  if(S.role === "ro" && !S.device.roId && S.ro && String(S.ro.by || "").trim()) return "the RO named in the stage pack";
+  return "the phone name";
+}
 function scoredByOf(sc){ sc = sc || {}; return { name: sc.by || sc.device || "", device: sc.device || "", at: sc.at || "", ro: sc.byRo || "" }; }
 function scoredByText(sc){ var b = scoredByOf(sc); return b.name ? b.name + (b.device && b.device !== b.name ? " (" + b.device + ")" : "") : ""; }
 function roNewId(){ var s; do { s = ""; for(var i = 0; i < 4; i++) s += RO_ID_CHARS[Math.floor(Math.random() * RO_ID_CHARS.length)]; } while((S.ros || []).some(function(r){ return r.id === s; })); return s; }
@@ -3502,12 +3561,12 @@ function roTickShooter(shId){
 /* untick → remove (asks first, in-app, if that RO already scored) – resolves true when removed */
 function roUntickShooter(shId){
   var r = roOfShooter(shId); if(!r) return Promise.resolve(true); var n = roScoredCount(r);
-  var go = n ? ask(roName(r) + " has already scored " + n + " score" + (n === 1 ? "" : "s") + " as RO. Remove the RO role? His phone stops scoring; the saved scores stay.", { ok: "Remove RO", okClass: "danger", cancel: "Keep RO" }) : Promise.resolve(true);
+  var go = n ? ask(roName(r) + " has already scored " + n + " score" + (n === 1 ? "" : "s") + " as RO. Remove the RO role? Their phone stops scoring; the saved scores stay.", { ok: "Remove RO", okClass: "danger", cancel: "Keep RO" }) : Promise.resolve(true);
   return go.then(function(ok){ if(ok){ roRemove(r.id); toast("RO " + roName(r) + " removed"); } return !!ok; });
 }
 function roTickChange(inp){
   var id = inp.dataset.rotick;
-  if(inp.checked){ try{ var r = roTickShooter(id); if(r){ toast("RO " + roName(r) + " added – tick his stages under Match → Range Officers"); render(); roQRDialog(r.id, true); } }catch(er){ inp.checked = false; alertMsg(er.message); } }
+  if(inp.checked){ try{ var r = roTickShooter(id); if(r){ toast("RO " + roName(r) + " added – tick their stages under Match → Range Officers"); render(); roQRDialog(r.id, true); } }catch(er){ inp.checked = false; alertMsg(er.message); } }
   else roUntickShooter(id).then(function(){ render(); });
 }
 function roTickHTML(shId){ var r = roOfShooter(shId); return '<label class="agree shro' + (r ? " on" : "") + '" title="Range Officer"><input type="checkbox" data-rotick="' + esc(shId) + '"' + (r ? " checked" : "") + '> RO</label>'; }
@@ -3534,8 +3593,8 @@ function roApplyRole(roles){
 /* ---------- Match tab card (main phone) ---------- */
 function rolesCard(){
   var ros = S.ros || [], live = SYNC.on && SYNC.host;
-  var h = '<div class="card" id="rolesCard"><h3>Range Officers &amp; scoring roles</h3><label>Your name (stamps the scores entered on this phone)</label><input id="roMe" value="' + esc(S.device.officer || "") + '" placeholder="e.g. Gideon Joubert">';
-  h += '<p class="small muted">Each score is stamped with who scored it (name, phone, time) – no signing needed. Add the ROs and tick their stages. In a live room an RO phone picks its name (or scans its QR) and can then score only those stages; changes here reach the RO phones by themselves.</p>';
+  var h = '<div class="card" id="rolesCard"><h3>Range Officers &amp; scoring roles</h3>';
+  h += '<p class="small muted">Each score is stamped with who scored it (name, phone, time) – no signing needed. Scores entered on this phone are stamped as <b>' + esc(officerName() || "(name this phone)") + '</b> (from ' + esc(officerSource()) + ' – see This phone). Add the ROs and tick their stages. In a live room an RO phone picks its name (or scans its QR), is stamped with that name and can then score only those stages; changes here reach the RO phones by themselves.</p>';
   h += ros.length ? ros.map(function(r){ var c = roCode(r.id);
     return '<div class="rorow" data-roid="' + r.id + '"><div class="row"><b class="grow">' + esc(roName(r)) + (r.sh ? ' <span class="small muted">(shooter)</span>' : '') + '</b>' + (c ? '<button type="button" class="slim" data-roqr="' + r.id + '">QR</button>' : "") + '<button type="button" class="slim danger" data-rodel="' + r.id + '">Remove</button></div>' +
       '<div class="rostages">' + S.stages.map(function(st){ return '<label class="agree' + (r.stages.indexOf(st.id) >= 0 ? " on" : "") + '"><input type="checkbox" data-ros="' + r.id + '|' + st.id + '"' + (r.stages.indexOf(st.id) >= 0 ? " checked" : "") + '> Stage ' + st.no + '</label>'; }).join("") + '</div>' +
@@ -3547,7 +3606,6 @@ function rolesCard(){
 }
 function rolesBind(){
   var c = $("rolesCard"); if(!c) return;
-  var me = $("roMe"); if(me) me.onchange = function(){ S.device.officer = this.value.trim(); saveState(); };
   c.onchange = function(e){ var t = e.target; if(!t.dataset || !t.dataset.ros) return; var p = t.dataset.ros.split("|"), r = roById(p[0]); if(!r) return;
     var st = r.stages.filter(function(x){ return x !== p[1]; }); if(t.checked) st.push(p[1]); roSetStages(r.id, st); render(); };
   c.onclick = function(e){ var b = e.target.closest("button"); if(!b) return;
@@ -3559,8 +3617,8 @@ function rolesBind(){
 function roQRDialog(id, fromTick){ var r = roById(id), code = roCode(id); if(!r || (!code && !fromTick)) return; var o = $("overlay");
   var st = (r.stages || []).map(function(x){ var s2 = stageById(x); return s2 ? "stage " + s2.no : ""; }).filter(Boolean).join(", ");
   o.innerHTML = '<h2>' + esc(roName(r)) + '</h2><p class="small">Stages: <b>' + esc(st || "none yet") + '</b> – tick them under Match → Range Officers.</p>' +
-    (code ? '<p class="small">His phone: Match → Live sync → Join → Scan QR, or type the assignment code. It then scores as ' + esc(roName(r)) + '.</p><div class="syncqr" id="roQR"></div><p style="text-align:center;font-size:1.4em"><b id="roQRCode">' + esc(code) + '</b></p>'
-      : '<p class="small muted" id="roQRNoRoom">Create a live match room (Match → Live sync) to get his QR and assignment code – then tap QR next to his name under Range Officers.</p>') +
+    (code ? '<p class="small">Their phone: Match → Live sync → Join → Scan QR, or type the assignment code. It then scores as ' + esc(roName(r)) + '.</p><div class="syncqr" id="roQR"></div><p style="text-align:center;font-size:1.4em"><b id="roQRCode">' + esc(code) + '</b></p>'
+      : '<p class="small muted" id="roQRNoRoom">Create a live match room (Match → Live sync) to get their QR and assignment code – then tap QR next to their name under Range Officers.</p>') +
     '<button type="button" class="wide" id="roQRClose">Close</button>';
   o.hidden = false; if(code){ try{ $("roQR").innerHTML = qrSVG("SSLIVE|" + SYNC.code + "|" + id); }catch(e){ $("roQR").textContent = "Could not draw the QR – type the code."; } }
   $("roQRClose").onclick = function(){ o.hidden = true; o.innerHTML = ""; };
@@ -3714,7 +3772,7 @@ function archivePubLine(){
 function archiveCard(){
   if(!syncConfigured()) return "";
   var A = S.archive, live = archiveLive(), pr = archiveProgress();
-  return '<div class="card" id="archCard"><h3>Score sheet archive</h3><p class="small muted">One tap publishes this match to the members-only archive page, so approved club members (signed in with e-mail and password) can open their own score sheet (PDF) and the full results, read-only. Names, divisions, squads and scores are visible to members; e-mail addresses and signatures are never published.' + (live ? "" : " Publishing results in the live room also updates the archive once it is published here.") + '</p>' +
+  return '<div class="card" id="archCard"><h3>Score sheet archive</h3><p class="small muted">One tap publishes this match to the members-only archive page, so approved club members (signed in with e-mail and password) can open their own score sheet (PDF) and the full results, read-only. Names, divisions, squads and scores are visible to members; e-mail addresses and signatures are never published.' + (live ? "" : " Once it is published here, publishing the live leaderboard (Live sync card) updates it too.") + '</p>' +
     '<p class="small">' + (pr.complete ? '<span class="chip ok">All ' + pr.need + ' scores in</span>' : '<span class="chip warn">' + pr.done + ' of ' + pr.need + ' scores in</span>') + '</p>' +
     '<div class="grid2"><button type="button" class="primary" id="archPub">' + (live ? "Update archive" : "Publish to archive") + '</button><button type="button" id="archUnpub"' + (live ? "" : " disabled") + '>Unpublish</button></div>' +
     '<p class="small" id="archState">' + (live ? 'Published ' + esc(fmtWhen(A.at)) + ' · <a href="' + esc(archiveURL()) + '" target="_blank" rel="noopener">open the archive page</a>' : A && A.id ? "Unpublished " + esc(fmtWhen(A.at)) + "." : "Not in the archive.") + '</p>' + archivePubLine() + '</div>';
@@ -3868,7 +3926,7 @@ function cbStatHTML(){
 }
 function cbCardHTML(){
   return '<div style="margin-top:8px">' + cbStatHTML() + '<label class="agree' + (CB.on ? " on" : "") + '"><input type="checkbox" id="cbOn"' + (CB.on ? " checked" : "") + '> Automatic cloud backup when online (scores and names only; never ID, cell numbers or e-mails)</label>' +
-    '<div class="grid2"><button type="button" data-act="cbrestore"' + (cbEnabled() ? "" : " disabled") + '>Restore from cloud…</button><button type="button" class="danger" data-act="safeclear">Clear match from this phone…</button></div></div>';
+    '<button type="button" class="wide" data-act="cbrestore"' + (cbEnabled() ? "" : " disabled") + '>Restore from cloud…</button></div>';
 }
 function cbBindCard(){ var c = $("cbOn"); if(c) c.onchange = function(){ CB.on = this.checked; cbSave(); render(); if(CB.on) cbRun(); }; }
 /* restore from the cloud copy (same phone = same anonymous uid) */
@@ -3898,12 +3956,14 @@ function cbPublishedMatches(){
 function cbWipe(){ var dev = S.device; S = blankState(); S.device = dev; UNDO = []; saveUndo(); saveState(); clearDraft(); U.stage = null; U.screen = "stages"; render(); }
 function cbSafeClear(){
   var mid = String(S.matchId);
+  /* nothing scored yet: nothing to lose, a plain confirm is enough */
+  if(!Object.keys(S.scores).length) return ask("Start a new match? The stages and shooters on this phone are cleared (there are no scores yet).", { ok: "New match", okClass: "danger" }).then(function(ok){ if(ok){ cbWipe(); toast("New match started"); } });
   return cbPublishedMatches().then(function(r){
     if(r.ok) return ask("“" + S.match.name + "” is published and the archive copy matches this phone.\nClear it from this phone? Its cloud backup is deleted too.", { ok: "Clear match", okClass: "danger" }).then(function(ok){
       if(!ok) return; var del = cbEnabled() && CB.uid ? cbTimeout(cbT().then(function(t){ return t.F.deleteDoc(cbRef(t, mid)); }), 15000).then(function(){ return true; }, function(){ return false; }) : Promise.resolve(null);
       return del.then(function(d){ if(CB.mid === mid){ CB.fp = ""; CB.at = ""; CB.mid = ""; cbSave(); } cbWipe(); toast("Match cleared" + (d === false ? " (cloud backup not deleted – no signal)" : d ? ", cloud backup deleted" : "")); });
     });
-    return ask("Not safe to clear: " + r.why + "\nClearing deletes the match from this phone (a cloud backup, if any, is kept).\nType CLEAR to clear anyway:", { input: true, ok: "Clear", okClass: "danger" }).then(function(v){
+    return ask("Not safe to clear: " + r.why + "\nClearing deletes the match from this phone (a cloud backup, if any, is kept). Save a backup file first.\nType CLEAR to clear anyway:", { input: true, ok: "Clear", okClass: "danger" }).then(function(v){
       if(v === null || v === undefined || v === false) return;
       if(String(v).trim() !== "CLEAR") return alertMsg("Not cleared (you must type CLEAR).");
       cbWipe(); toast("Match cleared (cloud backup kept)"); });
@@ -3933,6 +3993,7 @@ function offPill(){
 }
 window.addEventListener("online", function(){ setTimeout(offPill, 50); }); window.addEventListener("offline", function(){ setTimeout(offPill, 50); });
 setInterval(function(){ if(typeof S !== "undefined" && S) offPill(); }, 5000);
+var FILEMODE = "", FILE_ACCEPT_ANY = "";   /* "csv" while the Shooters tab picker is open */
 /* ===================== start-up and events ===================== */
 function onClick(e){
   var b = e.target.closest("button,[data-act]"); if(!b) return;
@@ -3961,7 +4022,8 @@ function onClick(e){
   if(d.delst){ var st = stageById(d.delst), n = scoredCount(st); return ask("Remove stage " + st.no + " – " + st.title + (n ? " and its " + n + " score(s)" : "") + "?", { ok: "Remove", okClass: "danger" }).then(function(ok){ if(!ok) return; Object.keys(S.scores).forEach(function(k){ if(S.scores[k].stage === st.id) delete S.scores[k]; }); S.stages = S.stages.filter(function(s){ return s !== st; }); S.audit.push({ at: nowISO(), device: S.device.name, key: st.id, note: "Stage removed: " + st.title }); saveState(); render(); }); }
   switch(d.act){
     case "stages": U.screen = "stages"; U.stage = null; render(); break;
-    case "import": $("fileAny").click(); break;
+    case "import": FILEMODE = ""; $("fileAny").setAttribute("accept", FILE_ACCEPT_ANY); $("fileAny").click(); break;
+    case "importcsv": FILEMODE = "csv"; $("fileAny").setAttribute("accept", ".csv,.txt,text/csv,text/plain"); $("fileAny").click(); break;
     case "clearsh": clearAll("shooters"); break;
     case "splitsq": splitDialog(); break;
     case "splitundo": undoSquads(); break;
@@ -3992,7 +4054,7 @@ function onClick(e){
     case "scan": startScan(); break;
     case "merge": renderMerge(); break;
     case "makemain": ask("Make this the main phone? It will merge scores packs and manage shooters. Only one phone should be the main phone.", { ok: "Make main", okClass: "danger" }).then(function(ok){ if(ok){ S.role = "main"; S.ro = null; saveState(); render(); } }); break;
-    case "newmatch": ask("Clear this phone and start a new match? Export a backup first – this cannot be undone.", { ok: "Clear everything", okClass: "danger" }).then(function(ok){ if(!ok) return; var dev = S.device; S = blankState(); S.device = dev; UNDO = []; saveUndo(); saveState(); clearDraft(); U.stage = null; U.screen = "stages"; render(); toast("New match started"); }); break;
+    case "newmatch": cbSafeClear(); break;   /* one safe path: archive check, else type CLEAR (the old one-tap wipe is gone) */
   }
 }
 function boot(){
@@ -4000,13 +4062,17 @@ function boot(){
   document.addEventListener("click", onClick);
   document.addEventListener("change", function(e){ var t = e.target; if(t && t.dataset && t.dataset.rotick) roTickChange(t); });
   $("devChip").onclick = function(){ setTab("match"); };
-  $("fileAny").onchange = function(){ var f = this.files && this.files[0], inp = this; if(!f) return; var rd = new FileReader(); rd.onload = function(){ inp.value = ""; importFileText(String(rd.result || ""), f.name); }; rd.readAsText(f); };
+  FILE_ACCEPT_ANY = $("fileAny").getAttribute("accept") || "";
+  $("fileAny").onchange = function(){ var f = this.files && this.files[0], inp = this, mode = FILEMODE; FILEMODE = ""; inp.setAttribute("accept", FILE_ACCEPT_ANY); if(!f) return; var rd = new FileReader(); rd.onload = function(){ inp.value = ""; var txt = String(rd.result || "");
+    /* Shooters tab "Import CSV…": shooter lists only – packs and backups go through Match → Import a file… */
+    if(mode === "csv" && /^\s*[\[{]/.test(txt)) return alertMsg(f.name + " is not a shooters CSV (it looks like a pack, backup or Stage Designer file).\nUse Match → Import a file… for those. Nothing was changed.");
+    importFileText(txt, f.name); }; rd.readAsText(f); };
   /* resume an unfinished entry after a reload */
   try{ var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if(d && stageById(d.stage) && shooterById(d.shooter) && d.draft){ U.stage = d.stage; U.shooter = d.shooter; U.draft = d.draft; U.editing = d.editing; U.screen = d.screen === "confirm" ? "confirm" : "entry"; U.tab = "score"; } }catch(e){}
   syncBoot(); hostLoad(); if(HOST.uid && syncConfigured()) hostRefresh().then(function(){ if(U.tab === "match") render(); }); regLoad(); dpBoot(); cbBoot();
   sigOpen().then(function(){ render(); });
   render();
-  if(!S.device.name && !U.draft) setTimeout(function(){ if(!S.device.name) ask("Welcome to Spectre Scoring.\nName this phone (e.g. Main, RO Stage 2):", { input: true, ok: "Save", cancel: "Later", keepInput: true, checks: [{ label: "Large text (easier to read in sunlight)", on: !!PREFS.big, v: "big" }] }).then(function(v){ var bx = document.querySelector('#mExtra [data-i="0"]'); if(bx && !!bx.checked !== !!PREFS.big){ PREFS.big = !!bx.checked; savePrefs(); } if(v && v.trim()){ S.device.name = v.trim(); saveState(); } render(); }); }, 300);
+  if(!S.device.name && !U.draft) setTimeout(function(){ if(!S.device.name) ask("Welcome to Spectre Scoring.\nName this phone (e.g. Main – Gideon, RO Stage 2). Scores entered here are stamped with this name when nobody is signed in:", { input: true, ok: "Save", cancel: "Later", keepInput: true, checks: [{ label: "Large text (easier to read in sunlight)", on: !!PREFS.big, v: "big" }] }).then(function(v){ var bx = document.querySelector('#mExtra [data-i="0"]'); if(bx && !!bx.checked !== !!PREFS.big){ PREFS.big = !!bx.checked; savePrefs(); } if(v && v.trim()){ S.device.name = v.trim(); saveState(); } render(); }); }, 300);
   if("serviceWorker" in navigator && location.protocol !== "file:") setupUpdates();
 }
 window.SSS = { roTick: { on: roTickShooter, off: roUntickShooter, of: roOfShooter, name: roName }, get S(){ return S; }, U: U, calcScore: calcScore, stageResults: stageResults, matchResults: matchResults, overallViews: overallViews, regEntryDivs: typeof regEntryDivs !== "undefined" ? regEntryDivs : null, readDesignerFile: readDesignerFile, addStages: addStages, readShootersCSV: readShootersCSV, addShooters: addShooters, newScore: newScore, commitScore: commitScore, undoLast: undoLast, targetSpec: targetSpec, makeStagePack: makeStagePack, makeScoresPack: makeScoresPack, applyStagePack: applyStagePack, mergeScoresPack: mergeScoresPack, resolveConflict: resolveConflict, qrEncodePack: qrEncodePack, qrParse: qrParse, qrJoin: qrJoin, scanFeed: scanFeed, scanReset: scanReset, qrSVG: qrSVG, resultsCSV: resultsCSV, saveState: saveState, clearAll: clearAll, render: render, importFileText: importFileText, makeBackup: makeBackup, restoreBackup: restoreBackup, sigGet: sigGet, matchMethod: matchMethod, stageById: stageById, shooterById: shooterById, skey: skey, reg: { get state(){ return REG; }, rt: REGRT, create: regCreate, open: regOpenCode, toShooters: regToShooters, importNow: regImport, set: regOrgSet, update: regUpdate }, sync: { get state(){ return SYNC; }, publish: syncPublishResults, viewJoin: syncViewJoin, get results(){ return SYNCRT.results; }, snapshot: resultsSnapshot, rt: SYNCRT, create: syncCreate, join: syncJoin, leave: syncLeave, flush: syncFlush, pending: syncPending, onScores: syncOnScores, start: syncStart, label: syncLabel, configured: syncConfigured }, setS: function(x){ S = x; }, sheets: { data: sheetData }, roles: { add: roAdd, set: roSetStages, remove: roRemove, map: rolesMap, byId: roById, code: roCode, parse: roParseCode, officer: officerName }, archive: { publish: archivePublish, payload: archivePayload, url: archiveURL, progress: archiveProgress, checkPub: archiveCheckPub, rt: ARCHRT }, host: { get state(){ return HOST; }, on: hostOn, refresh: hostRefresh, take: typeof syncTake === "function" ? syncTake : null, release: typeof syncRelease === "function" ? syncRelease : null, claimReg: typeof regClaim === "function" ? regClaim : null }, split: { plan: splitPlan, dialog: splitDialog, move: moveShooters, undo: undoSquads } };
