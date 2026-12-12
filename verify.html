@@ -140,17 +140,6 @@ function spLogoSVG(key){
 }
 /* filler between the two flex children of a header (pack: navy bar, white + gold; sheet: white, navy + gold) */
 function spLogoGap(cls, key){ var s = spLogoSVG(key); return s ? '<div class="' + cls + '">' + s + '</div>' : ""; }
-/* top-right of the first page of the plain prints (results, squad sheet), on the title line: shown only when the printed title
-   (bold 16pt condensed, A4 portrait, 186 mm wide) leaves at least 8 mm clear before a 22 mm logo, measured with the same font on a canvas */
-function spLogoCorner(title){
-  var s = spLogoSVG("onwhite"); if(!s) return "";
-  try{
-    var fam = (getComputedStyle(document.documentElement).getPropertyValue("--cond") || "sans-serif").trim();
-    var c = document.createElement("canvas").getContext("2d"); c.font = "bold 16pt " + fam;
-    var mm = 96 / 25.4; if(c.measureText(String(title || "")).width + (8 + 22) * mm > 186 * mm) return "";
-  }catch(e){ return ""; }
-  return '<div class="prlogo">' + s + '</div>';
-}
 /* ===================== "Scan to verify" QR on score sheets =====================
    A published sheet carries vt = a random 128-bit base64url token; verify/{vt} in Firestore holds a public, read-only copy of that one
    sheet, shown by verify.html#t=TOKEN. The QR is built offline (vendor/qrcode.min.js, Kazuhiko Arase, MIT) and drawn as vector. */
@@ -173,9 +162,6 @@ function spQRPdf(doc, tok, x, y, w){ if(!spTokOk(tok)) return false; var m = spQ
   doc.setFillColor(255, 255, 255); doc.rect(x - 2 * k, y - 2 * k, w + 4 * k, w + 4 * k, "F"); doc.setFillColor(0, 0, 0);
   spQRRuns(m).forEach(function(r){ doc.rect(x + r[1] * k, y + r[0] * k, r[2] * k + 0.05, k + 0.05, "F"); }); return true; }
 /* ---------- match-level "Verify these results here" QR on the printable results packs ---------- */
-/* HTML packs: a filler under the page content (flex column, takes only the page's left-over height) with the QR at its bottom
-   right; a size container query hides it when the left-over space is too small. Nothing above it moves. */
-function spResultsQR(tok){ if(!spTokOk(tok)) return ""; var s = spQRSVG(spVerifyURL(tok)); return s ? '<div class="pkqsp"><div class="pkqr">' + s + '<div class="pkqrc">Verify these results here</div></div></div>' : ""; }
 /* jsPDF packs: ends[p] = y of the last thing drawn on page p. QR goes on the last page, else page 1, only into empty space above the footer. */
 function spQRPdfPlace(doc, tok, ends, R, BOT, cap){ if(!spTokOk(tok)) return 0; var n = doc.getNumberOfPages(), lim = BOT - 80, p = 0;
   if(ends[n] != null && ends[n] < lim) p = n; else if(ends[1] != null && ends[1] < lim) p = 1;
@@ -274,7 +260,7 @@ function sheetRender(d, sigs, printed){
   var fns = [], fnOf = function(r){ if(!r || !r.note) return ""; fns.push({ no: r.no, text: r.note }); return '<sup class="fn">' + fns.length + '</sup>'; };
   var cvr = d.neg !== false && (d.rows || []).some(function(r){ return !r.none && sheetCov(r) > 0; }), cvl = [];
   var cols = 12 + (cvr ? 1 : 0) + (anySig ? 1 : 0);
-  h += '<table class="shst"><tr><th>Stage</th><th>HZ</th><th>PZI</th><th>PZII</th><th>Miss</th><th>Steel standing</th><th>Proc. / pen.</th><th>No-shoot</th><th>Raw time</th><th>' + (d.neg ? "Penalty time" : "Penalty pts") + '</th>' + (cvr ? '<th>Cover bonus</th>' : "") + '<th>Stage score</th><th>Place</th>' + (anySig ? '<th>Shooter e-sig.</th>' : "") + '</tr>';
+  h += '<table class="shst"><tr><th>Stage</th><th>HZ</th><th>PZI</th><th>PZII</th><th>Miss</th><th>Steel standing</th><th>Proc. / pen.</th><th>No-shoot</th><th>Raw time</th><th>' + (d.neg !== false ? "Penalty time" : "Penalty pts") + '</th>' + (cvr ? '<th>Cover bonus</th>' : "") + '<th>Stage score</th><th>Place</th>' + (anySig ? '<th>Shooter e-sig.</th>' : "") + '</tr>';
   (d.rows || []).forEach(function(r){
     var name = '<b>' + e(r.no) + '</b> ' + e(r.title);
     if(r.none){ h += '<tr><td>' + name + '</td><td colspan="' + (cols - 1) + '" class="c">' + (r.cancelled ? 'Cancelled – not counted' : 'Not scored') + fnOf(r) + '</td></tr>'; return; }

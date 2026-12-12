@@ -34,55 +34,14 @@ ul.shooters li{border-top:1px solid var(--border);padding:8px 0;display:flex;gap
 .scroll{overflow-x:auto}
 .paper{background:#fff;width:210mm;max-width:100%;padding:10mm;margin:10px auto;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow-x:auto}
 @media screen{.paper:has(.shqr){padding-bottom:40mm}}
-#pdfStage{position:fixed;left:-10000px;top:0;width:794px;background:#fff;padding:38px}
 .err{color:#a00}
 .qbadge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:12px;background:#e8eefb;border:1px solid #9fb3dc;color:#1f3a73;font-weight:700;font-size:.78em;vertical-align:middle}
 .qpass{color:#1f7a35;font-weight:700}.qfail{color:#b3261e;font-weight:700}.qover{color:#b3261e;font-weight:700}
 .robadge{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:14px;background:#fff3cd;border:1px solid #e0c060;color:#5a4500;font-weight:700;font-size:.85em}
 .rosrc{font-size:.85em;color:var(--muted);line-height:1.4}
-/* results pack (same look as the app pack) */
-#packStage{position:fixed;left:-20000px;top:0;width:1123px;background:#fff}
-#packStage .pkpage{width:1123px;height:794px;padding:34px 38px 44px;position:relative;box-sizing:border-box;font-family:"Barlow","Roboto",Arial,sans-serif;font-size:8.6pt;color:#111;background:#fff;overflow:hidden}
-#packStage table{border-collapse:collapse;width:100%}
-#packStage .pkfoot{left:38px;right:38px;bottom:16px}
-#packStage .pkhead{position:relative}
-#packStage .pklogo{flex:1 1 0;min-width:0;align-self:stretch;position:relative;container-type:inline-size}
-#packStage .pklogo .splogo{position:absolute;top:-1.5mm;bottom:-1mm;right:5mm;height:calc(100% + 2.5mm);width:min(40mm,calc(100cqw - 10mm))}
-@container (max-width:31.2mm){#packStage .pklogo .splogo{display:none}}
-#packStage .pkpage.pkq{display:flex;flex-direction:column}
-#packStage .pkq .pkbody{flex:none;display:flow-root}
-#packStage .pkqsp{flex:1 1 0;min-height:0;position:relative;container-type:size}
-#packStage .pkqr{position:absolute;right:0;bottom:1mm;width:22mm;text-align:center;font-size:6.5pt;line-height:1.2;color:#333}
-#packStage .pkqr .spqr{display:block;width:22mm;height:22mm}
-@container (max-height:31mm){#packStage .pkqr{display:none}}
 .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
 .packbtn{display:block;width:100%;margin:0;padding:14px 16px;border-radius:10px;border:0;background:#d6a92a;color:#14284b;font-weight:800;font-size:1.05em;text-align:center;cursor:pointer}
 .packbtn small{display:block;font-weight:500;font-size:.78em;margin-top:2px}
-      .pkhead{display:flex;justify-content:space-between;align-items:flex-end;background:#14284b;color:#fff;padding:2.5mm 4mm 2mm;border-left:2.2mm solid #d6a92a;margin-bottom:3mm}
-  .pkt{font-family:var(--cond);font-weight:900;font-size:16pt;text-transform:uppercase;letter-spacing:.02em}
-  .pks{font-size:7.6pt;opacity:.9}
-  .pkr{text-align:right;font-size:7.6pt}.pkbrand{color:#d6a92a;font-family:var(--cond);font-weight:900;font-size:9pt;margin-bottom:1.5mm}
-  #packStage table.pkinfo{border:0.8pt solid #14284b;margin-bottom:3mm;font-size:8pt}
-  #packStage .pkinfo th{background:#e9edf3;font-weight:700;width:auto;white-space:nowrap}
-  #packStage .pkinfo th,#packStage .pkinfo td{border:0.5pt solid #b7c0cf;padding:1mm 1.6mm}
-  .pkpod{display:flex;gap:6mm;margin:0 0 3mm}
-  .pp{flex:1;text-align:center;padding:1.5mm;border:0.8pt solid #999}
-  .pp.p1{background:#f7e7b1}.pp.p2{background:#e4e8ee}.pp.p3{background:#f3e0cc}
-  .ppt{font-family:var(--cond);font-weight:900;font-size:13pt;color:#14284b}.ppn{font-weight:700;font-size:10pt}.ppx{font-size:7.5pt;color:#555}
-  .pkh3{font-family:var(--cond);font-size:10.5pt;margin:2mm 0 1mm;color:#14284b;text-transform:none}
-  #packStage table.pktab{font-size:8pt}
-  #packStage .pktab th{background:#14284b;color:#fff;text-align:center;border:0.4pt solid #14284b;padding:1mm 1.2mm;font-size:7.6pt}
-  #packStage .pktab td{text-align:center;border:0;border-bottom:0.4pt solid #d5dbe5;padding:0.9mm 1.2mm}
-  #packStage .pktab .l{text-align:left}#packStage .pktab td.wrap{white-space:normal}
-  #packStage .pktab tr:nth-child(even) td{background:#f4f6f9}
-  #packStage .pktab tr.pl1 td{background:#f7e7b1}#packStage .pktab tr.pl3 td{background:#f3e0cc}
-  #packStage .pktab tr.pkdnf td{background:#f7e7b1}
-  .pktab .mul{font-weight:400;font-size:6.8pt;color:#d6a92a}
-  .pkwhy{font-size:7pt;color:#555}
-  .pkfn{font-size:7.4pt;margin-top:2mm;line-height:1.35}
-  .pkul{margin:0 0 2mm;padding-left:5mm;font-size:8pt}
-  .pkfoot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;border-top:0.8pt solid #d6a92a;padding-top:1mm;font-size:6.8pt;color:#555}
-  .pkfoot span:first-child{font-style:italic}
 
 .anav{display:flex;gap:4px;background:#0e1d38;padding:0 12px}
 .anav a{color:#fff;text-decoration:none;padding:10px 16px;font-weight:700;border-bottom:3px solid transparent}
@@ -185,10 +144,12 @@ ul.hits{list-style:none;margin:8px 0 0;padding:0}ul.hits li{border-top:1px solid
 </ul>
 </div></template>
 
-<div id="pdfStage" aria-hidden="true"></div><div id="packStage" aria-hidden="true"></div>
 <script>
-function pdfTitle(m){ var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], d=String(m.match.date||"").split("-"); var ds=d.length===3?(+d[2])+" "+M[+d[1]-1]+" "+d[0]:String(m.match.date||""); return (m.match.name||"Spectre Tactical Shooting - Club Shoot")+" - Results, "+ds; }
 
+/* test hooks exist only when a local test page sets window.SS_TEST = true (127.0.0.1 / localhost); never on the live site */
+var SS_TESTING = window.SS_TEST === true && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+var SS_FAKE = SS_TESTING && window.SS_ARCHIVE_FAKE || null, SS_FBTEST = SS_TESTING && window.SS_FIREBASE_TEST || null;
+function ssTestPdf(x){ if(SS_TESTING) window.__lastPdf = x; }
 /* ===================== FIREBASE CONFIG – FILL IN HERE =====================
    Live sync is optional. Filled in 24 Oct 2026 for project spectre-scoring-5ddda (Firestore africa-south1). If they are ever cleared/placeholdered
    (Firebase console → Project settings → Your apps → Web app → SDK setup → Config),
@@ -241,6 +202,23 @@ var SS_FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.14.1/"; /* modular 
   window.prompt = function(m){ console.warn("native prompt() blocked – use uiPrompt:", m); return null; };
 })();
 
+/* ===================== Qualifier results: public "results copy" (verify/{rt}) =====================
+   Shared by archive.html (attendance) and the publisher tool. A qualifier archive record (kind "qualifier") -> the same
+   { kind:"results", match, tables } shape the club shoots' results copies have, so attendance (atRow) and verify.html read it unchanged.
+   Only: match name/date/venue, course name, and per shooter name, division · category, PASS / FAIL / DNF and points.
+   Never member numbers, ID or cell numbers, e-mail, squads, reasons or correction history. */
+function qualResultsCopy(d, idx){ d = d || {}; idx = idx || {}; var mt = d.match || {}, q = d.qualifier || {};
+  var st = function(r){ return r.status === "PASS" ? "PASS" : r.status === "FAIL" ? "FAIL" : "DNF"; };
+  return { kind: "results", qualifier: true, match: { name: String(mt.name || idx.matchName || ""), date: String(mt.date || idx.date || ""), venue: String(mt.venue || idx.venue || ""), md: "" },
+    publishedAt: String(d.publishedAt || idx.publishedAt || ""),
+    tables: [{ t: "Qualifier results", s: String(q.name || q.short || "Qualifier") + (q.minPoints != null ? " \u00b7 pass = " + q.minPoints + "+ of " + q.maxPoints + " points and within par on every check" : "") + " \u00b7 pass / fail, not ranked",
+      h: ["#", "Shooter", "Class", "Points"],
+      r: (d.results || []).map(function(r){ return [st(r), String(r.name || "").slice(0, 120), [r.division, r.category].filter(Boolean).join(" \u00b7 ").slice(0, 80) || "\u2013", r.points == null ? "" : String(r.points)]; }) }] };
+}
+/* refuse anything that looks like an e-mail, an SA ID number (13 digits) or a phone number (9+ digits in a row) */
+function qualCopyClean(copy){ var s = JSON.stringify(copy); return !/@/.test(s) && !/\d[\d \-]{7,}\d/.test(s.replace(/"publishedAt":"[^"]*"|"date":"[^"]*"/g, "")); }
+if(typeof module !== "undefined" && module.exports) module.exports = { qualResultsCopy: qualResultsCopy, qualCopyClean: qualCopyClean };
+
 </script>
 <script>
 /* ===================== score sheet renderer – shared by the app (print / PDF) and the public archive page =====================
@@ -291,7 +269,7 @@ function sheetRender(d, sigs, printed){
   var fns = [], fnOf = function(r){ if(!r || !r.note) return ""; fns.push({ no: r.no, text: r.note }); return '<sup class="fn">' + fns.length + '</sup>'; };
   var cvr = d.neg !== false && (d.rows || []).some(function(r){ return !r.none && sheetCov(r) > 0; }), cvl = [];
   var cols = 12 + (cvr ? 1 : 0) + (anySig ? 1 : 0);
-  h += '<table class="shst"><tr><th>Stage</th><th>HZ</th><th>PZI</th><th>PZII</th><th>Miss</th><th>Steel standing</th><th>Proc. / pen.</th><th>No-shoot</th><th>Raw time</th><th>' + (d.neg ? "Penalty time" : "Penalty pts") + '</th>' + (cvr ? '<th>Cover bonus</th>' : "") + '<th>Stage score</th><th>Place</th>' + (anySig ? '<th>Shooter e-sig.</th>' : "") + '</tr>';
+  h += '<table class="shst"><tr><th>Stage</th><th>HZ</th><th>PZI</th><th>PZII</th><th>Miss</th><th>Steel standing</th><th>Proc. / pen.</th><th>No-shoot</th><th>Raw time</th><th>' + (d.neg !== false ? "Penalty time" : "Penalty pts") + '</th>' + (cvr ? '<th>Cover bonus</th>' : "") + '<th>Stage score</th><th>Place</th>' + (anySig ? '<th>Shooter e-sig.</th>' : "") + '</tr>';
   (d.rows || []).forEach(function(r){
     var name = '<b>' + e(r.no) + '</b> ' + e(r.title);
     if(r.none){ h += '<tr><td>' + name + '</td><td colspan="' + (cols - 1) + '" class="c">' + (r.cancelled ? 'Cancelled – not counted' : 'Not scored') + fnOf(r) + '</td></tr>'; return; }
@@ -809,17 +787,6 @@ function spLogoSVG(key){
 }
 /* filler between the two flex children of a header (pack: navy bar, white + gold; sheet: white, navy + gold) */
 function spLogoGap(cls, key){ var s = spLogoSVG(key); return s ? '<div class="' + cls + '">' + s + '</div>' : ""; }
-/* top-right of the first page of the plain prints (results, squad sheet), on the title line: shown only when the printed title
-   (bold 16pt condensed, A4 portrait, 186 mm wide) leaves at least 8 mm clear before a 22 mm logo, measured with the same font on a canvas */
-function spLogoCorner(title){
-  var s = spLogoSVG("onwhite"); if(!s) return "";
-  try{
-    var fam = (getComputedStyle(document.documentElement).getPropertyValue("--cond") || "sans-serif").trim();
-    var c = document.createElement("canvas").getContext("2d"); c.font = "bold 16pt " + fam;
-    var mm = 96 / 25.4; if(c.measureText(String(title || "")).width + (8 + 22) * mm > 186 * mm) return "";
-  }catch(e){ return ""; }
-  return '<div class="prlogo">' + s + '</div>';
-}
 /* ===================== "Scan to verify" QR on score sheets =====================
    A published sheet carries vt = a random 128-bit base64url token; verify/{vt} in Firestore holds a public, read-only copy of that one
    sheet, shown by verify.html#t=TOKEN. The QR is built offline (vendor/qrcode.min.js, Kazuhiko Arase, MIT) and drawn as vector. */
@@ -842,9 +809,6 @@ function spQRPdf(doc, tok, x, y, w){ if(!spTokOk(tok)) return false; var m = spQ
   doc.setFillColor(255, 255, 255); doc.rect(x - 2 * k, y - 2 * k, w + 4 * k, w + 4 * k, "F"); doc.setFillColor(0, 0, 0);
   spQRRuns(m).forEach(function(r){ doc.rect(x + r[1] * k, y + r[0] * k, r[2] * k + 0.05, k + 0.05, "F"); }); return true; }
 /* ---------- match-level "Verify these results here" QR on the printable results packs ---------- */
-/* HTML packs: a filler under the page content (flex column, takes only the page's left-over height) with the QR at its bottom
-   right; a size container query hides it when the left-over space is too small. Nothing above it moves. */
-function spResultsQR(tok){ if(!spTokOk(tok)) return ""; var s = spQRSVG(spVerifyURL(tok)); return s ? '<div class="pkqsp"><div class="pkqr">' + s + '<div class="pkqrc">Verify these results here</div></div></div>' : ""; }
 /* jsPDF packs: ends[p] = y of the last thing drawn on page p. QR goes on the last page, else page 1, only into empty space above the footer. */
 function spQRPdfPlace(doc, tok, ends, R, BOT, cap){ if(!spTokOk(tok)) return 0; var n = doc.getNumberOfPages(), lim = BOT - 80, p = 0;
   if(ends[n] != null && ends[n] < lim) p = n; else if(ends[1] != null && ends[1] < lim) p = 1;
@@ -900,35 +864,52 @@ function atVerifyDoc(name, rts, made, year){ return { v: 2, kind: "attendance", 
 /* Results packs for results-only (kind:"results") archive records, the season standings PDF and the participation summary.
    Standalone: reuses (read-only) VPC, vpDate, vpDocKit from vpdf-pack.js; nothing there is changed. Exposes window.ROPACK. */
 (function(){
-function nkey(n){ var s=String(n||"").trim().replace(/\s+/g," "),c=/^([^,]+),\s*(.+)$/.exec(s); if(c) s=c[2]+" "+c[1]; return s.toLowerCase(); }
+/* shoot points: ONE implementation, shared with the archive page's season standings (window.SSPTS) */
+var SSPTS=window.SSPTS=(function(){
+  function num(x){ var v = parseFloat(String(x == null ? "" : x).replace(/[^\d.\-]/g, "")); return isFinite(v) ? v : null; }
+  /* "Harding, Bill" and "Bill Harding" are the same shooter */
+  function nkey(n){ var s = String(n || "").trim().replace(/\s+/g, " "), c = /^([^,]+),\s*(.+)$/.exec(s); if(c) s = c[2] + " " + c[1]; return s.toLowerCase(); }
+  /* results-only records: mode = force || d.standings || "avg" ("avg" | "sum" | "best" | a discipline id) */
+  function roPoints(d, force){
+    if(d.stageRes){ var rr = d.stageRes.rows, ok = rr.filter(function(r){ return !r.status && r.total > 0; }), o = {}, bt = Math.min.apply(null, ok.map(function(r){ return r.total; }));
+      rr.forEach(function(r){ o[nkey(r.name)] = r.status ? { name: r.name, pct: 0, why: r.status } : { name: r.name, pct: Math.round(bt / r.total * 10000) / 100 }; }); return o; }
+    var ds = d.disciplines || [], mode = force || d.standings || "avg", per = {}, out = {};
+    ds.forEach(function(x){ var vs = x.rows.map(function(r){ return r.val; }).filter(function(v){ return v > 0; }); if(!vs.length) return;
+      var best = x.high ? Math.max.apply(null, vs) : Math.min.apply(null, vs);
+      x.rows.forEach(function(r){ var k = nkey(r.name), p = per[k] = per[k] || { name: r.name, d: {} }; p.d[x.id] = r.val > 0 ? (x.high ? r.val / best : best / r.val) * 100 : 0; }); });
+    var use = ds.filter(function(x){ return mode === "avg" || mode === "sum" || mode === "best" || x.id === mode; });
+    Object.keys(per).forEach(function(k){ var p = per[k], v = use.map(function(x){ return p.d[x.id] || 0; }), s;
+      if(mode === "avg") s = v.reduce(function(a, b){ return a + b; }, 0) / (v.length || 1);
+      else if(mode === "best") s = Math.max.apply(null, v.concat([0]));
+      else s = v.reduce(function(a, b){ return a + b; }, 0);
+      var why = use.map(function(x){ return x.t + " " + (p.d[x.id] != null ? p.d[x.id].toFixed(2) : "not shot"); }).join(", ");
+      if(!use.some(function(x){ return p.d[x.id] != null; })) return;
+      out[k] = { name: p.name, pct: Math.round(s * 100) / 100, why: why, ro: 1, d: p.d }; });
+    return out;
+  }
+  /* full score-sheet records: overall result; d.neg !== false = time match (lowest wins), neg:false = points match (highest wins) */
+  function shootPoints(d, force){
+    if(d && d.kind === "results") return roPoints(d, force);
+    var sh = (d && d.sheets) || [], neg = d && d.neg !== false, ranked = [], out = {};
+    sh.forEach(function(s){ var ok = s.ov && /^\d+/.test(String(s.ov.place)), t = ok ? num(s.ov.total) : null; if(t != null && t > 0) ranked.push({ s: s, t: t }); else out[nkey(s.sh.name)] = { name: s.sh.name, pct: 0, why: s.ov ? String(s.ov.place || "").replace(/^Not ranked – /, "") || "not ranked" : "not ranked" }; });
+    if(ranked.length){ var best = neg ? Math.min.apply(null, ranked.map(function(r){ return r.t; })) : Math.max.apply(null, ranked.map(function(r){ return r.t; }));
+      ranked.forEach(function(r){ var p = neg ? best / r.t * 100 : (best > 0 ? r.t / best * 100 : 0); out[nkey(r.s.sh.name)] = { name: r.s.sh.name, pct: Math.round(p * 100) / 100 }; }); }
+    return out;
+  }
+  return { num: num, nkey: nkey, roPoints: roPoints, shootPoints: shootPoints };
+})();
+var nkey=SSPTS.nkey;
+function roPoints(d){ return SSPTS.roPoints(d); }
 function f2(n){ return n==null?"":(Math.round(n*100)/100).toFixed(2); }
 function ordn(n){ var s=["th","st","nd","rd"],v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
 function places(d){ var rs=d.rows.filter(function(r){return r.val!=null;}).slice().sort(function(a,b){return d.high?b.val-a.val:a.val-b.val;});
   rs.forEach(function(r,i){ r._pl=i>0&&r.val===rs[i-1].val?rs[i-1]._pl:i+1; }); return { ranked: rs, dnf: d.rows.filter(function(r){return r.val==null;}) }; }
 /* shoot points, same rules as the live archive standings */
-function roPoints(d){
-  if(d.stageRes){ var rr=d.stageRes.rows, ok=rr.filter(function(r){return !r.status&&r.total>0;}), o={}, bt=Math.min.apply(null,ok.map(function(r){return r.total;}));
-    rr.forEach(function(r){ o[nkey(r.name)]= r.status?{name:r.name,pct:0,why:r.status}:{name:r.name,pct:Math.round(bt/r.total*10000)/100}; }); return o; }
-  var ds=d.disciplines||[], mode=d.standings||"avg", per={}, out={};
-  ds.forEach(function(x){ var vs=x.rows.map(function(r){return r.val;}).filter(function(v){return v>0;}); if(!vs.length) return; var best=x.high?Math.max.apply(null,vs):Math.min.apply(null,vs);
-    x.rows.forEach(function(r){ var k=nkey(r.name),p=per[k]=per[k]||{name:r.name,d:{}}; p.d[x.id]=r.val>0?(x.high?r.val/best:best/r.val)*100:0; }); });
-  var use=ds.filter(function(x){return mode==="avg"||x.id===mode;});
-  Object.keys(per).forEach(function(k){ var p=per[k], v=use.map(function(x){return p.d[x.id]||0;}), s=mode==="avg"?v.reduce(function(a,b){return a+b;},0)/(v.length||1):v.reduce(function(a,b){return a+b;},0);
-    if(!use.some(function(x){return p.d[x.id]!=null;})) return; out[k]={name:p.name,pct:Math.round(s*100)/100,d:p.d}; });
-  return out; }
-function fullPoints(d){ var out={}, rk=[]; (d.sheets||[]).forEach(function(s){ var ok=s.ov&&/^\d+/.test(String(s.ov.place)), t=ok?parseFloat(String(s.ov.total)):null; if(t>0) rk.push({s:s,t:t}); else out[nkey(s.sh.name)]={name:s.sh.name,pct:0,why:"not ranked"}; });
-  var b=Math.min.apply(null,rk.map(function(r){return r.t;})); rk.forEach(function(r){ out[nkey(r.s.sh.name)]={name:r.s.sh.name,pct:Math.round(b/r.t*10000)/100}; }); return out; }
-function pts(d){ return d.kind==="results"?roPoints(d):fullPoints(d); }
-function standings(ms){ var P={};
-  ms.forEach(function(m){ var sp=pts(m.data); Object.keys(sp).forEach(function(k){ var x=sp[k],p=P[k]=P[k]||{name:x.name,per:{}}; p.per[m.id]=x; }); });
-  var rows=Object.keys(P).map(function(k){ var p=P[k], v=ms.filter(function(m){return p.per[m.id];}).map(function(m){return p.per[m.id].pct;}).sort(function(a,b){return b-a;});
-    return {key:k,name:p.name,per:p.per,shoots:v.length,total:Math.round(v.reduce(function(a,b){return a+b;},0)*100)/100,high:v[0]||0}; });
-  rows.sort(function(a,b){return b.total-a.total||b.shoots-a.shoots||b.high-a.high||a.name.localeCompare(b.name);});
-  rows.forEach(function(r,i){ r.place=i>0&&r.total===rows[i-1].total&&r.shoots===rows[i-1].shoots&&r.high===rows[i-1].high?rows[i-1].place:i+1; }); return rows; }
 function discLabel(m){ var d=m.data;
   if(d.kind!=="results"){ var f={}; (d.stages||[]).forEach(function(s){(s.firearms||[]).forEach(function(x){f[x]=1;});}); var a=Object.keys(f).map(function(x){return x[0].toUpperCase()+x.slice(1);}); return a.join(", ")+" (multi-gun, "+(d.stages||[]).length+" stages)"; }
   if(d.stageRes){ var t=/Tactical:\s*([^-]+?)\s*-/.exec(d.source.title||""); return (t?t[1].replace("/"," and "):"")+" (combined, "+d.stageRes.stages.length+" stages)"; }
   return d.disciplines.map(function(x){ return x.t+(x.stages?" ("+x.stages.length+" stage"+(x.stages.length>1?"s":"")+")":""); }).join(", "); }
+function discs0(d){ return d.disciplines||[]; }
 function mdOf(m){ return (m.data.match||{}).md||""; }
 var FOOT_SRC=function(id){ return "Compiled from the original club score sheet  |  Record "+id+"  |  Hit counts not recorded (n/r)"; };
 
@@ -936,7 +917,7 @@ var FOOT_SRC=function(id){ return "Compiled from the original club score sheet  
 function roPack(m, fonts){
   var d=m.data, mt=d.match, M={venue:mt.venue,short:vpDate(mt.date,true),name:mt.name}, K=vpDocKit(fonts,M), L=K.L, R=K.R, T=K.txt;
   var sub=mt.name+"  |  Results-only record  |  ";
-  var sp=roPoints(d), mode=d.standings;
+  var sp=roPoints(d), mode=d.standings||"avg", mdisc=discs0(d).filter(function(x){return x.id===mode;})[0];
   var podium=function(list){ K.y+=11.3; var px=[[L,280.6],[297.6,544.3],[561.3,R]], pf=[VPC.p1,VPC.p2,VPC.p3];
     [0,1,2].forEach(function(i){ var r=list[i], x0=px[i][0], x1=px[i][1], cx=(x0+x1)/2; K.box(x0,K.y,x1-x0,53.4,pf[i]); K.stroke(i?VPC.border:VPC.gold,1.2); K.doc.rect(x0,K.y,x1-x0,53.4,"S");
       T(["1ST","2ND","3RD"][i],cx,K.y+18.6,"BarlowCondensed-ExtraBold",17,VPC.navy,"c"); T(r?r.name:"-",cx,K.y+35.8,"Barlow-Bold",12,VPC.text,"c"); T(r?r.label:"",cx,K.y+50,"Barlow-Regular",9,VPC.muted,"c"); });
@@ -951,7 +932,7 @@ function roPack(m, fonts){
     var ok=st.rows.filter(function(r){return !r.status;}).sort(function(a,b){return a.total-b.total;}), lead=ok.length?ok[0].total:0;
     ok.forEach(function(r,i){ ovRows.push({pl:i+1,name:r.name,cells:r.st.map(function(x){return x==="DNF"?"DNF":f2(x.fin);}),total:f2(r.total),gap:i?"+"+f2(r.total-lead):"-",label:"Total "+f2(r.total)+" s"}); });
     st.rows.filter(function(r){return r.status;}).forEach(function(r){ ovOther.push({rk:/DQ/.test(r.status)?"DQ":"DNF",name:r.name,cells:r.st.map(function(x){return x==="DNF"?"DNF":x&&x.fin!=null?f2(x.fin):"-";}),total:"-",gap:r.status}); }); }
-  else { how=mode==="avg"?"Shoot points = average of the "+discs.length+" discipline scores, each out of 100 (a discipline not shot or not finished counts 0)":"Shoot points = "+discs.filter(function(x){return x.id===mode;})[0].t+" result out of 100 (winner's time / your time x 100)";
+  else { how=mode==="avg"?"Shoot points = average of the "+discs.length+" discipline scores, each out of 100 (a discipline not shot or not finished counts 0)":mode==="sum"?"Shoot points = sum of the "+discs.length+" discipline scores, each out of 100 (a discipline not shot counts 0)":mode==="best"?"Shoot points = each shooter's better discipline score, out of 100":"Shoot points = "+(mdisc?mdisc.t:mode)+" result out of 100 ("+(mdisc&&mdisc.high?"your score / winner's score":"winner's time / your time")+" x 100)";
     var all=Object.keys(sp).map(function(k){return sp[k];}).sort(function(a,b){return b.pct-a.pct||a.name.localeCompare(b.name);});
     var pl=0; all.forEach(function(p,i){ var cells=discs.map(function(x){ var r=x.rows.filter(function(y){return nkey(y.name)===nkey(p.name);})[0]; if(!r) return "not shot"; if(r.val==null) return r.status==="DQ"?"DQ":"DNF"; return f2(r.val)+" "+x.unit+"  ("+f2(p.d[x.id])+")"; });
       if(p.pct>0){ pl=i>0&&all[i-1].pct===p.pct?pl:i+1; ovRows.push({pl:pl,name:p.name,cells:cells,total:f2(p.pct),gap:"",label:f2(p.pct)+" points"}); }
@@ -960,7 +941,7 @@ function roPack(m, fonts){
   var ic=[L,107.7,283.5,365.7,470.6,561.3,R];
   K.info([["Match",mt.name,"Date",vpDate(mt.date),"Venue",mt.venue+" ("+mt.venueTag+")"],["Match Director",mt.md||"Not recorded","Disciplines",discLabel(m),"Shooters",String(m.idx.shooters)]],ic);
   podium(ovRows);
-  K.heading(st?"OVERALL RESULTS (sum of stage final times, seconds)":"OVERALL RESULTS ("+(mode==="avg"?"shoot points out of 100":"handgun result")+")");
+  K.heading(st?"OVERALL RESULTS (sum of stage final times, seconds)":"OVERALL RESULTS ("+(mode==="avg"?"shoot points out of 100":mode==="sum"?"sum of discipline points":mode==="best"?"better discipline, out of 100":(mdisc?mdisc.t.toLowerCase():mode)+" result")+")");
   var hc=st?st.stages.map(function(s){return {t:s.t+" (s)"};}):discs.map(function(x){return {t:x.t+" "+(x.unit==="pts"?"(pts)":"(s)")+"\n(points /100)"};});
   var c=cols(0,hc.length+(st?2:1),0);
   var head=[{t:"Rank"},{t:"Shooter",a:"l"}].concat(hc).concat(st?[{t:"Total (s)"},{t:"Gap to 1st"}]:[{t:mode==="avg"?"Shoot points":"Points"}]);
@@ -1014,10 +995,20 @@ function roPack(m, fonts){
 }
 
 /* ---------- season standings ---------- */
+/* how each shoot of the season was scored, worked out from the records themselves (no dates or splits written in here) */
+function splitText(ms){ ms=ms.slice().sort(function(a,b){return String(a.idx.date).localeCompare(String(b.idx.date));}); var MN=["January","February","March","April","May","June","July","August","September","October","November","December"], mon=function(m){ return MN[+String(m.idx.date).slice(5,7)-1]||String(m.idx.date||m.id); };
+  var full=ms.filter(function(m){return m.data.kind!=="results";}).map(mon), out=[], two=false;
+  ms.filter(function(m){return m.data.kind==="results";}).forEach(function(m){ var d=m.data, md=d.standings||"avg", ds=d.disciplines||[], dx=ds.filter(function(x){return x.id===md;})[0];
+    if(d.stageRes){ out.push(mon(m)+": one combined stage list ("+discLabel(m)+"), scored on the total time"); return; }
+    if(ds.length>1&&md==="avg") two=true;
+    out.push(mon(m)+": "+discLabel(m)+(ds.length<2?"":md==="avg"?", average of the disciplines":md==="sum"?", disciplines added":md==="best"?", better discipline counts":", counts its "+(dx?dx.t:md)+" result only")); });
+  return (two?"Shoots with separate discipline lists (results-only records): each discipline is scored out of 100 and the shoot points are the average; a discipline not shot or not finished counts 0, so a shooter only scores 100 for the shoot by winning every discipline. ":"")+
+    (out.length?"Results-only shoots: "+out.join("; ")+". ":"")+(full.length?"Full score-sheet shoots ("+full.join(", ")+") are scored on the overall (all stages) result. ":"")+"A shooter not ranked at a shoot (DNF or DQ) scores 0 for it but still counts as attended."; }
 function seasonPdf(ms, rows, fonts, gen, o){ o=o||{}; var Y=o.year||String(ms[0]&&ms[0].idx.date||"").slice(0,4), MN=["January","February","March","April","May","June","July","August","September","October","November","December"], mo=ms.map(function(m){return +String(m.idx.date).slice(5,7);}).filter(function(x){return x>0;}), span=mo.length?MN[Math.min.apply(null,mo)-1]+(mo.length>1?" - "+MN[Math.max.apply(null,mo)-1]:""):"";
-  var M={venue:"Somerset West Pistol Club",short:"Season "+Y,name:Y+" season"}, K=vpDocKit(fonts,M), L=K.L, R=K.R;
+  var vs=[]; ms.forEach(function(m){ var v=(m.data&&m.data.match&&m.data.match.venue)||m.idx.venue||""; if(v&&vs.indexOf(v)<0) vs.push(v); }), venue=vs.join(" / ")||"Not recorded";
+  var M={venue:venue,short:"Season "+Y,name:Y+" season"}, K=vpDocKit(fonts,M), L=K.L, R=K.R;
   K.page(Y+" SEASON STANDINGS","Spectre Tactical Shooting - Club Shoot  |  "+ms.length+" club shoots  |  "+rows.length+" shooters","Season standings");
-  K.info([["Season",Y+(span?" ("+span+")":""),"Club shoots",String(ms.length),"Venue","Somerset West Pistol Club (SWPC)"],["Generated",gen,"Counting",o.counting||"All shoots count","Shooters",String(rows.length)]],[L,107.7,283.5,365.7,470.6,561.3,R]);
+  K.info([["Season",Y+(span?" ("+span+")":""),"Club shoots",String(ms.length),"Venue",venue],["Generated",gen,"Counting",o.counting||"All shoots count","Shooters",String(rows.length)]],[L,107.7,283.5,365.7,470.6,561.3,R]);
   K.y+=18; K.heading("STANDINGS"); 
   var c=[L,79.35,277.8,377.8,477.8,577.8,R];
   var b=rows.map(function(r){ return {fills:r.place<=3?[[VPC.p1,VPC.p2,VPC.p3][r.place-1]]:[],cells:[{t:String(r.place),f:"Barlow-Bold"},{t:r.name,a:"l",f:"Barlow-Bold"},{t:f2(r.total),f:"Barlow-Bold"},{t:r.shoots+"/"+ms.length},{t:r.shoots?(r.total/r.shoots).toFixed(1):"-"},{t:f2(r.high)}]}; });
@@ -1027,37 +1018,12 @@ function seasonPdf(ms, rows, fonts, gen, o){ o=o||{}; var Y=o.year||String(ms[0]
   K.table(c2,[{t:"Date",a:"l"},{t:"Disciplines",a:"l"},{t:"Match Director",a:"l"},{t:"Shooters"},{t:"Record",a:"l"}],ms.map(function(m){ return {cells:[{t:vpDate(m.idx.date,true),a:"l",f:"Barlow-Bold"},{t:discLabel(m),a:"l"},{t:mdOf(m)||"Not recorded",a:"l",c:mdOf(m)?VPC.text:VPC.muted},{t:String(m.idx.shooters)},{t:m.id,a:"l"}]}; }),15.4,16);
   K.y+=18; K.heading("HOW POINTS ARE CALCULATED"); K.y+=9;
   ["Each club shoot gives points out of 100. On time-plus-penalties matches (lowest total wins, Spectre rules) the winner scores 100 and everyone else scores winner's total / your total x 100. On points-scored disciplines it is your score / winner's score x 100.",
-   "Shoots with two separate discipline lists (handgun and long gun, results-only records): each discipline is scored out of 100 and the shoot points are the average of the two; a discipline not shot or not finished counts 0. On two-discipline shoots, your points are the average of your two discipline scores, each out of 100, so a shooter only scores 100 for the shoot by winning both disciplines."+(Y==="2026"?" The September shoot counts its handgun result only.":""),
-   Y!=="2026"?"Full score-sheet shoots are scored on the overall (all stages) result. A shooter not ranked at a shoot (DNF or DQ) scores 0 for it but still counts as attended.":"February, April and May were recorded as one combined stage list and are split as the match director confirmed: Stages 1-2 handgun, Stage 3 rifle (February, April) or shotgun (May). The October shoot is scored on its overall result. A shooter not ranked at a shoot (DNF or DQ) scores 0 for it but still counts as attended.",
+   splitText(ms),
    "Season points = the sum of all shoots attended. Shoots attended = shoots where the shooter appears in the results of at least one discipline (x of "+ms.length+" held). Ties: more shoots, then the best single shoot."+(o.counting&&o.counting!=="All shoots count"?" Counting: "+o.counting+" (only those shoots are added).":"")].forEach(function(t){ K.para("\u2022  "+t,"Barlow-Regular",8.6,VPC.text,12.3); });
   return K.finish("Compiled from the original club score sheets and the published Spectre score sheet archive  |  Generated "+gen,Y+" season standings","Spectre Tactical Shooting - "+Y+" season standings");
 }
 
-/* ---------- participation summary: one page per shooter ---------- */
-function placing(m, key){ var d=m.data, out=[];
-  if(d.kind!=="results"){ var s=d.sheets.filter(function(x){return nkey(x.sh.name)===key;})[0]; if(!s) return null; var p=/^\d+/.test(String(s.ov.place)), pn=parseInt(s.ov.place,10);
-    return [{disc:"Overall (all stages)",res:p?String(s.ov.total):"-",pl:p?ordn(pn)+" of "+s.ov.of:String(s.ov.place||"Not ranked")}]; }
-  if(d.stageRes){ var rr=d.stageRes.rows, r=rr.filter(function(x){return nkey(x.name)===key;})[0]; if(!r) return null; var ok=rr.filter(function(x){return !x.status;}).sort(function(a,b){return a.total-b.total;});
-    return [{disc:"Overall (combined)",res:r.status?"-":f2(r.total)+" s",pl:r.status?r.status:ordn(ok.indexOf(r)+1)+" of "+ok.length}]; }
-  d.disciplines.forEach(function(x){ var r=x.rows.filter(function(y){return nkey(y.name)===key;})[0]; if(!r) return; var P=places(x);
-    out.push({disc:x.t,res:r.val==null?"-":f2(r.val)+" "+x.unit,pl:r.val==null?(r.status||"DNF"):ordn(r._pl)+" of "+P.ranked.length}); });
-  (d.unranked||[]).forEach(function(u){ if(nkey(u.name)===key) out.push({disc:u.disc+" (not ranked)",res:u.val,pl:"Not ranked"}); });
-  return out.length?out:null; }
-function partPdf(ms, rows, fonts, gen){
-  var M={venue:"Somerset West Pistol Club",short:"Season 2026",name:"2026 season"}, K=vpDocKit(fonts,M), L=K.L, R=K.R;
-  rows.forEach(function(r){
-    K.page("PARTICIPATION SUMMARY  |  "+r.name.toUpperCase(),"Spectre Tactical Shooting - Club Shoot  |  2026 season  |  Official club shoots at Somerset West Pistol Club",r.name);
-    K.info([["Shooter",r.name,"Season","2026","Club shoots","Attended "+r.shoots+" of "+ms.length],["Club","Spectre Tactical Shooting","Venue","Somerset West Pistol Club","Season rank",ordn(r.place)+" of "+rows.length+" ("+f2(r.total)+" pts)"]],[L,107.7,283.5,365.7,470.6,561.3,R]);
-    K.y+=18; K.heading("SHOOTS ATTENDED"); 
-    var c=[L,130,300,440,540,650,R], b=[];
-    ms.forEach(function(m){ var pp=placing(m,r.key); if(!pp) return; pp.forEach(function(p,i){ b.push({cells:[{t:i?"":vpDate(m.idx.date,true),a:"l",f:"Barlow-Bold"},{t:i?"":discLabel(m),a:"l"},{t:p.disc,a:"l"},{t:p.res},{t:p.pl,f:"Barlow-Bold",c:/DNF|DQ|Not ranked/.test(p.pl)?VPC.red:VPC.text},{t:i?"":m.id,a:"l",c:VPC.muted}]}); }); });
-    K.table(c,[{t:"Date",a:"l"},{t:"Disciplines shot at the shoot",a:"l"},{t:"Discipline / result",a:"l"},{t:"Result"},{t:"Placing"},{t:"Record",a:"l"}],b,15.4,15.2);
-    K.y+=14; K.para("This summary lists the Spectre Tactical Shooting club shoots (practical sport-shooting matches under the Spectre rules) in which the shooter took part during 2026, compiled from the original club score sheets and the published score sheet archive. Each record can be checked on the online archive by its record id. Generated "+gen+".","Barlow-Regular",8.0,VPC.foot,10.4);
-  });
-  return K.finish("Compiled from the original club score sheets and the published Spectre score sheet archive  |  Generated "+gen,"2026 participation summary","Spectre Tactical Shooting - 2026 participation summary");
-}
-
-window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:standings};
+window.ROPACK={roPack:roPack,seasonPdf:seasonPdf};
 })();
 
 </script>
@@ -1069,13 +1035,13 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
   var AU = null, auth = null, ME = { ready: false, user: null, prof: null, admin: false }, GATE = { view: "in", msg: "", busy: false };
   function sdk(){
     if(db) return Promise.resolve();
-    var cfg = window.SS_FIREBASE_TEST || window.SS_FIREBASE_CONFIG, base = window.SS_FIREBASE_SDK;
+    var cfg = SS_FBTEST || window.SS_FIREBASE_CONFIG, base = window.SS_FIREBASE_SDK;
     return Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]).then(function(m){
       var a = m[0].initializeApp(cfg, "archive"); F = m[1]; db = F.getFirestore(a); AU = m[2]; auth = AU.getAuth(a);   /* memory cache only: no archive data is kept on the device */
       if(cfg.emulator){ F.connectFirestoreEmulator(db, cfg.emulator, 8085); AU.connectAuthEmulator(auth, "http://" + cfg.emulator + ":9099", { disableWarnings: true }); }
     });
   }
-  function member(){ return !!(window.SS_ARCHIVE_FAKE || (ME.user && (ME.admin || (ME.prof && ME.prof.approved === true)))); }
+  function member(){ return !!(SS_FAKE || (ME.user && (ME.admin || (ME.prof && ME.prof.approved === true)))); }
   function loadMe(u){
     ME.user = u && !u.isAnonymous ? u : null; ME.prof = null; ME.admin = false; LIST = null; MDATA = {};
     if(!ME.user) return Promise.resolve();
@@ -1090,7 +1056,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     });
   }
   function gateStart(){
-    if(window.SS_ARCHIVE_FAKE){ ME.ready = true; route(); return; }
+    if(SS_FAKE){ ME.ready = true; route(); return; }
     sdk().then(function(){ AU.onAuthStateChanged(auth, function(u){ if(ME.ready && !u && !ME.user) return;   /* still signed out: do not wipe a half-filled form */ ME.ready = false; loadMe(u).then(function(){ ME.ready = true; userBar(); route(); }); }); }).catch(function(er){ ME.ready = true; fail(er); });
   }
   function userBar(){ var n = document.getElementById("navUser"); if(!n) return;
@@ -1170,7 +1136,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
   function defYear(){ var ys = years(), now = String(new Date().getFullYear()); return ys.indexOf(now) >= 0 ? now : (ys.filter(function(y){ return /^\d+$/.test(y); })[0] || ys[0] || now); }
   function navY(){ document.getElementById("navRes").setAttribute("href", YEAR ? "#y=" + encodeURIComponent(YEAR) : "#"); }
   function getList(){ if(LIST) return Promise.resolve(LIST);
-    if(window.SS_ARCHIVE_FAKE) return Promise.resolve(LIST = window.SS_ARCHIVE_FAKE.list.slice().sort(cmpM));
+    if(SS_FAKE) return Promise.resolve(LIST = SS_FAKE.list.slice().sort(cmpM));
     return sdk().then(function(){ return F.getDocs(F.query(F.collection(db, "archive"), F.where("hidden", "==", false))); }).then(function(q){
       return LIST = q.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).sort(cmpM); }); }
   function cmpM(a, b){ return String(b.date).localeCompare(String(a.date)) || String(b.publishedAt).localeCompare(String(a.publishedAt)); }
@@ -1210,7 +1176,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     }).catch(fail);
   }
   function matchData(id){ if(MDATA[id]) return MDATA[id];
-    if(window.SS_ARCHIVE_FAKE){ var fx = window.SS_ARCHIVE_FAKE.data[id] ? JSON.parse(JSON.stringify(window.SS_ARCHIVE_FAKE.data[id])) : null; if(fx){ fx.id = fx.id || id; packApply(fx, window.SS_ARCHIVE_FAKE.list.filter(function(x){ return x.id === id; })[0] || null); } return MDATA[id] = Promise.resolve(fx); }
+    if(SS_FAKE){ var fx = SS_FAKE.data[id] ? JSON.parse(JSON.stringify(SS_FAKE.data[id])) : null; if(fx){ fx.id = fx.id || id; packApply(fx, SS_FAKE.list.filter(function(x){ return x.id === id; })[0] || null); } return MDATA[id] = Promise.resolve(fx); }
     return MDATA[id] = sdk().then(function(){ return Promise.all([F.getDoc(F.doc(db, "archive", id, "data", "main")), F.getDoc(F.doc(db, "archive", id)).catch(function(){ return null; })]); }).then(function(r){ var d = r[0]; if(!d.exists() || !d.data().data) return null; var x = JSON.parse(d.data().data); x.id = id; packApply(x, r[1] && r[1].exists() ? r[1].data() : null); return x; }); }
   /* ---------- results pack text: admin-written on the archive record (archive/{id}.packText, a JSON string), over the text published with the match ----------
      packText = { stages: { "<stage no>": { desc, rounds } }, check: { method, corrNote, low, queries } } (raw text, one point per line). Blank = keep the published text. */
@@ -1225,7 +1191,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     if(pkLines(k.low).length) c.low = pkLines(k.low).map(function(l){ return l.split("|").map(function(v){ return v.trim(); }); });
     if(String(k.corrNote || "").trim()) c.corrNote = String(k.corrNote).trim();
     if(Object.keys(c).length) x.match.check = c; else delete x.match.check; }
-  function packTextWire(id, m){ if(!(window.SS_ARCHIVE_FAKE ? window.SS_ARCHIVE_FAKE.admin : ME.admin) || m.neg === false) return;
+  function packTextWire(id, m){ if(!(SS_FAKE ? SS_FAKE.admin : ME.admin) || m.neg === false) return;
     var o = m.packText || {}, os = o.stages || {}, ok = o.check || {}, pc = (m.pub && m.pub.check) || {}, c = document.createElement("details"); c.className = "card noprint"; c.id = "packTextAdm";
     var ta = function(id2, rows, v, ph){ return '<textarea id="' + id2 + '" rows="' + rows + '" placeholder="' + e(ph || "") + '" style="width:100%;font:inherit">' + e(v || "") + '</textarea>'; };
     c.innerHTML = '<summary><b>Admin: results pack text</b></summary><p class="small muted">Shown in the results pack PDF. Leave a box blank to keep the text published with the match (shown greyed). Names and text only – never ID or cell numbers.' + (m.packTextAt ? ' Last edited ' + e(String(m.packTextAt).slice(0, 16).replace("T", " ")) + ' UTC by ' + e(m.packTextBy) + '.' : "") + '</p>' +
@@ -1242,13 +1208,13 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
       var st = {}; (m.stages || []).forEach(function(s, i){ var d = v("pkd" + i), r = v("pkr" + i); if(d || r) st[String(s.no)] = { desc: d, rounds: r }; });
       var json = JSON.stringify({ stages: st, check: { method: v("pkm"), corrNote: v("pkc"), low: v("pkl"), queries: v("pkq") } });
       if(json.length > 20000){ await uiAlert("The pack text is too long (" + json.length + " characters; the limit is 20 000)."); return; }
-      var by = String(window.SS_ARCHIVE_FAKE ? "Admin" : (ME.prof ? ME.prof.first + " " + ME.prof.last : ME.user.email)).slice(0, 79), at = new Date().toISOString();
+      var by = String(SS_FAKE ? "Admin" : (ME.prof ? ME.prof.first + " " + ME.prof.last : ME.user.email)).slice(0, 79), at = new Date().toISOString();
       b.disabled = true; b.textContent = "Saving…";
       try{ await packTextSave(id, json, by, at); delete MDATA[id]; CUR = null; await uiAlert("Results pack text saved. The pack PDF now uses it."); route(); }
       catch(er){ b.disabled = false; b.textContent = "Save pack text"; await uiAlert("Could not save: " + (er && er.message || er)); } };
   }
   function packTextSave(id, json, by, at){ var p = { packText: json, packTextBy: by, packTextAt: at };
-    if(window.SS_ARCHIVE_FAKE){ var L = window.SS_ARCHIVE_FAKE.list.filter(function(x){ return x.id === id; })[0]; if(L) Object.assign(L, p); (window.SS_ARCHIVE_FAKE.packSaves = window.SS_ARCHIVE_FAKE.packSaves || []).push([id, p]); return Promise.resolve(); }
+    if(SS_FAKE){ var L = SS_FAKE.list.filter(function(x){ return x.id === id; })[0]; if(L) Object.assign(L, p); (SS_FAKE.packSaves = SS_FAKE.packSaves || []).push([id, p]); return Promise.resolve(); }
     return sdk().then(function(){ return F.updateDoc(F.doc(db, "archive", id), p); }); }
   /* ---------- one match ---------- */
   function loadMatch(id){
@@ -1277,7 +1243,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     app.innerHTML = head(m) + '<div class="card"><span class="robadge">Qualifier · not counted in the season standings</span>' +
       '<p style="margin:8px 0 0"><b>' + e(q.name || "Qualifier") + '</b></p><p class="small muted" style="margin:2px 0 0">' + zs.map(function(z){ return e(z.label) + " " + e(z.points); }).join(" · ") + ' · ' + e(q.rounds) + ' rounds · max ' + e(q.maxPoints) + ' · <b>pass ' + e(q.minPoints) + '+ points and within par on every stage</b>. Over par on any stage fails, whatever the points.</p>' +
       '<p class="small" style="margin:6px 0 0">' + rs.length + ' shooters · ' + np + ' pass · ' + nf + ' fail' + (rs.length - np - nf ? ' · ' + (rs.length - np - nf) + ' not finished' : "") + '</p></div>' +
-      '<div class="card"><h3 style="margin:0 0 4px">Results</h3><div class="scroll"><table class="restable" id="qualTbl"><tr><th>Shooter</th><th>Division / category</th>' + ck.map(function(c, i){ return '<th title="' + e(c.label) + ' · par ' + e(c.par) + ' s">S' + (i + 1) + '<br><span class="small muted">' + e(typeof c.par === "number" ? c.par.toFixed(1) : c.par) + ' s</span></th>'; }).join("") +
+      '<div class="card"><h3 style="margin:0 0 4px">Results</h3><div class="scroll"><table class="restable" id="qualTbl"><tr><th>Shooter</th><th>Division / category</th>' + ck.map(function(c, i){ return '<th title="' + e(c.label || "S" + (i + 1)) + ' · par ' + e(c.par) + ' s" style="white-space:normal">' + e(c.label || "S" + (i + 1)) + '<br><span class="small muted">' + e(typeof c.par === "number" ? c.par.toFixed(1) : c.par) + ' s</span></th>'; }).join("") +
       zs.map(function(z){ return '<th>' + e(String(z.label || z.id).split(" ")[0]) + '</th>'; }).join("") + '<th style="text-align:right">Points</th><th>Result</th></tr>' +
       rs.map(function(r){ var pm = {}; (r.par || []).forEach(function(x){ pm[x.key] = x; });
         return '<tr><td style="white-space:normal"><b>' + e(r.name) + '</b></td><td>' + e([r.division, r.pf, r.category].filter(Boolean).join(" · ")) + '</td>' +
@@ -1285,7 +1251,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
           zs.map(function(z){ return '<td>' + (r.hits && r.hits[z.id] != null ? e(r.hits[z.id]) : "–") + '</td>'; }).join("") +
           '<td style="text-align:right">' + (r.points == null ? "–" : '<b>' + e(r.points) + '</b> / ' + e(q.maxPoints)) + '</td><td>' + res(r) + '</td></tr>' +
           ((r.reasons || []).length ? '<tr><td></td><td colspan="' + (4 + ck.length + zs.length - 1) + '" class="small muted" style="white-space:normal">' + r.reasons.map(e).join(" · ") + '</td></tr>' : ""); }).join("") + '</table></div>' +
-      '<p class="small muted">✓ within par · OVER = over par (fails the course) · DNF = not finished. Par per stage = combined time of its strings.</p></div>';
+      '<p class="small muted">✓ within par · OVER = over par (fails the course) · DNF = not finished. Par is the time limit of each column: a whole stage (all its strings together) or a single string, as the course sets it.</p></div>';
     adminDelWire(m.id, m);
   }
   function roPlaces(d){ var rs = d.rows.filter(function(r){ return r.val != null; }).sort(function(a, b){ return d.high ? b.val - a.val : a.val - b.val; });
@@ -1347,7 +1313,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
      hidden == false records / non-hidden verify docs, so they update by themselves. Nothing is destroyed beyond the cloud copy;
      the weekly backup and the publishing phone still hold it, and re-publishing from that phone restores it. */
   function delToks(m){ var t = {}; (m.sheets || []).forEach(function(s){ if(s.vt) t[s.vt] = 1; }); if(m.rt) t[m.rt] = 1; return Object.keys(t).filter(function(x){ return /^[A-Za-z0-9_-]{22,64}$/.test(x); }); }
-  function adminDelWire(id, m){ if(!(window.SS_ARCHIVE_FAKE ? window.SS_ARCHIVE_FAKE.admin : ME.admin)) return;
+  function adminDelWire(id, m){ if(!(SS_FAKE ? SS_FAKE.admin : ME.admin)) return;
     var nm = String((m.match && m.match.name) || "").trim(), c = document.createElement("div"); c.className = "card noprint admdel";
     c.innerHTML = '<h3 style="margin:0 0 4px">Admin</h3><p class="small muted" style="margin:0 0 8px">Remove this match from the archive for everyone: it disappears from the list, the search, the season standings and attendance records, and its printed QR codes show it as withdrawn.</p><button type="button" class="btn danger" id="admDel">Delete from archive…</button>';
     app.appendChild(c);
@@ -1359,7 +1325,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
       try{ await archiveSoftDelete(id, m); LIST = null; delete MDATA[id]; await uiAlert("“" + nm + "” was removed from the archive."); go("#"); }
       catch(er){ b.disabled = false; b.textContent = "Delete from archive…"; await uiAlert("Could not delete: " + (er && er.message || er)); } };
   }
-  function archiveSoftDelete(id, m){ if(window.SS_ARCHIVE_FAKE){ (window.SS_ARCHIVE_FAKE.deleted = window.SS_ARCHIVE_FAKE.deleted || []).push(id); window.SS_ARCHIVE_FAKE.list = window.SS_ARCHIVE_FAKE.list.filter(function(x){ return x.id !== id; }); return Promise.resolve(); }
+  function archiveSoftDelete(id, m){ if(SS_FAKE){ (SS_FAKE.deleted = SS_FAKE.deleted || []).push(id); SS_FAKE.list = SS_FAKE.list.filter(function(x){ return x.id !== id; }); return Promise.resolve(); }
     return sdk().then(function(){ var bt = F.writeBatch(db), at = new Date().toISOString();
       delToks(m).forEach(function(t){ bt.update(F.doc(db, "verify", t), { hidden: true, data: "", at: at }); });
       bt.update(F.doc(db, "archive", id, "data", "main"), { data: "" });
@@ -1402,12 +1368,12 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
   }
   /* ---------- PDF (in the browser: jsPDF, loaded on first use) ---------- */
   var libP = null;
-  function pdfLib(){ if(window.jspdf && window.html2canvas) return Promise.resolve(); if(libP) return libP;
+  function pdfLib(){ if(window.jspdf) return Promise.resolve(); if(libP) return libP;
     libP = new Promise(function(ok, no){ var s = document.createElement("script"); s.src = "archive-pdf.js"; s.onload = ok; s.onerror = function(){ libP = null; no(new Error("Could not load the PDF maker – check the signal.")); }; document.head.appendChild(s); }); return libP; }
   /* score sheets and results tables as true vector PDFs (real text, embedded Barlow) – vpdf-pack.js */
   function pdfVec(make, name, btn){
     var old = btn && btn.textContent; if(btn){ btn.disabled = true; btn.textContent = "Making PDF\u2026"; }
-    return pdfLib().then(make).then(function(pdf){ window.__lastPdf = { name: name, pages: pdf.getNumberOfPages() }; pdf.save(name); })
+    return pdfLib().then(make).then(function(pdf){ ssTestPdf({ name: name, pages: pdf.getNumberOfPages() }); pdf.save(name); })
     .catch(function(er){ uiAlert(er.message || er); }).then(function(){ if(btn){ btn.disabled = false; btn.textContent = old; } });
   }
   function pdfSheets(m, list, btn){ return pdfVec(function(){ return vpSheets(m, list, "fonts/", "published " + String(m.publishedAt || "").slice(0, 10)); }, slug(m.match.name) + "-" + (list.length === 1 ? slug(list[0].sh.name) : "score-sheets") + ".pdf", btn); }
@@ -1420,61 +1386,34 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     var old = btn && btn.innerHTML; if(btn){ btn.disabled = true; btn.textContent = "Making results pack\u2026"; }
     var name = slug(m.match.name) + "-" + (m.match.date || "") + "-results-pack.pdf";
     return pdfLib().then(function(){ return vpPack(m, "fonts/"); }).then(function(pdf){
-        window.__lastPdf = { name: name, pages: pdf.getNumberOfPages(), title: vpTitle(m) }; pdf.save(name); })
+        ssTestPdf({ name: name, pages: pdf.getNumberOfPages(), title: vpTitle(m) }); pdf.save(name); })
     .catch(function(er){ uiAlert(er.message || er); }).then(function(){ if(btn){ btn.disabled = false; btn.innerHTML = old; } });
   }
   /* results-only (kind:"results") records: separate standalone generator ro-pack.js; full records keep pdfPack/vpPack above */
   function roRec(m){ return getList().then(function(list){ var x = list.filter(function(y){ return y.id === m.id; })[0] || {}; return { id: m.id, idx: { date: x.date || (m.match && m.match.date), shooters: x.shooters }, data: m }; }); }
   function roPackWire(m){ var b = document.getElementById("roPackPdf"); if(!b || !isRO(m) || !window.ROPACK) { if(b) b.parentNode.style.display = "none"; return; }
     b.onclick = function(){ var old = b.innerHTML; b.disabled = true; b.textContent = "Making results pack\u2026"; var name = slug(m.match.name) + "-" + (m.match.date || "") + "-results-pack.pdf";
-      Promise.all([pdfLib().then(function(){ return vpLoadFonts("fonts/"); }), roRec(m)]).then(function(r){ var pdf = ROPACK.roPack(r[1], r[0]); window.__lastPdf = { name: name, pages: pdf.getNumberOfPages(), kind: "results" }; pdf.save(name); })
+      Promise.all([pdfLib().then(function(){ return vpLoadFonts("fonts/"); }), roRec(m)]).then(function(r){ var pdf = ROPACK.roPack(r[1], r[0]); ssTestPdf({ name: name, pages: pdf.getNumberOfPages(), kind: "results" }); pdf.save(name); })
       .catch(function(er){ uiAlert(er.message || er); }).then(function(){ b.disabled = false; b.innerHTML = old; }); }; }
   function genDate(){ var d = new Date(); return d.getDate() + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()] + " " + d.getFullYear(); }
   function standPdf(ms, ds, rows, bestN, btn){ var old = btn.textContent; btn.disabled = true; btn.textContent = "Making PDF\u2026"; var name = "spectre-" + YEAR + "-season-standings.pdf";
-    var recs = ms.map(function(x, i){ return { id: x.id, idx: { date: x.date, shooters: x.shooters }, data: ds[i] }; }).filter(function(r){ return r.data; });
+    var recs = ms.map(function(x, i){ return { id: x.id, idx: { date: x.date, shooters: x.shooters, venue: x.venue }, data: ds[i] }; }).filter(function(r){ return r.data; });
     var pr = rows.map(function(r){ var v = Object.keys(r.per).map(function(k){ return r.per[k].pct || 0; }); return { place: r.place, name: r.name, total: r.total, shoots: r.shoots, high: v.length ? Math.max.apply(null, v) : 0 }; });
-    pdfLib().then(function(){ return vpLoadFonts("fonts/"); }).then(function(f){ var pdf = ROPACK.seasonPdf(recs, pr, f, genDate(), { year: YEAR, counting: bestN ? "Best " + bestN + " of 12" : "All shoots count" }); window.__lastPdf = { name: name, pages: pdf.getNumberOfPages() }; pdf.save(name); })
+    pdfLib().then(function(){ return vpLoadFonts("fonts/"); }).then(function(f){ var pdf = ROPACK.seasonPdf(recs, pr, f, genDate(), { year: YEAR, counting: bestN ? "Best " + bestN + " of 12" : "All shoots count" }); ssTestPdf({ name: name, pages: pdf.getNumberOfPages() }); pdf.save(name); })
     .catch(function(er){ uiAlert(er.message || er); }).then(function(){ btn.disabled = false; btn.textContent = old; }); }
-  window.SSA = { pdfSheets: pdfSheets, pdfResults: pdfResults, pdfPack: pdfPack, get cur(){ return CUR; } };
+  if(SS_TESTING) window.SSA = { pdfSheets: pdfSheets, pdfResults: pdfResults, pdfPack: pdfPack, get cur(){ return CUR; } };
   /* ---------- router ---------- */
   /* ---------- season standings (one year's published club shoots) ----------
      Points per shoot = match percentage on the overall (all stages) result, all competitors together:
      time-based (negative) matches: winner's total ÷ your total × 100; points-based (positive): your total ÷ winner's total × 100.
      Not ranked (DNF / DQ / missing stage) = 0 points but still counts as attended. Season = sum of the best N shoots (default all). */
-  function num(x){ var v = parseFloat(String(x == null ? "" : x).replace(/[^\d.\-]/g, "")); return isFinite(v) ? v : null; }
-  /* "Harding, Bill" and "Bill Harding" are the same shooter */
-  function nkey(n){ var s = String(n || "").trim().replace(/\s+/g, " "), c = /^([^,]+),\s*(.+)$/.exec(s); if(c) s = c[2] + " " + c[1]; return s.toLowerCase(); }
+  /* shoot points: the same code the results packs use (SSPTS in ro-pack.js) */
+  var num = SSPTS.num, nkey = SSPTS.nkey;
   /* Results-only shoots have separate disciplines and no combined overall. RO_MODE (or the record's own "standings" field):
-     "avg"  = each discipline scored out of 100 as usual, shoot points = the average over ALL disciplines (one not shot = 0) – default
-     "sum"  = discipline points added (out of 200 for two disciplines)
-     "best" = each shooter's better discipline
-     "hg" / "lg" etc. = one discipline only (by id) */
+     "avg" (default), "sum", "best" or one discipline id – see SSPTS.roPoints */
   var RO_MODE = null; /* null = use the record's standings field, else force e.g. "hg" */
-  function roPoints(d){
-    if(d.stageRes){ var rr = d.stageRes.rows, ok = rr.filter(function(r){ return !r.status && r.total > 0; }), o = {}, bt = Math.min.apply(null, ok.map(function(r){ return r.total; }));
-      rr.forEach(function(r){ o[nkey(r.name)] = r.status ? { name: r.name, pct: 0, why: r.status } : { name: r.name, pct: Math.round(bt / r.total * 10000) / 100 }; }); return o; }
-    var ds = d.disciplines || [], mode = RO_MODE || d.standings || "avg", per = {}, out = {};
-    ds.forEach(function(x){ var vs = x.rows.map(function(r){ return r.val; }).filter(function(v){ return v > 0; }); if(!vs.length) return;
-      var best = x.high ? Math.max.apply(null, vs) : Math.min.apply(null, vs);
-      x.rows.forEach(function(r){ var k = nkey(r.name), p = per[k] = per[k] || { name: r.name, d: {} }; p.d[x.id] = r.val > 0 ? (x.high ? r.val / best : best / r.val) * 100 : 0; }); });
-    var use = ds.filter(function(x){ return mode === "avg" || mode === "sum" || mode === "best" || x.id === mode; });
-    Object.keys(per).forEach(function(k){ var p = per[k], v = use.map(function(x){ return p.d[x.id] || 0; }), s;
-      if(mode === "avg") s = v.reduce(function(a, b){ return a + b; }, 0) / (v.length || 1);
-      else if(mode === "best") s = Math.max.apply(null, v.concat([0]));
-      else s = v.reduce(function(a, b){ return a + b; }, 0);
-      var why = use.map(function(x){ return x.t + " " + (p.d[x.id] != null ? p.d[x.id].toFixed(2) : "not shot"); }).join(", ");
-      if(!use.some(function(x){ return p.d[x.id] != null; })) return;
-      out[k] = { name: p.name, pct: Math.round(s * 100) / 100, why: why, ro: 1 }; });
-    return out;
-  }
-  function shootPoints(d){
-    if(isRO(d)) return roPoints(d);
-    var sh = (d && d.sheets) || [], neg = d && d.neg !== false, ranked = [], out = {};
-    sh.forEach(function(s){ var ok = s.ov && /^\d+/.test(String(s.ov.place)), t = ok ? num(s.ov.total) : null; if(t != null && t > 0) ranked.push({ s: s, t: t }); else out[nkey(s.sh.name)] = { name: s.sh.name, pct: 0, why: s.ov ? String(s.ov.place || "").replace(/^Not ranked – /, "") || "not ranked" : "not ranked" }; });
-    if(ranked.length){ var best = neg ? Math.min.apply(null, ranked.map(function(r){ return r.t; })) : Math.max.apply(null, ranked.map(function(r){ return r.t; }));
-      ranked.forEach(function(r){ var p = neg ? best / r.t * 100 : (best > 0 ? r.t / best * 100 : 0); out[nkey(r.s.sh.name)] = { name: r.s.sh.name, pct: Math.round(p * 100) / 100 }; }); }
-    return out;
-  }
+  function roPoints(d){ return SSPTS.roPoints(d, RO_MODE); }
+  function shootPoints(d){ return SSPTS.shootPoints(d, RO_MODE); }
   function standings(ms, ds, bestN){
     var P = {};
     ms.forEach(function(m, i){ var sp = shootPoints(ds[i]); Object.keys(sp).forEach(function(k){ var x = sp[k]; var p = P[k] = P[k] || { name: x.name, per: {} }; if(/,/.test(p.name) && !/,/.test(x.name)) p.name = x.name; p.per[m.id] = x; }); });
@@ -1518,12 +1457,20 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     }).catch(fail);
   }
   /* ---------- my attendance record (approved member whose results name an admin has linked: users/{uid}.shooterName) ---------- */
-  function attDocs(){ var cfg = window.SS_FIREBASE_TEST || window.SS_FIREBASE_CONFIG, base = "https://firestore.googleapis.com/v1/projects/" + cfg.projectId + "/databases/(default)/documents/verify/", key = "?key=" + encodeURIComponent(cfg.apiKey);
-    if(window.SS_ATT_FAKE) return Promise.resolve(window.SS_ATT_FAKE);
-    return getList().then(function(L){ return Promise.all(L.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })); }).then(function(ms){
-      var rts = ms.filter(function(m){ return m && m.rt; }).map(function(m){ return m.rt; });
-      return Promise.all(rts.map(function(t){ return fetch(base + t + key, { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(x){ var g = x && x.fields || {};
-        if(!g.data || !g.data.stringValue || (g.hidden && g.hidden.booleanValue)) return null; var y = JSON.parse(g.data.stringValue); return y.kind === "results" ? { rt: t, d: y } : null; }).catch(function(){ return null; }); })); }).then(function(a){ return a.filter(Boolean); }); }
+  function attDocs(){ var cfg = SS_FBTEST || window.SS_FIREBASE_CONFIG, base = "https://firestore.googleapis.com/v1/projects/" + cfg.projectId + "/databases/(default)/documents/verify/", key = "?key=" + encodeURIComponent(cfg.apiKey);
+    if((SS_TESTING && window.SS_ATT_FAKE)) return Promise.resolve((SS_TESTING && window.SS_ATT_FAKE));
+    return getList().then(function(L){ return Promise.all(L.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })).then(function(ms){ return [L, ms]; }); }).then(function(lm){
+      var L = lm[0], ms = lm[1], qm = function(i){ return isQual(L[i]) || isQual(ms[i]); };
+      var rts = ms.filter(function(m){ return m && m.rt; }).map(function(m){ return m.rt; }), qrt = {};
+      ms.forEach(function(m, i){ if(m && qm(i) && m.rt) qrt[m.rt] = m; });
+      /* qualifier shoots count for attendance (not for the standings): each listed shooter attended, matched by name exactly as club shoots are (atNorm).
+         A qualifier is recognised by the index kind or the data's kind, as on the standings page. */
+      /* qualifiers without a public copy (rt) yet: counted here, but not referenced when publishing (q:1) */
+      var qs = ms.filter(function(m, i){ return m && qm(i) && !m.rt; }).map(qAttDoc);
+      return Promise.all(rts.map(function(t){ return (SS_FAKE && (SS_TESTING && window.SS_ATT_VERIFY) && (SS_TESTING && window.SS_ATT_VERIFY)[t] ? Promise.resolve({ ok: true, json: function(){ return Promise.resolve({ fields: { data: { stringValue: JSON.stringify((SS_TESTING && window.SS_ATT_VERIFY)[t]) } } }); } }) : fetch(base + t + key, { cache: "no-store" })).then(function(r){ return r.ok ? r.json() : null; }).then(function(x){ var g = x && x.fields || {};
+        if(!g.data || !g.data.stringValue || (g.hidden && g.hidden.booleanValue)) return null; var y = JSON.parse(g.data.stringValue); return y.kind === "results" ? { rt: t, d: y } : null; }).catch(function(){ return null; }).then(function(x){ return x || (qrt[t] ? qAttDoc(qrt[t]) : null); }); })).then(function(a){ return a.filter(Boolean).concat(qs); }); }); }
+  /* a qualifier record as an attendance "results copy": same table shape atRow reads (#, Shooter, Class, Points). No rt: qualifiers have no public results copy. */
+  function qAttDoc(m){ return { rt: "", q: 1, d: qualResultsCopy(m) }; }
   /* one record per calendar year: users/{uid}.attToks = { "2026": token, ... } (tokens are only ever added; firestore.rules).
      Migration of the first release (one all-years token, users/{uid}.attTok): that token becomes the token of the LATEST year attended,
      so a QR already printed keeps working and, once re-published, shows that year only (verify.html already shows a year-less doc as its latest year). */
@@ -1533,7 +1480,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     var used = Object.keys(t).some(function(k){ return t[k] === lg; });
     return lg && !used && y === ys[0] ? { tok: lg, saved: false, legacy: true } : { tok: "", saved: false }; }
   function showAttendance(){
-    var nm = ME.prof && ME.prof.shooterName;
+    var nm = (ME.prof && ME.prof.shooterName) || (SS_FAKE && SS_FAKE.shooterName) || ""; /* fake data (tests) may name the linked shooter */
     if(!nm){ app.innerHTML = '<div class="card"><h2 style="margin:0">My attendance record</h2><p>Your account is not linked to a name in the results yet. Ask an admin to link it (they match your account to the name used on the results sheets).</p></div>'; return; }
     app.innerHTML = '<div class="card"><p>Building your record…</p></div>';
     attDocs().then(function(all){
@@ -1543,12 +1490,12 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
       var mine = all.filter(function(x){ var r = atRow(nm, x.d); return r && r.date.slice(0, 4) === y; }), rows = atRows(nm, mine.map(function(x){ return x.d; }), y);
       var tk = attTokFor(y, ys), pubd = tk.saved || tk.legacy, made = new Date().toISOString().slice(0, 10);
       app.innerHTML = '<div class="card noprint"><h2 style="margin:0">My attendance record</h2><p><label for="attY"><b>Year</b></label> <select id="attY">' + ys.map(function(v){ return '<option' + (v === y ? " selected" : "") + '>' + e(v) + '</option>'; }).join("") + '</select></p>' +
-        '<p class="small muted">' + rows.length + ' shoot' + (rows.length === 1 ? "" : "s") + ' in ' + e(y) + ' for <b>' + e(nm) + '</b>. Each year is a separate record with its own QR. Publishing is your choice: it creates a public page (the QR) that lists only your name, the year and these shoots.</p>' +
+        '<p class="small muted">' + rows.length + ' shoot' + (rows.length === 1 ? "" : "s") + ' in ' + e(y) + ' for <b>' + e(nm) + '</b>. Each year is a separate record with its own QR. ' + (mine.some(function(x){ return x.q; }) ? '<b>' + mine.filter(function(x){ return x.q; }).length + ' qualifier shoot(s) have no public copy yet, so a published QR page will not list them until the club adds it.</b> ' : "") + 'Publishing is your choice: it creates a public page (the QR) that lists only your name, the year and these shoots.</p>' +
         '<button class="btn" id="attPrint">Print / save PDF</button> <button class="btn" id="attPub">' + (pubd ? "Update published " + e(y) + " record" : "Publish " + e(y) + " with a verify QR") + '</button>' + (pubd ? ' <button class="btn" id="attUnpub">Withdraw ' + e(y) + '</button>' : "") + '</div>' +
         '<style>' + AT_CSS + '</style><div class="paper">' + atPageHTML(nm, rows, pubd ? tk.tok : "", made, y) + '</div>';
       document.getElementById("attY").onchange = function(){ ATT_Y = this.value; showAttendance(); };
       document.getElementById("attPrint").onclick = function(){ window.print(); };
-      function put(hidden){ var t = tk.tok || spNewToken(), doc = atVerifyDoc(nm, mine.map(function(x){ return x.rt; }), made, y), toks = attToks(); toks[y] = t;
+      function put(hidden){ var t = tk.tok || spNewToken(), doc = atVerifyDoc(nm, mine.filter(function(x){ return !x.q; }).map(function(x){ return x.rt; }), made, y), toks = attToks(); toks[y] = t;
         /* the token is saved on the profile FIRST (the rules only accept a verify doc under the profile's token for that year) */
         return sdk().then(function(){ return tk.saved ? null : F.updateDoc(F.doc(db, "users", ME.user.uid), { attToks: toks }).then(function(){ ME.prof.attToks = toks; }); })
           .then(function(){ return F.setDoc(F.doc(db, "verify", t), { v: 2, kind: "attendance", uid: ME.user.uid, year: y, hidden: hidden, at: new Date().toISOString(), data: hidden ? "" : JSON.stringify(doc) }); })
@@ -1560,7 +1507,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf,partPdf:partPdf,standings:stand
     var rules = /^#rules/.test(location.hash); document.getElementById("navRules").className = rules ? "on" : ""; var nr = document.getElementById("navRes"); nr.className = rules ? "" : "on"; navY();
     if(rules){ app.innerHTML = RULES_HTML; return; }
     if(!ME.ready){ app.innerHTML = '<div class="card">Loading…</div>'; return; }
-    if(!window.SS_ARCHIVE_FAKE && !ME.user) return showGate();
+    if(!SS_FAKE && !ME.user) return showGate();
     if(!member()) return showPending();
     if(/^#admin/.test(location.hash) && ME.admin) return showAdmin();
     if(/^#att/.test(location.hash)) return member() ? showAttendance() : showGate();
