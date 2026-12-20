@@ -101,7 +101,7 @@ function regIsOpen(reg, now){ return !!reg && !reg.closed && (now || Date.now())
 function regDivCode(d){ return String(d || "").split(" – ")[0].trim(); }
 /* per-discipline divisions of an entry: { handgun|shotgun|rifle: { d: code, pf } }. Old single-division entries map onto the discipline of their division. */
 var REG_DISCS = ["handgun", "shotgun", "rifle"], REG_DISC_N = { handgun: "Handgun", shotgun: "Shotgun", rifle: "Rifle" };
-function regDiscOfCode(c){ var cls = typeof CLS !== "undefined" ? CLS[c] : null, g = cls ? cls.g : ({ SMS:1, EMS:1, SSS:1, ESS:1 }[c] ? "shotgun" : /^(SSP|ESP|SCP|ECP|SPP|EPP|JMB|SRR|ERR|SCR|ECR)$/.test(c) ? "pistol" : "rifle");
+function regDiscOfCode(c){ c = ({ MSR:"SMR", ESR:"EMR", MSC:"SMC", ESC:"EMC" }[c] || c); var cls = typeof CLS !== "undefined" ? CLS[c] : null, g = cls ? cls.g : ({ SMS:1, EMS:1, SSS:1, ESS:1 }[c] ? "shotgun" : /^(SSP|ESP|SCP|ECP|SPP|EPP|JMB|SRR|ERR|SCR|ECR)$/.test(c) ? "pistol" : "rifle");
   return g === "pistol" || g === "revolver" ? "handgun" : g === "shotgun" ? "shotgun" : "rifle"; }
 function regEntryDivs(e){ if(e.divs && Object.keys(e.divs).length) return e.divs; var o = {}; if(e.division){ var k = regDiscOfCode(regDivCode(e.division)); o[k] = { d: regDivCode(e.division) }; if(k !== "shotgun") o[k].pf = e.pf || "minor"; } return o; }
 function regDivsText(e){ var d = regEntryDivs(e); return REG_DISCS.filter(function(k){ return d[k]; }).map(function(k){ return REG_DISC_N[k] + " " + d[k].d + (d[k].pf ? " " + d[k].pf : ""); }).join(" · "); }

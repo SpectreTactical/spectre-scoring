@@ -213,8 +213,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* Stage Designer data model, migration, hit requirements and SVG renderer – copied unchanged from the Spectre Stage Designer Version 1.0 */
 "use strict";
 /* ================= Spectre Stage Designer – Version 1.0 =================
-   Rules: Spectre Tactical Shooting – Rules, Classes and Divisions, 2nd Edition (2026).
-   "p." = the rulebook's printed footer page number.                                   */
+   Rules: Spectre Tactical Shooting – Rules, Classes and Divisions, Third Edition (2027).
+   "p." = the rulebook's printed footer page number. Historical 2026 class codes and
+   Tactical/Fieldcraft penalty fields are still accepted so saved matches keep their scores. */
 var KEY = "spectreStageDesigner.v1";
 var UI_KEY = "spectreStageDesigner.ui";
 var IMPORT_BACKUP_KEY = "spectreStageDesigner.v1.pre-import-backup";
@@ -223,13 +224,13 @@ var APP_ID = "spectre-stage-designer";
 var APP_VERSION = "Version 1.0"; /* display label only – the storage SCHEMA stays 2 */
 
 var GROUPS = {
-  pistol:   { n: "Pistols",   ref: "§1.1, p.18-22" },
-  revolver: { n: "Revolvers", ref: "§1.2, p.23-25" },
-  shotgun:  { n: "Shotguns",  ref: "§1.3, p.26-29" },
-  modern:   { n: "Modern service rifles / carbines", ref: "§1.4, p.30-33" },
-  legacy:   { n: "Legacy service rifles / carbines", ref: "§1.5, p.34-37" },
-  pcc:      { n: "Pistol-calibre carbines", ref: "§1.6, p.38-39" },
-  precision:{ n: "Precision rifles / carbines", ref: "§1.7, p.40-43" }
+  pistol:   { n: "Pistols",   ref: "§1.1, p.17-21" },
+  revolver: { n: "Revolvers", ref: "§1.2, p.22-24" },
+  shotgun:  { n: "Shotguns",  ref: "§1.3, p.25-28" },
+  modern:   { n: "Modern service rifles / carbines", ref: "§1.4, p.29-31" },
+  legacy:   { n: "Legacy service rifles / carbines", ref: "§1.5, p.32-34" },
+  pcc:      { n: "Pistol-calibre carbines", ref: "§1.6, p.35-36" },
+  precision:{ n: "Precision rifles / carbines", ref: "§1.7, p.37-40" }
 };
 var CLASSES = [
   ["SSP","Standard Service Pistol","pistol"],["ESP","Enhanced Service Pistol","pistol"],["SCP","Standard Compact Pistol","pistol"],
@@ -237,12 +238,16 @@ var CLASSES = [
   ["JMB","1911 John Moses Browning","pistol"],
   ["SRR","Standard Service Revolver","revolver"],["ERR","Enhanced Service Revolver","revolver"],["SCR","Standard Compact Revolver","revolver"],["ECR","Enhanced Compact Revolver","revolver"],
   ["SMS","Standard Manual-Action Shotgun","shotgun"],["EMS","Enhanced Manual-Action Shotgun","shotgun"],["SSS","Standard Self-Loading Shotgun","shotgun"],["ESS","Enhanced Self-Loading Shotgun","shotgun"],
-  ["MSR","Standard Modern Service Rifle","modern"],["ESR","Enhanced Modern Service Rifle","modern"],["MSC","Standard Modern Service Carbine","modern"],["ESC","Enhanced Modern Service Carbine","modern"],["MCC","Modern Compact Carbine","modern"],
+  ["SMR","Standard Modern Service Rifle","modern"],["EMR","Enhanced Modern Service Rifle","modern"],["SMC","Standard Modern Service Carbine","modern"],["EMC","Enhanced Modern Service Carbine","modern"],["MCC","Modern Compact Carbine","modern"],
   ["SLR","Standard Legacy Service Rifle","legacy"],["ELR","Enhanced Legacy Service Rifle","legacy"],["SLC","Standard Legacy Service Carbine","legacy"],["ELC","Enhanced Legacy Service Carbine","legacy"],["LCC","Legacy Compact Carbine","legacy"],
   ["SPC","Standard Pistol-Calibre Carbine","pcc"],["EPC","Enhanced Pistol-Calibre Carbine","pcc"],
   ["LRR","Long-Range Rifle","precision"],["DMR","Designated Marksman Rifle / Carbine","precision"],["SR","Scout Rifle","precision"]
 ].map(function(a){ return { c: a[0], n: a[1], g: a[2] }; });
 var CLS = {}; CLASSES.forEach(function(c){ CLS[c.c] = c; });
+/* 2026 Second Edition modern-rifle codes → 2027 Third Edition codes. Historical records may still store the old codes. */
+var CLASS_ALIAS = { MSR: "SMR", ESR: "EMR", MSC: "SMC", ESC: "EMC" };
+function canonClass(code){ var u = String(code || "").trim().toUpperCase(); return CLASS_ALIAS[u] || u; }
+function clsOf(code){ return CLS[canonClass(code)] || null; }
 
 var FIREARMS = {
   handgun:  { n: "Handgun",  short: "HG",    groups: ["pistol","revolver"], long: false, steelMin: 15 },
@@ -254,16 +259,16 @@ var FIREARMS = {
 var FA_ORDER = ["handgun","shotgun","rifle","pcc","precision"];
 
 var DIVS = {
-  CQ: { n: "Close-Quarter Sporting", max: 50,  model: "positive", ref: "§3.1, p.46-48", distRef: "§3.1 Engagement distances, p.46", cover: "always",
-        walk: "No pre-shoot walkthroughs, rehearsals or choreographed stage planning (§3.1, p.47)." },
-  DB: { n: "Drill-Based Sporting",   max: 50,  model: "negative", ref: "§3.2, p.48-50", distRef: "§3.2 Engagement distances, p.49", cover: "briefed",
-        walk: "Limited walkthrough only with MD approval, to clarify drill structure and layout; no rehearsing timing, movement or cadence (§3.2, p.50)." },
-  QS: { n: "Qualification Shoot",    max: null,model: "qs",       ref: "§3.3, p.51-52", distRef: "§3.3 Engagement distances, p.51", cover: "briefed",
-        walk: "Walkthrough only as needed to understand the layout and procedures, if the qualification standard allows (§3.3, p.52)." },
-  BL: { n: "Bush Lane",              max: 300, model: "positive", ref: "§3.4, p.53-55", distRef: "§3.4 Engagement distances, p.53", cover: "may",
-        walk: "No walkthroughs, rehearsals or prior reconnaissance (§3.4, p.54). Targets are revealed as the competitor advances." },
-  LR: { n: "Long-Range",             max: null,model: "lr",       ref: "§3.5, p.55-57", distRef: "§3.5 Engagement distances, p.55", cover: "never",
-        walk: "Familiarisation walkthrough only: no ranging targets, recording ballistic data or rehearsing unless the MD permits it (§3.5, p.56)." }
+  CQ: { n: "Close-Quarter Sporting", max: 50,  model: "positive", ref: "§3.1, p.44-46", distRef: "§3.1 Engagement distances, p.44", cover: "always",
+        walk: "No pre-shoot walkthroughs, rehearsals or choreographed stage planning (§3.1, p.45)." },
+  DB: { n: "Drill-Based Sporting",   max: 50,  model: "negative", ref: "§3.2, p.46-48", distRef: "§3.2 Engagement distances, p.46", cover: "briefed",
+        walk: "Limited walkthrough only with MD approval, to clarify drill structure and layout; no rehearsing timing, movement or cadence (§3.2, p.47)." },
+  QS: { n: "Qualification Shoot",    max: null,model: "qs",       ref: "§3.3, p.48-49", distRef: "§3.3 Engagement distances, p.48", cover: "briefed",
+        walk: "Walkthrough only as needed to understand the layout and procedures, if the qualification standard allows (§3.3, p.49)." },
+  BL: { n: "Bush Lane",              max: 300, model: "positive", ref: "§3.4, p.50-51", distRef: "§3.4 Engagement distances, p.50", cover: "may",
+        walk: "No walkthroughs, rehearsals or prior reconnaissance (§3.4, p.51). Targets are revealed as the competitor advances." },
+  LR: { n: "Long-Range",             max: null,model: "lr",       ref: "§3.5, p.52-53", distRef: "§3.5 Engagement distances, p.52", cover: "never",
+        walk: "Familiarisation walkthrough only: no ranging targets, recording ballistic data or rehearsing unless the MD permits it (§3.5, p.53)." }
 };
 var MODELS = {
   negative: { n: "Negative", long: "Negative model (shot timer)", chip: "Negative scoring" },
@@ -298,27 +303,25 @@ function inferAmmo(note){ var s = String(note || "");
   if(/buck|\bSG\b|small[- ]game/i.test(s)) return "buckSG";
   if(/bird/i.test(s)) return "bird";
   return ""; }
-var BUCK_RULE = "Buckshot: 1 round per target; the pellet holes score as 2 hits – the two best-placed pairs of holes, each pair scored at the lower zone of its two holes (best pairs first).";
+var BUCK_RULE = "Buckshot (§4.2.2.3): 1 round per target; a hit is a group of at least two pellets; an isolated pellet is not a hit; the best two hits are scored by zone.";
 var REQ_MODES = { best2: "Best 2", fixed: "Fixed N, all scored", moz: "Mozambique (2 body + 1 head)", custom: "Custom" };
-var SEMI_AUTO = ["MSR","ESR","MSC","ESC","MCC","SLR","ELR","SLC","ELC","LCC","SPC","EPC"];
+var SEMI_AUTO = ["SMR","EMR","SMC","EMC","MCC","SLR","ELR","SLC","ELC","LCC","SPC","EPC","MSR","ESR","MSC","ESC"];
 var SEMI_AUTO_TEXT = "Semi-Auto Rifle classes (Modern, Legacy, PCC)";
-/* Class ranking removed for now (Oct 2026, MD request). To restore: add back  "class": "Same class only (p.17)"  here,
-   the stageRanking() default, the RANKING warning in b-logic.js, and the #bRank select in e-forms.js.
-   Originals: /workspace/backups/designer-src-preclass/ and /workspace/backups/vendor-preclass/ */
-var RANKINGS = { open: "Open ranking (all competitors)" };
+/* Third Edition §4.7: overall ranking, plus class rankings only for classes with 3+ ranked competitors. */
+var RANKINGS = { open: "Open ranking (all competitors)", class: "Class ranking (3+ ranked competitors)" };
 var NS_KIND = { noshoot: "no-shoot", hostage: "hostage" };
 var BARREL_STACK = { single: { n: "Single", h: 0.9, cover: "kneeling / low cover" }, double: { n: "Stacked double (two high)", h: 1.8, cover: "standing cover" } };
 var BARREL_DIA = 0.58;
 var STAPLE_POS = { left: "left", right: "right", top: "top", bottom: "bottom", head: "covering the head / upper body" };
 var KINDN = { "LG>HG": "long gun → handgun", "HG>LG": "handgun → long gun", "LG>LG": "long gun → long gun" };
 var METHODS = {
-  runDry: { n: "Run-dry sling transition", kind: "LG>HG", ref: "§3.6.3.1, p.58", club: false, barrel: false,
+  runDry: { n: "Run-dry sling transition", kind: "LG>HG", ref: "§3.6.3.1, p.54-55", club: false, barrel: false,
     steps: ["Run the long gun dry by design: no ammunition left in the feeding system (limited stage).",
             "Engage the final long-gun target(s) with the last available round(s).",
             "Apply the safety immediately after the final engagement.",
             "Retain the long gun on an approved sling, stable and muzzle-safe (“run it dry, put it on safe, and let it hang”).",
             "Transition directly to the handgun."] },
-  dumpBarrel: { n: "Dump-barrel transition", kind: "LG>HG", ref: "§3.6.3.2, p.58-59", club: false, barrel: true,
+  dumpBarrel: { n: "Dump-barrel transition", kind: "LG>HG", ref: "§3.6.3.2, p.55", club: false, barrel: true,
     steps: ["Run the long gun dry by stage design.",
             "Apply the safety immediately after the final long-gun engagement.",
             "Place the long gun safely into the clearly marked, padded or lined barrel.",
@@ -334,7 +337,7 @@ var METHODS = {
             "Only then pick up the next long gun."] }
 };
 var METHOD_ORDER = ["runDry","dumpBarrel","holster","lgDump"];
-var DQ_NOTE = "Transitioning with a loaded long gun is a disqualification (§3.6.2, p.58; §4.6, p.72-73). Dropping a firearm is a DQ (§4.6.2, p.73).";
+var DQ_NOTE = "Transitioning with a loaded long gun is a disqualification (§3.6.2, p.54; §4.6, p.73-74). Dropping a firearm is a DQ (§4.6.2, p.74).";
 
 /* Diagram item types. k: target | pos | prop | line | text */
 var TYPES = {
@@ -409,7 +412,7 @@ function newStage(title){
     eligibleLabel: "", limited: true, scoring: "negative", scoringAuto: true, parTime: null, cover: false, coverItems: null,
     startCondition: "", staging: "", procedure: [], layout: [], mdNotes: [], diagramNote: "",
     downrange: 0, semiAuto: false, ranking: "auto", req: {}, qualStd: "", diagramPage: false,
-    loads: {}, engagements: [], transitions: [], penalties: { procedural: true, tactical: true, noshoot: true, other: "" },
+    loads: {}, engagements: [], transitions: [], penalties: { procedural: true, tactical: false, noshoot: true, other: "" },
     items: [], path: [] };
 }
 function newMatch(){
@@ -426,6 +429,7 @@ function normalizeStage(s){
   ["firearms","classes","procedure","layout","mdNotes","engagements","transitions","items","path"].forEach(function(k){ if(!Array.isArray(o[k])) o[k] = []; });
   if(typeof o.loads !== "object" || Array.isArray(o.loads)) o.loads = {};
   if(typeof o.penalties !== "object") o.penalties = d.penalties;
+  else o.penalties = Object.assign({}, d.penalties, o.penalties); /* keep a saved tactical flag from 2026 stages */
   if(!DIVS[o.division]) o.division = "DB";
   if(!MODELS[o.scoring]) o.scoring = DIVS[o.division].model;
   o.firearms = o.firearms.filter(function(f){ return FIREARMS[f]; });
@@ -492,7 +496,7 @@ function exampleMatch(){
       "**SP1 / SP2:** cones 5 m apart (SP1 left, SP2 right), 2.5 m either side of the midpoint.", "**Props:** 2 cones. No walls, barricades or no-shoots."],
     diagramNote: "Move to the opposite SP after each 5-round string (start at either SP)",
     mdNotes: ["**Round distribution:** more than 5 rounds from one SP is “firing more rounds than permitted at a limited target” (+3 s per occurrence, §4.4.2, p.68). The MD must also define how close to a cone counts as “at” the SP, so the wrong-position procedural can be enforced.",
-      "**Reloads** are not prescribed. Low-capacity guns (revolvers: minimum 5 rds, §1.2, p.23) will need reloads at the competitor's discretion. **Carry and ready condition** (holstered, chambered or not) to be briefed per class (§1.1, p.18)."],
+      "**Reloads** are not prescribed. Low-capacity guns (revolvers: minimum 5 rds, §1.2, p.22) will need reloads at the competitor's discretion. **Carry and ready condition** (holstered, chambered or not) to be briefed per class (§1.1, p.17)."],
     items: [it("s1t1","ipsc",0,7,"T1"), it("s1p1","cone",-2.5,0,"SP1"), it("s1p2","cone",2.5,0,"SP2")],
     path: ["s1p1","s1p2","s1p1"]
   });
@@ -509,7 +513,7 @@ function exampleMatch(){
       "**SP1, SP2:** shooting-position boxes. SP2 is to the right of SP1, in line with the T2-T4 array.", "**Props:** none besides the targets and boxes. No no-shoots."],
     diagramNote: "Emergency reload, then move to SP2",
     mdNotes: ["**Head shots on T2-T4:** brief how a head shot that lands in the body is scored (a body hit, with the required head hit scored as a miss, unless briefed otherwise).",
-      "**Capacity:** the 9-round reload needs a magazine of 9 rds or more. 5- and 6-shot revolvers (§1.2, p.23), and some single-stack 1911s (JMB) and subcompacts, cannot comply. The MD to brief an alternative for these classes. T2-T4 engagement order is not mandated, so an out-of-sequence procedural (§4.4.2) does not apply unless it is briefed."],
+      "**Capacity:** the 9-round reload needs a magazine of 9 rds or more. 5- and 6-shot revolvers (§1.2, p.22), and some single-stack 1911s (JMB) and subcompacts, cannot comply. The MD to brief an alternative for these classes. T2-T4 engagement order is not mandated, so an out-of-sequence procedural (§4.4.2) does not apply unless it is briefed."],
     items: [it("s2p1","sp",-5,0,"SP1"), it("s2p2","sp",3,0,"SP2"), it("s2t1","ipsc",-5,7,"T1"), it("s2t2","bh",2,5,"T2"), it("s2t3","bh",4.5,7,"T3"), it("s2t4","bh",7,10,"T4")],
     path: ["s2p1","s2p2"]
   });
@@ -532,9 +536,9 @@ function exampleMatch(){
       "Move to **SP3**. Engage **T6 Bill Drill style** (6 rds, one rapid string). **The rifle should be empty at the end.**",
       "**Stage is limited:** 12 handgun, 7 shotgun, 12 rifle rounds. The time stops on the last shot."],
     layout: ["**T1-T3** body-and-head, 10 m from SP1. **P1-P5** steel, 10 m SP2 to P3, with body-and-head **T4 / T5** either side. **T6** IPSC, 7 m from SP3. **SG / RIF** barrels padded or lined and clearly marked."],
-    mdNotes: ["**Plates P1-P5** are falling steel: +7 s per plate left standing, with no make-up shots (§4.2.2.1, p.62). Under the Steel Target Safety Rule (p.45) the MD must confirm birdshot drops the calibrated steel. 10 m is the shotgun minimum (p.47/49).",
+    mdNotes: ["**Plates P1-P5** are falling steel: +7 s per plate left standing, with no make-up shots (§4.2.2.1, p.60). Under the Steel Target Safety Rule (p.42) the MD must confirm birdshot drops the calibrated steel. 10 m is the shotgun minimum (p.44/46).",
       "**T1-T3** are shot with two firearms (4 handgun + 2 rifle head shots, all 6 scored): brief how holes from each firearm are told apart, and how a rifle head shot that lands in the body is scored.",
-      "**Transitions** use the MD-approved club procedures: HG → SG by holstering the empty pistol, SG → Rifle by dumping the empty shotgun in the SG barrel. Dropping a firearm is a DQ (p.73). Shotguns need 5-shell capacity (SMS/EMS minimum is 2, p.27-28) and the rifle magazine needs 12 rds."],
+      "**Transitions** use the MD-approved club procedures: HG → SG by holstering the empty pistol, SG → Rifle by dumping the empty shotgun in the SG barrel. Dropping a firearm is a DQ (p.74). Shotguns need 5-shell capacity (SMS/EMS minimum is 2, p.26-27) and the rifle magazine needs 12 rds."],
     items: [it("s3t4","bh",-9.5,10,"T4"), it("s3pl1","steel_fall",-7,10,"P1"), it("s3pl2","steel_fall",-6,10,"P2"), it("s3pl3","steel_fall",-5,10,"P3"), it("s3pl4","steel_fall",-4,10,"P4"), it("s3pl5","steel_fall",-3,10,"P5"),
       it("s3t5","bh",-0.5,10,"T5"), it("s3t1","bh",4.5,10,"T1"), it("s3t2","bh",6,10,"T2"), it("s3t3","bh",7.5,10,"T3"), it("s3t6","ipsc",11,7,"T6"),
       it("s3sp2","sp",-5,0,"SP2"), it("s3sp1","sp",6,0,"SP1"), it("s3sp3","sp",11,0,"SP3"),
@@ -675,7 +679,7 @@ function autoClasses(st){
   if(st.semiAuto) SEMI_AUTO.forEach(function(c){ if(out.indexOf(c) < 0) out.push(c); });
   return CLASSES.filter(function(c){ return out.indexOf(c.c) >= 0; }).map(function(c){ return c.c; });
 }
-function stageClasses(st){ return st.classesAuto ? autoClasses(st) : st.classes.filter(function(c){ return CLS[c]; }); }
+function stageClasses(st){ return st.classesAuto ? autoClasses(st) : st.classes.map(canonClass).filter(function(c){ return CLS[c]; }); }
 function roundsByFirearm(st){
   var r = {}, items = byId(st); st.engagements.forEach(function(e){
     if(!r[e.firearm]) r[e.firearm] = { rounds: 0, fixed: true };
@@ -722,11 +726,11 @@ function runChecks(st, S){
   var classes = stageClasses(st), rb = roundsByFirearm(st);
 
   if(!String(st.title || "").trim()) add("warn", "TITLE", "The stage has no title.", "");
-  if(!st.firearms.length) add("error", "NO_FIREARM", "No firearm is selected for this stage.", "Chapter 1, p.17");
+  if(!st.firearms.length) add("error", "NO_FIREARM", "No firearm is selected for this stage.", "Chapter 1, p.15");
   if(!st.engagements.length) add("warn", "NO_ENG", "No engagements yet. Link positions to targets with the Sight line tool or in the Stage brief tab; round counts come from the engagements.", "");
 
   /* ---- engagements: distance, steel, angle ---- */
-  var steelRefDiv = { CQ: "§3.1, p.46", DB: "§3.2, p.49", BL: "§3.4, p.53" }[st.division];
+  var steelRefDiv = { CQ: "§3.1, p.44", DB: "§3.2, p.46", BL: "§3.4, p.50" }[st.division];
   st.engagements.forEach(function(e, i){
     var p = items[e.pos], t = items[e.target], n = "Engagement " + (i + 1);
     if(!p || !t){ add("error", "ENG_REF", n + " refers to a position or target that is no longer on the diagram.", "", [e.id]); return; }
@@ -736,30 +740,31 @@ function runChecks(st, S){
       var min = steelMin(e.firearm);
       if(min != null && d < min - 1e-9){
         if(steelRefDiv) add("error", "STEEL_MIN", t.label + " is steel at " + fmtM(d) + " from " + p.label + " with the " + FN(e.firearm).toLowerCase() + ": the minimum on steel is " + min + " m.",
-          (e.firearm === "pcc" ? FIREARMS.pcc.steelRef : steelRefDiv) + "; Steel Target Safety Rule, p.45", [t.id, p.id]);
-        else add("warn", "STEEL_MIN", t.label + " is steel at " + fmtM(d) + " from " + p.label + ". The " + st.division + " division states no steel minimum; the CQ/DB/BL figure for the " + FN(e.firearm).toLowerCase() + " is " + min + " m.", "§3.1 p.46 (guide); Steel Target Safety Rule, p.45", [t.id, p.id]);
+          (e.firearm === "pcc" ? FIREARMS.pcc.steelRef : steelRefDiv) + "; Steel Target Safety Rule, p.42", [t.id, p.id]);
+        else add("warn", "STEEL_MIN", t.label + " is steel at " + fmtM(d) + " from " + p.label + ". The " + st.division + " division states no steel minimum; the CQ/DB/BL figure for the " + FN(e.firearm).toLowerCase() + " is " + min + " m.", "§3.1 p.44 (guide); Steel Target Safety Rule, p.42", [t.id, p.id]);
       }
     }
     if(div.max != null && d > div.max + 1e-9) add("error", "DIST_MAX", pair + " is " + fmtM(d) + ": the " + st.division + " maximum engagement distance is " + div.max + " m.", div.distRef, [t.id, p.id]);
-    if(st.division === "LR" && d < 200) add("warn", "LR_DIST", pair + " is " + fmtM(d) + ": below the 200–500 m medium-range band defined for precision shooting.", "§1.7, p.40; §3.5, p.55", [t.id, p.id]);
-    if(S.safeAngleOn){ var ang = angleFromDownrange(p, t, st.downrange); if(ang > +S.safeAngle + 1e-9) add("error", "SAFE_ANGLE", pair + " is " + Math.round(ang) + "° off downrange: it breaks the host range's 180 rule (" + S.safeAngle + "° each side of downrange).", "Host range: 180 rule (SWPC); §5.4.2, p.76", [t.id, p.id]); }
-    if(isNoShoot(t)) add("error", "NOSHOOT_ENGAGED", n + " engages " + t.label + ", which is a " + NS_KIND[t.nsKind] + " target (−7 per hit).", "§4.4.4, p.69", [t.id]);
+    if(st.division === "LR" && d < 200) add("warn", "LR_DIST", pair + " is " + fmtM(d) + ": below the 200–500 m medium-range band defined for precision shooting.", "§1.7, p.37; §3.5, p.52", [t.id, p.id]);
+    if(S.safeAngleOn){ var ang = angleFromDownrange(p, t, st.downrange); if(ang > +S.safeAngle + 1e-9) add("error", "SAFE_ANGLE", pair + " is " + Math.round(ang) + "° off downrange: it breaks the host range's 180 rule (" + S.safeAngle + "° each side of downrange).", "Host range: 180 rule (SWPC); §5.4.2, p.81", [t.id, p.id]); }
+    if(isNoShoot(t)) add("error", "NOSHOOT_ENGAGED", n + " engages " + t.label + ", which is a " + NS_KIND[t.nsKind] + " target (−7 per hit).", "§4.4.3, p.69", [t.id]);
     if(sgPaper(e, t) && e.rounds != null && e.rounds !== 1){ var am = effAmmo(e, t);
       add("warn", "SG_ONE_ROUND", n + ": " + t.label + " is a cardboard / paper target engaged with the shotgun (" + AMMO[am].toLowerCase() + "), which is always exactly 1 round per target" + (isBuck(am) ? " – buckshot scores the 2 best pairs" : " – a slug scores 1 hit") + ". This row has " + e.rounds + " rds.", "MD shotgun standard (SWPC)", [t.id], { act: "engRounds", tid: e.id, n: 1, label: "Set to 1 rd" }); }
-    if(e.firearm === "shotgun" && e.ammo === "bird" && sgPaper(e, t)) add("warn", "SG_BIRD_PAPER", n + ": birdshot on " + t.label + " (cardboard / paper). Birdshot is for steel; paper is engaged with slug (1 hit) or buckshot (2 best pairs). Scored as a slug unless briefed.", "MD shotgun standard (SWPC)", [t.id]);
-    if(st.division === "LR" && e.rounds != null && e.rounds > 2) add("warn", "LR_SHOTS", n + " (" + t.label + ") allows " + e.rounds + " shots: the LR rule is a maximum of 2 shots (engagement attempts) per plate unless briefed.", "§4.3.2, p.65", [t.id]);
+    if(e.firearm === "shotgun" && e.ammo === "bird" && sgPaper(e, t)) add("warn", "SG_BIRD_PAPER", n + ": birdshot on " + t.label + " (cardboard / paper). Loads smaller than SG are not permitted; paper is engaged with slug (1 hit) or buckshot (best 2 groups). Scored as a slug unless briefed.", "§4.2.2.3, p.61", [t.id]);
+    if(e.firearm === "shotgun" && isBuck(effAmmo(e, t)) && t && stapled(t)) add("error", "SG_NOSHOOT_BUCK", n + ": " + t.label + " is placed with a no-shoot / hostage and must be engaged with slugs, not buckshot.", "Chapter 3 Shotgun Target Design Rule, p.42; §4.2.2.3, p.62", [t.id]);
+    if(st.division === "LR" && e.rounds != null && e.rounds > 2) add("warn", "LR_SHOTS", n + " (" + t.label + ") allows " + e.rounds + " shots: the LR rule is a maximum of 2 shots (engagement attempts) per plate unless briefed.", "§4.3.2, p.66", [t.id]);
   });
 
   /* ---- targets ---- */
   targets.forEach(function(t){
     var engaged = st.engagements.some(function(e){ return e.target === t.id; });
-    if(!engaged && !isNoShoot(t)) add("warn", "UNENGAGED", t.label + " is not engaged from any position" + (isSteel(t) ? ", so its steel distance is not checked" : "") + ". A target not engaged scores 2 misses.", "§4.2.4, p.64", [t.id]);
+    if(!engaged && !isNoShoot(t)) add("warn", "UNENGAGED", t.label + " is not engaged from any position" + (isSteel(t) ? ", so its steel distance is not checked" : "") + ". A target not engaged scores 2 misses.", "§4.2.4, p.65", [t.id]);
   });
   var ns = noShoots(st);
-  if(ns.length) add("info", "NOSHOOT", ns.length + " no-shoot / hostage target(s): " + ns.map(function(x){ return x.text; }).join("; ") + ". Each hit is +7 s / −7 points, scored independently.", "§4.4.4, p.69", ns.map(function(x){ return x.id; }));
-  if(ns.length && !(st.penalties || {}).noshoot) add("error", "NOSHOOT_PEN", "The stage has " + ns.length + " no-shoot / hostage target(s), but the no-shoot penalty is not briefed. Penalties not briefed cannot be applied retroactively.", "§4.4.4, p.69; §4.4.5, p.69", ns.map(function(x){ return x.id; }));
+  if(ns.length) add("info", "NOSHOOT", ns.length + " no-shoot / hostage target(s): " + ns.map(function(x){ return x.text; }).join("; ") + ". Each hit is +7 s / −7 points, scored independently.", "§4.4.3, p.69", ns.map(function(x){ return x.id; }));
+  if(ns.length && !(st.penalties || {}).noshoot) add("error", "NOSHOOT_PEN", "The stage has " + ns.length + " no-shoot / hostage target(s), but the no-shoot penalty is not briefed. Penalties not briefed cannot be applied retroactively.", "§4.4.3, p.69; §4.4.4, p.69", ns.map(function(x){ return x.id; }));
   var steel = targets.filter(isSteel);
-  if(steel.length) add("info", "STEEL_RULE", "Steel on this stage: the MD must confirm firearm and class, calibre category, distance and target construction before steel is engaged. Falling steel must drop reliably to 9×19 mm 124 gr at about 1000 fps. When in doubt, steel must not be engaged.", "Steel Target Safety Rule, p.45; §4.2.2.1, p.62", steel.map(function(t){ return t.id; }));
+  if(steel.length) add("info", "STEEL_RULE", "Steel on this stage: the MD must confirm firearm and class, calibre category, distance and target construction before steel is engaged. Falling steel must drop reliably to 9×19 mm 124 gr at about 1000 fps. When in doubt, steel must not be engaged.", "Steel Target Safety Rule, p.42; §4.2.2.1, p.60", steel.map(function(t){ return t.id; }));
   /* hit requirements per target */
   var headT = [];
   targets.forEach(function(t){
@@ -774,19 +779,19 @@ function runChecks(st, S){
       var rows = st.engagements.filter(function(e){ return e.target === t.id; }), few = tr.rounds < r.n;
       add("warn", few ? "HITS_IMPOSSIBLE" : "HITS_EXTRA", t.label + " is set to " + reqName(r) + " but " + (few ? "only " : "") + tr.rounds + " rd" + (tr.rounds === 1 ? " is" : "s are") + " engaged" + (rows.length > 1 ? " across " + rows.length + " engagement rows" : "") + "." +
         (few ? " Each required hit not made is a miss." : " Extra rounds aren't scored.") + (rows.length > 1 ? " Adjust the rows in the Stage brief." : ""),
-        "§4.2.2, p.61", [t.id], rows.length === 1 ? { act: "rounds", tid: t.id, n: r.n, label: "Set to " + r.n + " rds" } : null);
+        "§4.2.2, p.58", [t.id], rows.length === 1 ? { act: "rounds", tid: t.id, n: r.n, label: "Set to " + r.n + " rds" } : null);
     }
-    if(r.mode === "best2" && st.limited && tr.fixed && tr.rounds > 2 && !mentions(md, t.label)) add("warn", "HITS_COUNT", t.label + " takes " + tr.rounds + " rounds on a limited stage but its requirement is “Best 2”: only 2 hits score. Set the hit requirement (e.g. all rounds scored) or brief it in an MD note.", "§4.2.2, p.61", [t.id]);
-    if(r.mode === "moz" && !isPaper(t)) add("error", "MOZ_TARGET", t.label + " is set to Mozambique (2 body + 1 head) but is not a paper target with a head.", "§4.2.2, p.61", [t.id]);
-    if(r.mode === "custom" && !String((st.req[t.id] || {}).text || "").trim()) add("warn", "REQ_CUSTOM", t.label + " has a custom hit requirement with no description. Describe it so it can be briefed and printed.", "§4.2.2, p.61", [t.id]);
+    if(r.mode === "best2" && st.limited && tr.fixed && tr.rounds > 2 && !mentions(md, t.label)) add("warn", "HITS_COUNT", t.label + " takes " + tr.rounds + " rounds on a limited stage but its requirement is “Best 2”: only 2 hits score. Set the hit requirement (e.g. all rounds scored) or brief it in an MD note.", "§4.2.2, p.58", [t.id]);
+    if(r.mode === "moz" && !isPaper(t)) add("error", "MOZ_TARGET", t.label + " is set to Mozambique (2 body + 1 head) but is not a paper target with a head.", "§4.2.2, p.58", [t.id]);
+    if(r.mode === "custom" && !String((st.req[t.id] || {}).text || "").trim()) add("warn", "REQ_CUSTOM", t.label + " has a custom hit requirement with no description. Describe it so it can be briefed and printed.", "§4.2.2, p.58", [t.id]);
     if(headRequired(r) && isPaper(t)) headT.push(t);
   });
-  if(headT.length) add("info", "HEAD_SHOT", "Head shot required on " + labelRanges(headT.map(function(t){ return t.label; })) + ": brief how a head shot that lands in the body is scored.", "§4.2.2, p.61", headT.map(function(t){ return t.id; }));
+  if(headT.length) add("info", "HEAD_SHOT", "Head shot required on " + labelRanges(headT.map(function(t){ return t.label; })) + ": brief how a head shot that lands in the body is scored.", "§4.2.2, p.58", headT.map(function(t){ return t.id; }));
 
   /* ---- rounds, loads, capacity ---- */
   if(st.limited){
     var unfixed = Object.keys(rb).filter(function(f){ return !rb[f].fixed; });
-    unfixed.forEach(function(f){ add("error", "LIMITED_UNFIXED", "Limited stage, but some " + FN(f).toLowerCase() + " engagements have no round count, so the " + FN(f).toLowerCase() + " round count is not fixed.", "§3.6.3.1, p.58; §4.4.2, p.68"); });
+    unfixed.forEach(function(f){ add("error", "LIMITED_UNFIXED", "Limited stage, but some " + FN(f).toLowerCase() + " engagements have no round count, so the " + FN(f).toLowerCase() + " round count is not fixed.", "§3.6.3.1, p.54; §4.4.2, p.68"); });
   }
   Object.keys(st.loads || {}).forEach(function(f){
     var L = st.loads[f] || []; if(!L.length || !rb[f] || !rb[f].fixed) return;
@@ -794,68 +799,68 @@ function runChecks(st, S){
     if(sum !== rb[f].rounds) add("error", "LOADS_MISMATCH", FN(f) + " loads (" + L.join(" + ") + " = " + sum + ") do not match the " + rb[f].rounds + " rounds in the engagements.", "§4.4.2, p.68");
   });
   var hgL = (st.loads && st.loads.handgun) || [], maxL = hgL.length ? Math.max.apply(null, hgL) : 0;
-  var revolvers = classes.filter(function(c){ return CLS[c].g === "revolver"; });
+  var revolvers = classes.filter(function(c){ return clsOf(c).g === "revolver"; });
   var capBriefed = /capacit/i.test(md);
-  if(maxL > 5 && revolvers.length) add(capBriefed ? "info" : "warn", "CAP_REVOLVER", "A " + maxL + "-round handgun string needs more than a 5-shot" + (maxL > 6 ? " or 6-shot" : "") + " revolver (revolver minimum capacity is 5). Brief an alternative for " + revolvers.join(", ") + ", or make them ineligible." + (capBriefed ? " (Capacity is covered in the MD notes.)" : ""), "§1.2.1-1.2.4, p.24-25");
-  if(maxL > 8 && classes.indexOf("JMB") >= 0) add(capBriefed ? "info" : "warn", "CAP_SINGLESTACK", "A " + maxL + "-round handgun string: many single-stack 1911s (JMB) and some subcompacts hold fewer rounds. The rulebook sets no pistol capacity; brief an alternative.", "§1.1.7, p.22 (no capacity rule)");
-  if(!hgL.length && rb.handgun && rb.handgun.rounds > 5 && revolvers.length) add("info", "CAP_RELOAD", "Handgun needs " + rb.handgun.rounds + " rounds and no loads are prescribed: revolvers (minimum 5 rounds) will reload at the competitor's discretion.", "§1.2, p.23");
+  if(maxL > 5 && revolvers.length) add(capBriefed ? "info" : "warn", "CAP_REVOLVER", "A " + maxL + "-round handgun string needs more than a 5-shot" + (maxL > 6 ? " or 6-shot" : "") + " revolver (revolver minimum capacity is 5). Brief an alternative for " + revolvers.join(", ") + ", or make them ineligible." + (capBriefed ? " (Capacity is covered in the MD notes.)" : ""), "§1.2.1-1.2.4, p.23-24");
+  if(maxL > 8 && classes.indexOf("JMB") >= 0) add(capBriefed ? "info" : "warn", "CAP_SINGLESTACK", "A " + maxL + "-round handgun string: many single-stack 1911s (JMB) and some subcompacts hold fewer rounds. The rulebook sets no pistol capacity; brief an alternative.", "§1.1.7, p.21 (no capacity rule)");
+  if(!hgL.length && rb.handgun && rb.handgun.rounds > 5 && revolvers.length) add("info", "CAP_RELOAD", "Handgun needs " + rb.handgun.rounds + " rounds and no loads are prescribed: revolvers (minimum 5 rounds) will reload at the competitor's discretion.", "§1.2, p.22");
   var sgL = (st.loads && st.loads.shotgun) || [], maxS = sgL.length ? Math.max.apply(null, sgL) : 0;
-  if(maxS > 2) add("info", "CAP_SHOTGUN", "A " + maxS + "-shell shotgun load: SMS / EMS only require a minimum loaded capacity of 2. Brief the capacity needed.", "§1.3.1-1.3.2, p.27-28");
+  if(maxS > 2) add("info", "CAP_SHOTGUN", "A " + maxS + "-shell shotgun load: SMS / EMS only require a minimum loaded capacity of 2. Brief the capacity needed.", "§1.3.1-1.3.2, p.26-27");
 
   /* ---- transitions ---- */
   var ch = firearmChanges(st), hasBarrel = st.items.some(function(i){ return i.type === "barrel"; });
   ch.forEach(function(c, i){
     var t = st.transitions[i], label = FN(c.from) + " → " + FN(c.to);
-    if(!t){ add("error", "TRANS_MISSING", "Firearm change " + label + " (before engagement " + (c.at + 1) + ") has no transition. Add one with a matching method.", "§3.6.1, p.57; §5.6, p.76"); return; }
-    if(t.from !== c.from || t.to !== c.to){ add("error", "TRANS_ORDER", "Transition " + (i + 1) + " is " + FN(t.from) + " → " + FN(t.to) + ", but the engagements change " + label + ".", "§3.6.1, p.57"); return; }
-    if(!t.method){ add("error", "TRANS_METHOD", "Transition " + label + " is used without a method.", "§3.6.1, p.57; §5.6, p.76"); return; }
+    if(!t){ add("error", "TRANS_MISSING", "Firearm change " + label + " (before engagement " + (c.at + 1) + ") has no transition. Add one with a matching method.", "§3.6.1, p.54; §5.6, p.82"); return; }
+    if(t.from !== c.from || t.to !== c.to){ add("error", "TRANS_ORDER", "Transition " + (i + 1) + " is " + FN(t.from) + " → " + FN(t.to) + ", but the engagements change " + label + ".", "§3.6.1, p.54"); return; }
+    if(!t.method){ add("error", "TRANS_METHOD", "Transition " + label + " is used without a method.", "§3.6.1, p.54; §5.6, p.82"); return; }
     var m = METHODS[t.method], k = transKind(c.from, c.to);
     if(m.kind !== k) add("error", "TRANS_METHOD", m.n + " is for " + KINDN[m.kind] + ", not " + label + ".", m.ref);
     if(m.barrel && !hasBarrel) add("error", "TRANS_BARREL", m.n + " (" + label + ") needs a barrel on the diagram.", m.ref);
     var putDown = st.engagements.filter(function(e){ return e.firearm === c.from; });
     if(!st.limited || putDown.some(function(e){ return e.rounds == null; }))
-      add("error", "TRANS_RUNDRY", "The " + FN(c.from).toLowerCase() + " must be run dry by design before " + label + ": make the stage limited with a fixed " + FN(c.from).toLowerCase() + " round count.", "§3.6.2, p.58" + (m.club ? " (applied to the club procedure)" : ""));
+      add("error", "TRANS_RUNDRY", "The " + FN(c.from).toLowerCase() + " must be run dry by design before " + label + ": make the stage limited with a fixed " + FN(c.from).toLowerCase() + " round count.", "§3.6.2, p.54" + (m.club ? " (applied to the club procedure)" : ""));
   });
-  if(st.transitions.length > ch.length) add("warn", "TRANS_EXTRA", (st.transitions.length - ch.length) + " transition(s) do not match any firearm change in the engagements.", "§3.6.1, p.57");
-  if(ch.length) add("info", "TRANS_DQ", DQ_NOTE + " This note is printed in the brief.", "§3.6.2, p.58");
-  st.transitions.forEach(function(t){ if(METHODS[t.method] && METHODS[t.method].club) add("info", "TRANS_CLUB", METHODS[t.method].n + " is an MD-approved club procedure, not a rulebook method. Brief it.", "§3.6.4, p.59 (MD authority)"); });
+  if(st.transitions.length > ch.length) add("warn", "TRANS_EXTRA", (st.transitions.length - ch.length) + " transition(s) do not match any firearm change in the engagements.", "§3.6.1, p.54");
+  if(ch.length) add("info", "TRANS_DQ", DQ_NOTE + " This note is printed in the brief.", "§3.6.2, p.54");
+  st.transitions.forEach(function(t){ if(METHODS[t.method] && METHODS[t.method].club) add("info", "TRANS_CLUB", METHODS[t.method].n + " is an MD-approved club procedure, not a rulebook method. Brief it.", "§3.6.4, p.56 (MD authority)"); });
 
   /* ---- V-Tac ports ---- */
   st.items.filter(function(p){ return p.vtac && items[p.vtac]; }).forEach(function(p){ var v = items[p.vtac];
     add("info", "VTAC_PORT", p.label + " shoots through V-Tac " + (v.label || "barricade") + (p.vtacPort ? " (" + p.vtacPort + ")" : "") + ": brief the port; firing from the wrong position where positions are defined is a procedural penalty.", "§4.4.2, p.68", [p.id, v.id]); });
   /* ---- penalties ---- */
   var P = st.penalties || {};
-  if(!P.procedural && !P.tactical && !P.noshoot && !String(P.other || "").trim()) add("warn", "NO_PENALTIES", "No penalties are briefed. Penalties not clearly briefed cannot be applied retroactively.", "§4.4.5, p.69");
+  if(!P.procedural && !P.tactical && !P.noshoot && !String(P.other || "").trim()) add("warn", "NO_PENALTIES", "No penalties are briefed. Penalties not clearly briefed cannot be applied retroactively.", "§4.4.4, p.69");
 
   /* ---- division: scoring, par, cover, walkthrough ---- */
-  if(st.scoring !== div.model) add("info", "MODEL_ADAPT", "Scoring model (" + MODELS[st.scoring].n + ") differs from the " + st.division + " default (" + MODELS[div.model].n + "). Brief the adapted methodology before the COF.", "§4.1.3, p.60");
-  if(st.scoring === "positive" && !(+st.parTime > 0)) add("error", "PAR_MISSING", "Positive scoring needs a Par Time.", "§4.1.1, p.60; §4.2.1, p.61");
-  if(st.scoring === "lr" && +st.parTime > 0) add("info", "LR_PAR", "LR Par Time: brief it; shots after expiry do not count and unengaged targets are misses.", "§4.3.4, p.66");
-  if(st.division === "CQ" && !st.cover) add("error", "COVER_CQ", "CQ always applies use-of-cover bonuses.", "§3.1, p.47");
+  if(st.scoring !== div.model) add("info", "MODEL_ADAPT", "Scoring model (" + MODELS[st.scoring].n + ") differs from the " + st.division + " default (" + MODELS[div.model].n + "). Brief the adapted methodology before the COF.", "§4.1.3, p.57");
+  if(st.scoring === "positive" && !(+st.parTime > 0)) add("error", "PAR_MISSING", "Positive scoring needs a Par Time.", "§4.1.1, p.57; §4.2.1, p.58");
+  if(st.scoring === "lr" && +st.parTime > 0) add("info", "LR_PAR", "LR Par Time: brief it; shots after expiry do not count and unengaged targets are misses.", "§4.3.4, p.67");
+  if(st.division === "CQ" && !st.cover) add("error", "COVER_CQ", "CQ always applies use-of-cover bonuses.", "§3.1, p.45");
   if((st.cover || st.division === "CQ") && st.division !== "LR" && st.coverItems == null) add("info", "COVER_ITEMS", "Set the number of cover items so the scoring app can check the cover bonus count.", "§4.2.3, p.63-64");
-  if(st.division === "LR" && st.cover) add("error", "COVER_LR", "Use of cover does not apply in LR (barricades are support, not cover).", "§3.5, p.56; §4.2.3, p.64");
-  if((st.division === "DB" || st.division === "QS" || st.division === "BL") && st.cover) add("info", "COVER_BRIEF", "Cover bonus on a " + st.division + " stage: it must be stated in the COF briefing.", st.division === "BL" ? "§3.4, p.54" : "§4.2.3, p.64");
+  if(st.division === "LR" && st.cover) add("error", "COVER_LR", "Use of cover does not apply in LR (barricades are support, not cover).", "§3.5, p.53; §4.2.3, p.63");
+  if((st.division === "DB" || st.division === "QS" || st.division === "BL") && st.cover) add("info", "COVER_BRIEF", "Cover bonus on a " + st.division + " stage: it must be stated in the COF briefing.", st.division === "BL" ? "§3.4, p.51" : "§4.2.3, p.63");
   add("info", "WALK", st.division + " walkthrough: " + div.walk, div.ref);
   var qitT = targets.filter(function(t){ return isQual(t.type); });
-  if(qitT.length) add("info", "QIT_USED", "QIT-99 used: brief the qualification standard's scoring (" + labelRanges(qitT.map(function(t){ return t.label; })) + (st.qualStd ? ", " + st.qualStd : "") + "). It has no fixed HZ/PZ1/PZ2 mapping.", "§3.3, p.51-52", qitT.map(function(t){ return t.id; }));
-  if(qualSuggested(st) && !String(st.qualStd || "").trim()) add("info", "QUAL_STD", "Name the qualification standard (Stage brief → Qualification standard, e.g. “FBI Pistol Qualification”) so it prints on the stage page.", "§3.3, p.51");
-  if(st.division === "QS") add("info", "QS_STD", "QS: firearms, distances, round counts, time limits and pass criteria come from the qualification standard; no variation unless required for safety.", "§3.3, p.51-52");
+  if(qitT.length) add("info", "QIT_USED", "QIT-99 used: brief the qualification standard's scoring (" + labelRanges(qitT.map(function(t){ return t.label; })) + (st.qualStd ? ", " + st.qualStd : "") + "). It has no fixed HZ/PZ1/PZ2 mapping.", "§3.3, p.48-49", qitT.map(function(t){ return t.id; }));
+  if(qualSuggested(st) && !String(st.qualStd || "").trim()) add("info", "QUAL_STD", "Name the qualification standard (Stage brief → Qualification standard, e.g. “FBI Pistol Qualification”) so it prints on the stage page.", "§3.3, p.48");
+  if(st.division === "QS") add("info", "QS_STD", "QS: firearms, distances, round counts, time limits and pass criteria come from the qualification standard; no variation unless required for safety.", "§3.3, p.48-49");
 
   /* ---- LR ---- */
   if(st.division === "LR"){
-    targets.filter(function(t){ return !isSteel(t); }).forEach(function(t){ add("error", "LR_TARGET", t.label + " is a " + TYPES[t.type].n.toLowerCase() + ": LR targets are exclusively steel plates or gongs.", "§4.3.1, p.65; App. B1, p.82", [t.id]); });
-    st.firearms.filter(function(f){ return f !== "precision"; }).forEach(function(f){ add("error", "LR_FIREARM", FN(f) + " is not allowed in LR: only precision rifles (§1.7).", "§3.5, p.55"); });
+    targets.filter(function(t){ return !isSteel(t); }).forEach(function(t){ add("error", "LR_TARGET", t.label + " is a " + TYPES[t.type].n.toLowerCase() + ": LR targets are exclusively steel plates or gongs.", "§4.3.1, p.66; App. B3, p.89", [t.id]); });
+    st.firearms.filter(function(f){ return f !== "precision"; }).forEach(function(f){ add("error", "LR_FIREARM", FN(f) + " is not allowed in LR: only precision rifles (§1.7).", "§3.5, p.52"); });
     var bad = classes.filter(function(c){ return ["LRR","DMR","SR"].indexOf(c) < 0; });
-    if(bad.length) add("error", "LR_CLASS", "LR allows only LRR, DMR and SR; remove " + bad.join(", ") + ".", "§3.5, p.55; §1.7, p.40-43");
-    if(targets.some(function(t){ return t.type === "lr_plate"; })) add("info", "LR_PLATE", "LR plates: 20 cm diameter is standard for ranges up to 300 m.", "App. B3, p.83");
+    if(bad.length) add("error", "LR_CLASS", "LR allows only LRR, DMR and SR; remove " + bad.join(", ") + ".", "§3.5, p.52; §1.7, p.37-40");
+    if(targets.some(function(t){ return t.type === "lr_plate"; })) add("info", "LR_PLATE", "LR plates: 20 cm diameter is standard for ranges up to 300 m.", "App. B3, p.89");
   }
   /* ---- classes vs firearms ---- */
   var fg = {}; st.firearms.forEach(function(f){ FIREARMS[f].groups.forEach(function(g){ fg[g] = f; }); });
   if(st.semiAuto && st.firearms.indexOf("rifle") >= 0) fg.pcc = "rifle";
-  var extra = classes.filter(function(c){ return !fg[CLS[c].g]; });
-  if(extra.length) add("warn", "CLASS_EXTRA", "Eligible classes " + extra.join(", ") + " do not match the stage firearms.", "Chapter 1, p.17");
+  var extra = classes.filter(function(c){ return !fg[clsOf(c).g]; });
+  if(extra.length) add("warn", "CLASS_EXTRA", "Eligible classes " + extra.join(", ") + " do not match the stage firearms.", "Chapter 1, p.15");
   /* RANKING warning (multi-gun stage ranked same class only) removed with class ranking */
-  st.firearms.forEach(function(f){ if(!classes.some(function(c){ return FIREARMS[f].groups.indexOf(CLS[c].g) >= 0; })) add("warn", "CLASS_NONE", "No eligible class is selected for the " + FN(f).toLowerCase() + ".", "Chapter 1, p.17"); });
+  st.firearms.forEach(function(f){ if(!classes.some(function(c){ return FIREARMS[f].groups.indexOf(clsOf(c).g) >= 0; })) add("warn", "CLASS_NONE", "No eligible class is selected for the " + FN(f).toLowerCase() + ".", "Chapter 1, p.15"); });
   st.firearms.forEach(function(f){ if(!rb[f] && st.engagements.length) add("warn", "FIREARM_UNUSED", FN(f) + " is ticked but has no engagements.", ""); });
 
   var order = { error: 0, warn: 1, info: 2 };
@@ -1375,9 +1380,9 @@ function mapHeader(h){
 }
 /* "SSP", "ssp", "Standard Service Pistol" -> "SSP"; else "" */
 function classCode(v){
-  var s = String(v || "").trim(); if(!s) return ""; var u = s.toUpperCase();
+  var s = String(v || "").trim(); if(!s) return ""; var u = canonClass(s);
   if(CLS[u]) return u;
-  var m = u.match(/^([A-Z]{2,3})\b/); if(m && CLS[m[1]]) return m[1];
+  var m = u.match(/^([A-Z]{2,3})\b/); if(m && CLS[canonClass(m[1])]) return canonClass(m[1]);
   var hit = CLASSES.filter(function(c){ return c.n.toLowerCase() === s.toLowerCase(); })[0];
   return hit ? hit.c : "";
 }
@@ -1440,17 +1445,17 @@ function addShooters(list, dec){
   });
   return { added: added, updated: updated, skipped: skipped, byName: byName };
 }
-function clsLabel(sh){ return sh.cls || sh.clsText || "Unclassified"; }
+function clsLabel(sh){ var c = sh.cls ? canonClass(sh.cls) : ""; return c || sh.cls || sh.clsText || "Unclassified"; }
 /* ---- disciplines: a shooter may carry one division per discipline (registration) in sh.divs = { handgun|shotgun|rifle: { c: code, t: text, pf: "minor"|"major" } }.
    Stage firearms map onto disciplines: handgun → handgun, shotgun → shotgun, rifle / PCC / precision rifle → rifle.
    Shooters without divs (CSV import, manual entry, older matches) use their single cls for every discipline, as before. */
 var DISCS = ["handgun", "shotgun", "rifle"], DISC_N = { handgun: "Handgun", shotgun: "Shotgun", rifle: "Rifle" }, DISC_PF = { handgun: true, rifle: true };
 function discOf(fa){ return fa === "handgun" || fa === "shotgun" ? fa : fa ? "rifle" : ""; }
-function discOfCls(code){ var c = CLS[code]; if(!c) return ""; return c.g === "pistol" || c.g === "revolver" ? "handgun" : c.g === "shotgun" ? "shotgun" : "rifle"; }
+function discOfCls(code){ var c = clsOf(code); if(!c) return ""; return c.g === "pistol" || c.g === "revolver" ? "handgun" : c.g === "shotgun" ? "shotgun" : "rifle"; }
 function hasDivs(sh){ return !!(sh.divs && Object.keys(sh.divs).length); }
 function shDiv(sh, fa){ if(!hasDivs(sh) || !fa) return null; return sh.divs[discOf(fa)] || null; }
 /* division label for a firearm's stages; null = shooter not entered in that discipline */
-function divLabelFor(sh, fa){ if(!hasDivs(sh) || !fa) return clsLabel(sh); var d = shDiv(sh, fa); return d ? (d.c || d.t || "Unclassified") : null; }
+function divLabelFor(sh, fa){ if(!hasDivs(sh) || !fa) return clsLabel(sh); var d = shDiv(sh, fa); return d ? (canonClass(d.c) || d.t || "Unclassified") : null; }
 function pfFor(sh, fa){ var d = shDiv(sh, fa); return d ? (DISC_PF[discOf(fa)] ? d.pf || "minor" : "") : (sh.pf || ""); }
 function enteredFor(sh, fa){ return !fa || !hasDivs(sh) || !!shDiv(sh, fa); }
 function divsText(sh){ if(!hasDivs(sh)) return clsLabel(sh) + (sh.pf ? " " + sh.pf : "");
@@ -1488,7 +1493,8 @@ function targetSpec(st, t){
 function penaltyList(st){
   var p = st.penalties || {}, out = [];
   out.push({ k: "proc", n: "Procedural", on: !!p.procedural, v: 3, ref: "§4.4.2" });
-  out.push({ k: "tac", n: "Tactical / fieldcraft", on: !!p.tactical, v: 3, ref: "§4.4.3" });
+  /* Tactical/Fieldcraft removed in the 2027 Third Edition. Keep the counter only on saved stages that still brief it. */
+  if(p.tactical) out.push({ k: "tac", n: "Tactical / fieldcraft (2026 stage)", on: true, v: 3, ref: "2026 §4.4.3" });
   if(p.other && String(p.other).trim()) out.push({ k: "other", n: "Other: " + String(p.other).trim(), on: true, v: 3, ref: "briefed" });
   return out;
 }
@@ -1519,10 +1525,11 @@ function tgt(sc, id){ var o = sc.targets[id]; if(!o){ o = sc.targets[id] = { hz:
 
 /* ---- the maths: §4.2.2 zone values, §4.2.4 completion formulas, §4.4 penalties, §4.2.3 cover ----
    counted hits per target = the best `scored` hits (HZ first, then PZI, then PZII); misses = scored − counted.
-   Failure to engage = as many misses as the target's required hits (MD ruling: 1-hit steel/slug 1, best 2 = 2, Mozambique 3, fixed N = N, buckshot 2). */
+   Failure to engage = two misses per target (§4.2.4), including falling steel not engaged (§4.2.2.1).
+   Falling steel engaged but left standing = one miss. Positive-model slug hits count double points (§4.2.2.3). */
 function nonNeg(v){ v = v | 0; return v > 0 ? v : 0; }
 function calcScore(st, sc){
-  var model = stageModel(st), res = { model: model, hz: 0, pz1: 0, pz2: 0, miss: 0, standing: 0, fte: 0, ns: 0, pen: 0, penPts: 0, coverImp: 0, coverGood: 0, errors: [], warnings: [], lines: [], targets: {} };
+  var model = stageModel(st), res = { model: model, hz: 0, pz1: 0, pz2: 0, miss: 0, standing: 0, fte: 0, ns: 0, pen: 0, penPts: 0, coverImp: 0, coverGood: 0, slugBonus: 0, errors: [], warnings: [], lines: [], targets: {} };
   /* DQ / DNF: no hit counts – noCounts makes results, print, CSV and score sheets show "–" instead of zeros */
   if(sc.dq){ res.dq = true; res.noCounts = true; res.total = null; return res; }
   if(sc.dnf){ res.dnf = true; res.noCounts = true; res.total = null; return res; }
@@ -1538,7 +1545,7 @@ function calcScore(st, sc){
   }
   stageTargets(st).forEach(function(t){
     var sp = targetSpec(st, t), e = tgt(sc, t.id), tr = { hz: 0, pz1: 0, pz2: 0, miss: 0 };
-    if(e.fte){ tr.miss = sp.scored; tr.fte = true; res.fte++; }
+    if(e.fte){ tr.miss = 2; tr.fte = true; res.fte++; }
     else if(sp.kind === "fall"){ if(e.down) tr.hz = 1; else { tr.miss = 1; tr.standing = 1; res.standing++; } }
     else {
       var hz = nonNeg(e.hz), pz1 = nonNeg(e.pz1), pz2 = sp.zones.length > 2 ? nonNeg(e.pz2) : 0, body = sp.kind === "moz" ? 2 : sp.scored;
@@ -1549,9 +1556,10 @@ function calcScore(st, sc){
       if(sp.kind === "moz"){ var hh = nonNeg(e.hhz), hp = nonNeg(e.hpz); if(hh + hp > 1) res.errors.push(sp.label + ": only 1 head hit can score."); if(hh > 0) tr.hz++; else if(hp > 0) tr.pz1++; else tr.miss++; }
     }
     res.hz += tr.hz; res.pz1 += tr.pz1; res.pz2 += tr.pz2; res.miss += tr.miss; res.targets[t.id] = tr;
+    if(model === "positive" && sp.req && sp.req.why === "shotgun") res.slugBonus += tr.hz * 7 + tr.pz1 * 3 + tr.pz2 * 1;
   });
   noShoots(st).forEach(function(n){ var h = nonNeg(sc.ns && sc.ns[n.id]); res.ns += h; });
-  penaltyList(st).forEach(function(p){ var n = nonNeg(sc.pens && sc.pens[p.k]); if(n && p.on) res.pen += n; if(n && !p.on) res.warnings.push(p.n + " penalties were not briefed – not applied (§4.4.5)."); });
+  penaltyList(st).forEach(function(p){ var n = nonNeg(sc.pens && sc.pens[p.k]); if(n && p.on) res.pen += n; if(n && !p.on) res.warnings.push(p.n + " penalties were not briefed – not applied (§4.4.4)."); });
   if(coverOn(st)){ res.coverImp = nonNeg(sc.cover && sc.cover.imp); res.coverGood = nonNeg(sc.cover && sc.cover.good); 
     var ci = coverItemsOf(st), nT = ci != null ? ci : stageTargets(st).length, wh = ci != null ? " cover item" : " target"; if(res.coverImp + res.coverGood > nT) res.warnings.push("Cover bonus entered " + (res.coverImp + res.coverGood) + " times on a stage with " + nT + wh + (nT === 1 ? "" : "s") + " – check the count."); }
   var neg = model === "negative";
@@ -1562,14 +1570,15 @@ function calcScore(st, sc){
     res.total = r2(t0 + res.added); res.time = sc.time;
     if(sc.time > 0 && res.total < 0) res.errors.push("Cover bonus is bigger than the whole stage time – check the cover counts.");
   } else {
-    res.total = res.hz * 7 + res.pz1 * 3 + res.pz2 * 1 - res.miss * 7 - res.pen * 3 - res.ns * 7 + res.coverImp * 3 + res.coverGood * 6;
+    res.total = res.hz * 7 + res.pz1 * 3 + res.pz2 * 1 + (res.slugBonus || 0) - res.miss * 7 - res.pen * 3 - res.ns * 7 + res.coverImp * 3 + res.coverGood * 6;
     res.time = sc.time; res.overPar = st.parTime && sc.time ? sc.time > st.parTime : false;
-    if(res.overPar) res.warnings.push("Over par time (" + st.parTime + " s): targets not engaged when par expired score as many misses as their required hits – mark them “Not engaged” (§4.2.4).");
+    if(res.overPar) res.warnings.push("Over par time (" + st.parTime + " s): targets not engaged when par expired score as two misses – mark them “Not engaged” (§4.2.4).");
   }
   var zv = neg ? ["+0 s", "+1 s", "+3 s", "+7 s"] : ["+7", "+3", "+1", "−7"];
   res.lines.push("HZ " + res.hz + " × " + zv[0], "PZI " + res.pz1 + " × " + zv[1], "PZII " + res.pz2 + " × " + zv[2], "Misses " + res.miss + " × " + zv[3] + (res.standing ? " (incl. " + res.standing + " steel standing)" : "") + (res.fte ? " (incl. " + res.fte + " not engaged)" : ""));
   if(res.ns) res.lines.push("No-shoot hits " + res.ns + " × " + (neg ? "+7 s" : "−7"));
   if(res.pen) res.lines.push("Penalties " + res.pen + " × " + (neg ? "+3 s" : "−3"));
+  if(res.slugBonus) res.lines.push("Slug double points +" + res.slugBonus);
   if(res.coverImp || res.coverGood) res.lines.push("Cover bonus " + (neg ? "−" + (res.coverImp + res.coverGood * 2) + " s" : "+" + (res.coverImp * 3 + res.coverGood * 6)));
   return res;
 }
@@ -1682,14 +1691,14 @@ function scoreOf(stId, shId){ var sc = S.scores[skey(stId, shId)]; if(sc) return
 function isMatchDQ(shId){ return !!dqOf(shId); }
 function matchFirearms(){ var u = {}; liveStages().forEach(function(st){ usedFirearmTypes(st).forEach(function(f){ u[f] = 1; }); }); return FA_ORDER.filter(function(f){ return u[f]; }); }
 function isMultiGun(){ return matchFirearms().length > 1; }
-/* one plain open ranking everywhere (class ranking removed, Oct 2026) */
+/* stage pages stay open; match class rankings are added in overallViews (§4.7.3) */
 function stageOpen(st){ return true; }
 function stageFirearm(st){ var u = usedFirearmTypes(st); return u.length === 1 ? u[0] : null; }
 function matchFirearm(){ var f = matchFirearms(); return f.length === 1 ? f[0] : null; }
 /* groups: open → "Open"; else by the shooter's division for that firearm (sh.divs) or their class. Shooters not entered in the firearm's discipline are left out. */
-function rankByDiv(){ return false; }
-function groupsFor(list, open, fa){ if(!rankByDiv()) fa = null; var g = {}; list.forEach(function(sh){ if(!enteredFor(sh, fa)) return; var k = open ? "Open" : divLabelFor(sh, fa); (g[k] = g[k] || []).push(sh); }); return g; }
-function groupOrder(keys){ return keys.sort(function(a, b){ var ia = CLASSES.findIndex(function(c){ return c.c === a; }), ib = CLASSES.findIndex(function(c){ return c.c === b; }); if(a === "Open") return -1; if(b === "Open") return 1; if(ia < 0) ia = 99; if(ib < 0) ib = 99; return ia - ib || a.localeCompare(b); }); }
+function rankByDiv(){ return true; }
+function groupsFor(list, open, fa){ if(open) fa = fa || null; var g = {}; list.forEach(function(sh){ if(!enteredFor(sh, fa)) return; var raw = open ? "Open" : (divLabelFor(sh, fa) || clsLabel(sh)); var k = open ? "Open" : (canonClass(raw) || raw); (g[k] = g[k] || []).push(sh); }); return g; }
+function groupOrder(keys){ return keys.sort(function(a, b){ var ia = CLASSES.findIndex(function(c){ return c.c === canonClass(a); }), ib = CLASSES.findIndex(function(c){ return c.c === canonClass(b); }); if(a === "Open") return -1; if(b === "Open") return 1; if(ia < 0) ia = 99; if(ib < 0) ib = 99; return ia - ib || a.localeCompare(b); }); }
 /* one stage: { open, model, groups: [{ name, rows: [{sh, sc, res, place, dqLater}], other: [{sh, sc, res, why}] }] }
    A DQ shooter keeps the stages shot before the DQ (ranked there); the DQ stage and anything after it are listed, not ranked. */
 function stageResults(st, forceOpen){
@@ -1729,7 +1738,6 @@ function countedStages(fa){
 function firearmOveralls(){ if(!isMultiGun()) return []; return matchFirearms().filter(function(f){ return countedStages(f).length > 0; }); }
 function matchResults(open, fa){
   var method = matchMethod(), stages = method === "mixed" ? [] : countedStages(fa);
-  open = true;
   var g = groupsFor(S.shooters, open, fa || matchFirearm()), out = { method: method, open: open, fa: fa || null, stages: stages, groups: [] };
   groupOrder(Object.keys(g)).forEach(function(name){
     var rows = [], other = [];
@@ -1754,6 +1762,7 @@ function matchResults(open, fa){
     var cmp = method === "lr" ? function(a, b){ return (a.over - b.over) || (b.hits - a.hits) || (a.shots - b.shots) || (a.time - b.time); }
       : function(a, b){ return (method === "time" ? a.total - b.total : b.total - a.total) || (b.hz - a.hz); };
     rows.sort(cmp); rows.forEach(function(r, i){ r.place = i && cmp(rows[i - 1], r) === 0 ? rows[i - 1].place : i + 1; r.tieHz = i && rows[i - 1].total === r.total && method !== "lr" && rows[i - 1].hz !== r.hz; });
+    if(!open && rows.length < 3) return; /* §4.7.3: class rankings only with 3+ ranked competitors */
     if(rows.length || other.length) out.groups.push({ name: name, rows: rows, other: other });
   });
   return out;
@@ -1763,10 +1772,12 @@ function totalText(method, r){ return method === "time" ? f2(r.total) + " s" : m
 function overallViews(){
   var v = [];
   v.push({ id: "open", label: isMultiGun() ? "Overall (all stages)" : "Overall", open: true, fa: null });
-  if(isMultiGun()) firearmOveralls().forEach(function(f){ v.push({ id: "fa:" + f, label: FN(f) + " overall", open: true, fa: f }); });
+  if(isMultiGun()) firearmOveralls().forEach(function(f){ v.push({ id: "fa:" + f, label: (f === "handgun" ? "Handgun ranking" : FN(f) + " overall"), open: true, fa: f }); });
+  var classMr = matchResults(false, null);
+  if(classMr.groups.length) v.push({ id: "class", label: "Class rankings", open: false, fa: null });
   return v;
 }
-function viewTitle(v){ return v.fa ? FN(v.fa) + " overall – " + FN(v.fa).toLowerCase() + "-only stages (open ranking)" : "Overall – open ranking (all competitors)"; }
+function viewTitle(v){ return v.id === "class" ? "Class rankings – classes with 3 or more ranked competitors (§4.7.3)" : v.fa ? FN(v.fa) + " overall – " + FN(v.fa).toLowerCase() + "-only stages (open ranking)" : "Overall – open ranking (all competitors)"; }
 
 /* hit-count cell: "–" for DNF / DQ (no counts), else the number */
 function cnt(x, k){ return !x || x.noCounts || x[k] == null ? "–" : x[k]; }
@@ -2088,15 +2099,15 @@ function renderEntry(){
   if(stCancelled(st)) h += '<div class="msg bad"><b>Stage cancelled</b> – not counted in the match. Scores entered here are kept but ignored unless the stage is reinstated.</div>';
   else if(!sc.dq && isMatchDQ(sc.shooter)) h += '<div class="msg bad">Already disqualified (' + esc(dqSrcText(dqOf(sc.shooter))) + '). This stage shows DQ automatically – nothing needs scoring here; a score saved anyway is kept but not ranked.</div>';
   if(sc.dq) h += '<div class="msg bad">DISQUALIFIED' + (sc.dqReason ? ": " + esc(sc.dqReason) : "") + ' – the DQ applies to the whole match; the shooter is not ranked (§4.6, p.73).</div><button type="button" class="wide" data-act="undq">Remove DQ</button>';
-  else if(sc.dnf) h += '<div class="msg warn">DID NOT FINISH this stage – no stage score; not ranked overall.</div><button type="button" class="wide" data-act="undnf">Remove DNF</button>';
+  else if(sc.dnf) h += '<div class="msg warn">DID NOT FINISH this stage – no stage score; not ranked overall (§4.2.5).</div><button type="button" class="wide" data-act="undnf">Remove DNF</button>';
   else {
     if(model !== "qs") h += '<div class="card timebox"><label for="tTime">Time (seconds, 2 decimals)' + (model === "positive" ? " – for par time and ties" : "") + '</label><input id="tTime" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="0.00" value="' + (sc.time != null ? f2(sc.time) : "") + '"><div id="tTimeErr" class="msg bad small" hidden></div>' + (st.parTime ? '<div class="small muted">Par time ' + st.parTime + ' s</div>' : "") + '</div>';
     if(model === "qs") h += '<div class="card"><h3>Qualification standard</h3><p class="small muted">' + esc(st.qualStd || "Score per the briefed qualification standard (§3.3).") + '</p><div class="seg"><button type="button" data-qs="pass" class="' + (sc.qs.pass === true ? "ok" : "") + '">PASS</button><button type="button" data-qs="fail" class="' + (sc.qs.pass === false ? "danger on" : "") + '">FAIL</button></div><label for="qsPts">Score (optional)</label><input id="qsPts" inputmode="decimal" value="' + (sc.qs.pts != null ? sc.qs.pts : "") + '"></div>';
     else stageTargets(st).forEach(function(t){ h += targetCard(st, sc, t, res); });
     if(model === "negative" || model === "positive"){
       var nss = noShoots(st);
-      if(nss.length){ h += '<div class="card"><h3>No-shoot / hostage hits</h3>' + nss.map(function(n){ return ctrRow("ns." + n.id, esc(n.label) + ' <small class="muted">' + (n.stapled ? "stapled" : NS_KIND[n.kind]) + '</small>', (sc.ns[n.id] | 0)); }).join("") + '<div class="small muted">' + (model === "negative" ? "+7 s" : "−7 pts") + ' per hit (§4.4.4) – always applied</div></div>'; }
-      h += '<div class="card"><h3>Penalties</h3>' + penaltyList(st).map(function(p){ return p.on ? ctrRow("pens." + p.k, esc(p.n), (sc.pens[p.k] | 0)) : '<div class="small muted">' + esc(p.n) + ': not briefed for this stage</div>'; }).join("") + '<div class="small muted">' + (model === "negative" ? "+3 s" : "−3 pts") + ' each, per occurrence (§4.4.2–4.4.3)</div></div>';
+      if(nss.length){ h += '<div class="card"><h3>No-shoot / hostage hits</h3>' + nss.map(function(n){ return ctrRow("ns." + n.id, esc(n.label) + ' <small class="muted">' + (n.stapled ? "stapled" : NS_KIND[n.kind]) + '</small>', (sc.ns[n.id] | 0)); }).join("") + '<div class="small muted">' + (model === "negative" ? "+7 s" : "−7 pts") + ' per hit (§4.4.3) – always applied. Shotgun: each pellet on a no-shoot or hostage counts as one hit.</div></div>'; }
+      h += '<div class="card"><h3>Penalties</h3>' + penaltyList(st).map(function(p){ return p.on ? ctrRow("pens." + p.k, esc(p.n), (sc.pens[p.k] | 0)) : '<div class="small muted">' + esc(p.n) + ': not briefed for this stage</div>'; }).join("") + '<div class="small muted">' + (model === "negative" ? "+3 s" : "−3 pts") + ' each, per occurrence (§4.4.2). Tactical/Fieldcraft penalties are not used in the 2027 rules; a saved 2026 stage that still briefs them keeps that counter.</div></div>';
       if(coverOn(st)) h += '<div class="card"><h3>Use of cover (bonus)</h3>' + ctrRow("cover.imp", "Imperfect", sc.cover.imp | 0) + ctrRow("cover.good", "Good / perfect", sc.cover.good | 0) + '<div class="small muted">' + (model === "negative" ? "−1 s / −2 s" : "+3 / +6 pts") + ' per discrete use of cover (§4.2.3)' + (coverItemsOf(st) != null ? ' · ' + coverItemsOf(st) + ' cover item' + (coverItemsOf(st) === 1 ? '' : 's') + ' on this stage' : '') + '</div></div>';
     }
   }
@@ -2116,8 +2127,8 @@ function targetCard(st, sc, t, res){
   var errs = (res.errors || []).filter(function(x){ return x.indexOf(sp.label + ":") === 0; });
   if(errs.length) cls += " err"; else if(e.fte || sp.kind === "fall" || (tr.miss === 0)) cls += " done";
   h += '<div class="' + cls + '" data-tcard="' + t.id + '"><div class="th"><b>' + esc(sp.label) + '</b><span class="small muted">' + esc(sp.type) + '</span></div><div class="small" style="margin-bottom:4px">' + esc(sp.req.text) + (stapled(t) ? ' · <span class="chip warn">' + NS_KIND[stapled(t).kind] + ' stapled</span>' : "") + (sp.qual ? ' <span class="chip warn">QIT – per standard</span>' : "") + '</div>';
-  if(e.fte) h += '<div class="msg bad">Not engaged: scored as ' + tr.miss + ' misses (§4.2.4)</div>';
-  else if(sp.kind === "fall") h += '<div class="seg"><button type="button" data-fall="' + t.id + '|1" class="' + (e.down ? "ok" : "") + '">Down ✓</button><button type="button" data-fall="' + t.id + '|0" class="' + (!e.down ? "on" : "") + '">Standing</button></div>';
+  if(e.fte) h += '<div class="msg bad">Not engaged: scored as 2 misses (§4.2.4)</div>';
+  else if(sp.kind === "fall") h += '<div class="seg"><button type="button" data-fall="' + t.id + '|1" class="' + (e.down ? "ok" : "") + '">Down ✓</button><button type="button" data-fall="' + t.id + '|0" class="' + (!e.down ? "on" : "") + '">Engaged, standing</button></div><div class="small muted">Engaged but left standing = 1 miss. Not engaged = 2 misses (§4.2.2.1).</div>';
   else if(sp.kind === "lr") h += '<div class="seg"><button type="button" data-lrhit="' + t.id + '|1" class="' + (e.hit ? "ok" : "") + '">Hit</button><button type="button" data-lrhit="' + t.id + '|0" class="' + (!e.hit ? "on" : "") + '">No hit</button></div>' + ctrRow("t." + t.id + ".shots", "Shots fired", e.shots | 0);
   else {
     if(sp.kind === "moz") h += '<div class="small"><b>Body (2)</b></div>';
@@ -2220,7 +2231,7 @@ function renderResults(){
 function lrNote(mr){ var lr = liveStages().filter(function(s){ return stageModel(s) === "lr"; }); return lr.length && mr.method !== "lr" ? " · Long-Range stage" + (lr.length > 1 ? "s " : " ") + lr.map(function(s){ return s.no; }).join(", ") + " ranked separately, not in the total" : ""; }
 function stLine(mr, r){ return '<span class="stl small">' + mr.stages.map(function(s, i){ return 'S' + s.no + ' ' + esc(r.cells[i].txt); }).join(' · ') + '</span>'; }
 function overallTable(mr, g){
-  var h = '<h3 style="margin-top:12px">' + esc(g.name === "Open" ? "Open – all competitors" : g.name + (CLS[g.name] ? " – " + CLS[g.name].n : "")) + '</h3><div class="scroll"><table class="rtable"><tr><th>#</th><th>Shooter</th>' + mr.stages.map(function(s){ return '<th class="n stc">S' + s.no + '</th>'; }).join("") + '<th class="n">Total</th></tr>';
+  var h = '<h3 style="margin-top:12px">' + esc(g.name === "Open" ? "Open – all competitors" : g.name + (clsOf(g.name) ? " – " + clsOf(g.name).n : "")) + '</h3><div class="scroll"><table class="rtable"><tr><th>#</th><th>Shooter</th>' + mr.stages.map(function(s){ return '<th class="n stc">S' + s.no + '</th>'; }).join("") + '<th class="n">Total</th></tr>';
   g.rows.forEach(function(r){ h += '<tr><td class="pl">' + r.place + '</td><td><b>' + esc(shName(r.sh)) + '</b><br><span class="small muted">' + esc(divsText(r.sh)) + (mr.method !== "lr" ? " · " + r.hz + " HZ" : "") + '</span>' + stLine(mr, r) + (r.tieHz ? '<br><span class="chip warn">tie – HZ hits</span>' : "") + '</td>' + r.cells.map(function(c){ return '<td class="n stc">' + esc(c.txt) + '</td>'; }).join("") + '<td class="n"><b>' + esc(totalText(mr.method, r)) + '</b></td></tr>'; });
   g.other.forEach(function(r){ h += '<tr class="un"><td class="pl">–</td><td><b>' + esc(shName(r.sh)) + '</b><br><span class="small">' + esc(r.why) + '</span>' + stLine(mr, r) + '</td>' + r.cells.map(function(c){ return '<td class="n stc">' + esc(c.txt) + '</td>'; }).join("") + '<td class="n">not ranked</td></tr>'; });
   return h + '</table></div>';
@@ -2280,7 +2291,7 @@ function shooterDiscOptions(k){
   var r = shooterReg(), list = [];
   if(r && r.disc && r.disc[k] && r.disc[k].length) list = r.disc[k];
   else if(r && r.divisions && r.divisions.length) list = r.divisions.filter(function(d){ return discOfCls(regDivCode(d)) === k; });
-  if(list.length) return list.map(function(d){ var c = typeof d === "string" ? regDivCode(d) : d.c; var n = typeof d === "string" && d.indexOf(" – ") >= 0 ? d.split(" – ").slice(1).join(" – ") : ((CLS[c] || {}).n || ""); return { c: c, n: n }; });
+  if(list.length) return list.map(function(d){ var c = typeof d === "string" ? regDivCode(d) : d.c; var n = typeof d === "string" && d.indexOf(" – ") >= 0 ? d.split(" – ").slice(1).join(" – ") : ((clsOf(c) || {}).n || ""); return { c: c, n: n }; });
   return CLASSES.filter(function(c){ return discOfCls(c.c) === k; }).map(function(c){ return { c: c.c, n: c.n }; });
 }
 function shooterCatOptions(){ var r = shooterReg(); if(r && r.cats && r.cats.length) return r.cats.slice(); return String(typeof REG_CATS !== "undefined" ? REG_CATS : "Open, Lady, Junior, Senior, Super Senior").split(",").map(function(x){ return x.trim(); }).filter(Boolean); }
@@ -2402,9 +2413,9 @@ function renderMatch(){
   h += '<div class="card"><h3>Backup</h3>' + dpCardHTML() + cbCardHTML() + '<button type="button" class="wide" style="margin-top:8px" data-act="backup">Save backup file</button><p class="small muted">The backup holds everything (match, stages, shooters, scores, signatures, audit trail). Keep one after each stage. To restore it (on this or another phone), use <b>Import a file…</b> above – backups are recognised.</p></div>';
   h += '<div class="card"><h3>Display</h3><label class="agree' + (PREFS.dark ? " on" : "") + '"><input type="checkbox" id="pDark"' + (PREFS.dark ? " checked" : "") + '> Dark mode</label><label class="agree' + (PREFS.big ? " on" : "") + '"><input type="checkbox" id="pBig"' + (PREFS.big ? " checked" : "") + '> Larger text</label><label class="agree' + (PREFS.autoNext !== false ? " on" : "") + '"><input type="checkbox" id="pNext"' + (PREFS.autoNext !== false ? " checked" : "") + '> After Save, open the next unscored shooter</label></div>';
   if(S.audit.length) h += '<details class="card"><summary>Audit trail (' + S.audit.length + ')</summary><ul class="list-plain small">' + S.audit.slice().reverse().slice(0, 60).map(function(a){ var p = String(a.key || "").split("|"), st = stageById(p[0]), sh = shooterById(p[1]); return "<li>" + fmtWhen(a.at) + " · " + esc(a.device || "") + "<br><b>" + (st ? "Stage " + st.no + " " : "") + esc(sh ? shName(sh) : "") + "</b> " + esc(a.note || "") + (a.from || a.to ? "<br>" + esc(a.from || "") + " → " + esc(a.to || "") : "") + "</li>"; }).join("") + '</ul></details>';
-  h += '<details class="card"><summary>How scoring works</summary><div class="small"><p><b>Negative model</b> (shot timer): time + PZI 1 s + PZII 3 s + 7 s per miss + 3 s per procedural/tactical penalty + 7 s per no-shoot hit − cover bonus (1 s imperfect, 2 s good). Lowest wins (§4.2.4).</p><p><b>Positive model</b> (par time): HZ 7 + PZI 3 + PZII 1 − 7 per miss − 3 per penalty − 7 per no-shoot hit + cover bonus (3 / 6). Highest wins.</p><p>Each target counts its best required hits (HZ first); missing hits are misses, filled in automatically. Not engaged = as many misses as the target’s required hits (1-hit plate or slug 1, best 2 = 2, Mozambique 3, fixed N = N, buckshot 2) – also for targets not engaged when the par time ran out. Falling steel must fall (standing = miss). Shotgun on paper: 1 round – slug 1 hit, buckshot the 2 best pairs. No-shoot hits are always penalised; procedural, tactical and other penalties only when briefed.</p><p><b>One scoring model per match.</b> Negative match: total time, lowest wins. Positive match: total points, highest wins (equal stage points: faster time ahead). Overall ties: most HZ hits, then shared place.</p><p>Long-Range stages: within par, most hits, fewest shots, then time (§4.3) – ranked on their own, not added to a negative/positive total. QS stages: pass/fail.</p><p>Cover bonus per discrete use of cover: imperfect −1 s / +3 pts, good −2 s / +6 pts.</p><p>Single-firearm match: class rankings (p.17) plus open. Multi-gun match: open rankings only – full match, per firearm (stages using only that firearm) and per stage.</p><p>Full-match overall: only shooters who completed every stage. A DNF still allows a firearm overall where all that firearm’s stages were completed. DQ: the RO records it on the stage where it happened and ticks the stages the shooter had already shot. Those stay ranked; the DQ stage shows DQ; any other stage is “After DQ” (not ranked). The shooter is removed from every overall.</p></div></details>';
+  h += '<details class="card"><summary>How scoring works</summary><div class="small"><p><b>Negative model</b> (shot timer): Time + 1(PZ I) + 3(PZ II) + 7(Misses) + 7(No-shoots) + 3(Procedurals) − Cover bonus. Lowest wins (§4.2.4).</p><p><b>Positive model</b> (par time): HZ 7 + PZI 3 + PZII 1 − 7 per miss − 3 per procedural − 7 per no-shoot hit + cover bonus (3 / 6). Slug hits count double points. Highest wins.</p><p>Each target counts its best required hits (HZ first); missing hits are misses, filled in automatically. Not engaged = 2 misses per target, including falling steel not engaged – also when par time ran out. Falling steel engaged but left standing = 1 miss. Shotgun on paper: 1 round – slug 1 hit by zone, buckshot the best 2 pellet groups. No-shoot hits are always penalised; shotgun no-shoots count each pellet. Procedural and other penalties only when briefed. Tactical/Fieldcraft penalties are not used in the 2027 rules.</p><p><b>One scoring model per match.</b> Negative match: total time, lowest wins. Positive match: total points, highest wins (equal stage points: faster time ahead). Overall ties: most HZ hits, then shared place (§4.7.4).</p><p>Long-Range stages: within par, most hits, fewest shots, then time (§4.3) – ranked on their own, not added to a negative/positive total. QS stages: pass/fail.</p><p>Cover bonus per discrete use of cover: imperfect −1 s / +3 pts, good −2 s / +6 pts.</p><p>Overall ranking, plus Handgun ranking on multi-gun matches. Class rankings only for classes with 3 or more ranked competitors (§4.7).</p><p>Full-match overall: only shooters who completed every counted stage. A DNF (§4.2.5) gets no score for that stage and is not ranked overall; completed stages still stand. DQ: the RO records it on the stage where it happened and ticks the stages the shooter had already shot. Those stay ranked; the DQ stage shows DQ; any other stage is “After DQ” (not ranked). The shooter is removed from every overall.</p></div></details>';
   h += '<div class="card"><h3>Start again</h3><button type="button" class="danger wide" data-act="newmatch">New match (clear this phone)…</button><p class="small muted">Checks first that the match is safely in the archive; otherwise it asks you to type CLEAR. Save a backup file first.</p></div>';
-  h += '<p class="small muted" style="text-align:center">Spectre Scoring ' + SS_VER + ' · works offline · data stays on this phone<br>Scoring per Spectre Tactical Shooting Rules, 2nd Edition (2026), Ch. 4</p>';
+  h += '<p class="small muted" style="text-align:center">Spectre Scoring ' + SS_VER + ' · works offline · data stays on this phone<br>Scoring per Spectre Tactical Shooting Rules, Third Edition (2027), Ch. 4</p>';
   view().innerHTML = h;
   cbBindCard();
   function bind(id, fn){ var e = $(id); if(e) e.onchange = fn; }
@@ -3112,7 +3123,7 @@ function regIsOpen(reg, now){ return !!reg && !reg.closed && (now || Date.now())
 function regDivCode(d){ return String(d || "").split(" – ")[0].trim(); }
 /* per-discipline divisions of an entry: { handgun|shotgun|rifle: { d: code, pf } }. Old single-division entries map onto the discipline of their division. */
 var REG_DISCS = ["handgun", "shotgun", "rifle"], REG_DISC_N = { handgun: "Handgun", shotgun: "Shotgun", rifle: "Rifle" };
-function regDiscOfCode(c){ var cls = typeof CLS !== "undefined" ? CLS[c] : null, g = cls ? cls.g : ({ SMS:1, EMS:1, SSS:1, ESS:1 }[c] ? "shotgun" : /^(SSP|ESP|SCP|ECP|SPP|EPP|JMB|SRR|ERR|SCR|ECR)$/.test(c) ? "pistol" : "rifle");
+function regDiscOfCode(c){ var cls = typeof clsOf === "function" ? clsOf(c) : null, g = cls ? cls.g : ({ SMS:1, EMS:1, SSS:1, ESS:1 }[c] ? "shotgun" : /^(SSP|ESP|SCP|ECP|SPP|EPP|JMB|SRR|ERR|SCR|ECR)$/.test(c) ? "pistol" : "rifle");
   return g === "pistol" || g === "revolver" ? "handgun" : g === "shotgun" ? "shotgun" : "rifle"; }
 function regEntryDivs(e){ if(e.divs && Object.keys(e.divs).length) return e.divs; var o = {}; if(e.division){ var k = regDiscOfCode(regDivCode(e.division)); o[k] = { d: regDivCode(e.division) }; if(k !== "shotgun") o[k].pf = e.pf || "minor"; } return o; }
 function regDivsText(e){ var d = regEntryDivs(e); return REG_DISCS.filter(function(k){ return d[k]; }).map(function(k){ return REG_DISC_N[k] + " " + d[k].d + (d[k].pf ? " " + d[k].pf : ""); }).join(" · "); }
@@ -3324,7 +3335,7 @@ function regForm(r){
   $("rgCancel").onclick = function(){ o.hidden = true; o.innerHTML = ""; };
   $("rgSave").onclick = function(){
     var list = function(v){ return v.split(",").map(function(x){ return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 20); };
-    var dv = Array.prototype.filter.call(o.querySelectorAll("[data-rgdiv]"), function(c){ return c.checked; }).map(function(c){ return c.dataset.rgdiv + " – " + CLS[c.dataset.rgdiv].n; });
+    var dv = Array.prototype.filter.call(o.querySelectorAll("[data-rgdiv]"), function(c){ return c.checked; }).map(function(c){ return c.dataset.rgdiv + " – " + (clsOf(c.dataset.rgdiv) || {}).n; });
     var closesMs = new Date($("rgClose").value).getTime(), name = $("rgName").value.trim();
     if(!name) return alertMsg("Fill in the match name on the Match card first."); if(!dv.length) return alertMsg("Tick at least one division."); if(isNaN(closesMs)) return alertMsg("Set the closing date and time.");
     var squads = {}, err = "", byName = {}; if(edit) regSquadIds(r).forEach(function(id){ byName[r.squads[id].n.toLowerCase()] = id; });

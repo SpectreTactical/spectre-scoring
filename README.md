@@ -20,21 +20,29 @@ A match director or archive publisher can publish a Spectre Qualifier **Export r
 - Data lives on the phone (localStorage; signatures in IndexedDB). Install it to the Home Screen on iPhone: Safari can clear storage for sites that are not installed and not used for 7 days. Export a backup after each stage.
 - The QR camera scanner needs HTTPS (GitHub Pages is fine). Files always work.
 
-## Scoring and ranking rules (MD rulings, 19 Oct 2026)
+## Scoring and ranking rules (Third Edition, effective 2027)
+Rulebook: `spectre-rules-2027.pdf` (Third Edition). `spectre-rules-2026.pdf` is kept for historical matches.
 - One scoring model per match: importing a stage with the other model (or a file mixing both) is blocked.
   Negative match: total time, lowest wins. Positive match: total points, highest wins (equal stage points: faster time ahead).
+- Score summary (§4.2.4): Time + 1(PZ I) + 3(PZ II) + 7(Misses) + 7(No-shoots) + 3(Procedurals) − Cover bonus.
 - Long-Range stages: ranked on their own (within par, most hits, fewest shots, time; no extra penalties) and not added to a
   negative/positive total. A match of only LR stages gets an LR overall in the same order. QS stages: pass/fail, never totalled.
-- Not engaged (also when par time ran out): misses = the target's required hits (plate/slug 1, best 2 = 2, Mozambique 3, fixed N = N, buckshot 2).
-- No-shoot hits are always penalised; procedural, tactical and "other" (3 s / 3 pts each) only when briefed. Cover: per discrete use, imperfect −1 s / +3, good −2 s / +6.
-- Overall ties: most HZ hits over the counted stages, then a shared place.
-- Single-firearm match: class rankings plus open. Multi-gun match (a stage using 2+ firearm types, or stages for different firearms): open rankings only.
+- Not engaged, including falling steel not engaged (also when par time ran out): two misses per target (§4.2.4, §4.2.2.1).
+  Falling steel engaged but left standing: one miss.
+- Shotgun (§4.2.2.3): buckshot hit = group of at least two pellets, best two hits scored; slug = one hit by zone (positive model: slug points doubled).
+  Each pellet on a no-shoot or hostage is one no-shoot hit. A target with a no-shoot/hostage is engaged with slugs.
+- No-shoot hits are always penalised; procedural and "other" (3 s / 3 pts each) only when briefed. Tactical/Fieldcraft penalties are removed
+  in the Third Edition; saved 2025–2026 stages that still brief them keep those counts so historical scores do not change.
+- Modern rifle class codes are SMR, EMR, SMC and EMC. Imports and saved matches that still use MSR, ESR, MSC or ESC are accepted and shown.
+- Overall ties: most HZ hits over the counted stages, then a shared place (§4.7.4).
+- Overall ranking, plus Handgun ranking on multi-gun matches (§4.7.2). Class rankings only for classes with three or more ranked competitors (§4.7.3).
 - Full-match overall: only shooters who completed every counted stage. Per-firearm overalls (multi-gun matches): the stages that use only
-  that firearm; a stage that mixes firearms counts only in the full-match overall. A DNF elsewhere does not stop a firearm ranking.
+  that firearm; a stage that mixes firearms counts only in the full-match overall. A DNF (§4.2.5) is not ranked overall; completed stages still stand.
 - DQ: the RO records it on the score of the stage where it happened and ticks the stages already shot before it (default: those with saved
   scores; squads rotate, so stage numbers are not used). Ticked stages stay ranked ("DQ later"); the DQ stage shows DQ with no score; any other
   stage score is "After DQ" (not ranked). The list travels with the score in packs/QR and merges like any score (a changed list is a conflict).
   The shooter is removed from every overall and listed as DQ. No timestamps are used.
+- Historical 2025–2026 archive records, verify copies and PDF exports keep the class codes, penalty totals and places that were published.
 
 ## Publishing on GitHub Pages (not done yet)
 - Publish these files as they are, from a repo root or a /docs folder: index.html, sw.js, manifest.webmanifest, .nojekyll, icons/.
