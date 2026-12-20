@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectre Tactical Shooting – 2027 Starter Kit (Online Dark Mode)</title>
+<meta name="description" content="Spectre Tactical Shooting 2027 Third Edition Starter Kit – online dark-mode edition for newcomers and match-day lookups">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --bg:#070b14; --bg2:#0b1220; --card:#121a2b; --card2:#172033; --line:#2a3650;
+  --text:#eef2f8; --muted:#b7c0d0; --navy:#14284b; --gold:#d6a92a; --gold2:#f0d48a;
+  --blue:#7eb0ff; --ok:#5fe08a; --bad:#ff7b72; --hz:#e8c35a; --pzi:#8aa4c8; --pzii:#5d7396;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:Barlow,system-ui,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:108px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 var(--body);min-height:100vh}
+a{color:var(--gold2)}
+img{max-width:100%}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--gold);color:#14284b;padding:8px;z-index:99}
+.top{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(8px + var(--safe-t)) 12px 8px}
+.topin{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;min-width:0}
+.brand img{width:40px;height:40px;border-radius:10px}
+.brand b{display:block;font-family:var(--cond);font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.brand span{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:600 .86rem/1.2 var(--body)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14284b}
+.btn.navy{background:var(--navy);border-color:#2a4a7a}
+.jump{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.jump a{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--text);text-decoration:none;font:700 .82rem var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.jump a:hover,.jump a:focus{border-color:var(--gold);color:var(--gold2)}
+main{max-width:1100px;margin:0 auto;padding:16px 14px calc(40px + var(--safe-b))}
+.hero{background:linear-gradient(180deg,#14284b 0%,#10192c 100%);border:1px solid #2c4068;border-radius:16px;padding:18px 16px;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.kicker{color:var(--gold);font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-weight:700;font-size:.82rem;margin:0 0 6px}
+h1{font-family:var(--cond);font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.05;margin:0 0 8px;letter-spacing:.02em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.sec{margin:22px 0}
+.sec h2{font-family:var(--cond);font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--gold)}
+.sec h2 small{display:block;color:var(--gold);font-size:.72em;letter-spacing:.12em;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid3,.grid2,.grid4{display:grid;gap:10px}
+.grid3{grid-template-columns:1fr}
+.grid2{grid-template-columns:1fr}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--gold);color:#14284b;font-family:var(--cond);font-weight:800;margin-right:6px}
+.card h3{margin:0 0 6px;font-family:var(--cond);font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase}
+.card p{margin:0;color:var(--muted)}
+.divcard{border-top:4px solid var(--gold)}
+.divcard.db{border-top-color:var(--blue)}
+.tag{display:inline-block;color:var(--gold);font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.kv{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+.kv th,.kv td{padding:6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.kv th{color:var(--muted);font-weight:600;width:38%}
+.note{background:#1a2438;border:1px solid #3a4d72;border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}
+.note b{color:var(--gold2)}
+.matrix{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem}
+table.data th,table.data td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.data th{background:#0f1a30;color:var(--gold);font-family:var(--cond);letter-spacing:.06em;text-transform:uppercase}
+table.data td.codes{color:var(--gold2);font-weight:700}
+.flow{display:grid;gap:10px}
+.chk{display:grid;gap:10px}
+.chk ul{margin:0;padding:0;list-style:none}
+.chk li{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.chk li:last-child{border-bottom:0}
+.chk .ok{color:var(--ok);font-weight:800}
+.scoregrid{display:grid;gap:12px}
+.formula{margin-top:8px;padding:8px 10px;border-radius:8px;background:#0c1424;border:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--gold2)}
+.pen{display:grid;gap:10px}
+.pen .card.dq{border-color:#7a3030;background:#241416}
+.pen .card.dq h3{color:var(--bad)}
+.zones{display:grid;gap:12px;align-items:start}
+.zones figure{margin:0;background:#0c1424;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.zones figcaption{color:var(--muted);font-size:.82rem;margin-top:6px}
+.zones svg{width:100%;max-width:240px;height:auto}
+footer{max-width:1100px;margin:0 auto;padding:8px 14px 28px;color:var(--muted);font-size:.88rem}
+.footlinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media (min-width:720px){
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .chk{grid-template-columns:1fr 1fr}
+  .scoregrid{grid-template-columns:1fr 1fr}
+  .pen{grid-template-columns:1fr 1fr}
+  .zones{grid-template-columns:220px 220px 1fr}
+}
+@media (min-width:980px){
+  .hero{padding:24px 22px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#welcome">Skip to content</a>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#top">
+      <img src="icons/icon-192.png" alt="">
+      <span><b>Spectre Starter Kit</b><span>2027 Third Edition · Dark Mode</span></span>
+    </a>
+    <div class="acts">
+      <a class="btn gold" href="spectre-starter-kit-2027.pdf" download="spectre-starter-kit-2027.pdf">Download PDF</a>
+      <a class="btn navy" href="rules.html">Full rulebook</a>
+      <a class="btn" href="archive.html">Archive</a>
+      <a class="btn" href="links.html">Links</a>
+    </div>
+  </div>
+  <nav class="jump" aria-label="Starter kit sections">
+    <a href="#welcome">Welcome</a>
+    <a href="#match">Match</a>
+    <a href="#divisions">Divisions</a>
+    <a href="#classes">Classes</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#matchday">Match day</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="welcome">
+    <p class="kicker">Welcome to the club</p>
+    <h1>Spectre Tactical Shooting — <em>Starter Kit</em></h1>
+    <p class="lede">A simple, uncluttered guide to the essentials — built for complete newcomers and returning shooters getting back up to speed for 2027.</p>
+  </section>
+
+  <section class="sec">
+    <h2>What Spectre Tactical Shooting Is</h2>
+    <div class="card">
+      <p>Spectre Tactical Shooting is a club-based practical defensive shooting discipline hosted at Somerset West Pistol Club. Events challenge you to solve realistic shooting problems under time pressure — rewarding accurate marksmanship, sound judgment, and safe gun handling rather than stage choreography or race-gun optimisation.</p>
+      <p style="margin-top:10px">Whether you shoot multi-gun or bring a single everyday carry handgun, you will fit right in. Our ethos is simple: <b>Safety Above All, Accuracy Before Speed, and Realism Over Optimisation</b> — focused on building your own skillset alongside a welcoming community.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="match">
+    <h2><small>How a match works</small>At a glance</h2>
+    <div class="grid3">
+      <article class="card"><h3><span class="num">01</span>Stages (COFs)</h3><p>A match is made up of Courses of Fire (COFs) run either against a shot timer (fastest clean run wins) or under a Par Time (score maximum points before time expires).</p></article>
+      <article class="card"><h3><span class="num">02</span>Rankings &amp; Pools</h3><p>Overall results combine all COFs. In multi-gun matches, a separate Handgun Ranking is also published, plus per-class tables whenever a class has 3 or more shooters.</p></article>
+      <article class="card"><h3><span class="num">03</span>Squads &amp; Pace</h3><p>Shooters move through the match in small squads, run each stage one-on-one with a Range Officer, and help patch targets and reset steel between runs — relaxed, welcoming, and no rush.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="divisions">
+    <h2>Core sporting divisions</h2>
+    <div class="grid2">
+      <article class="card divcard">
+        <span class="tag">Defensive &amp; dynamic</span>
+        <h3>Close-Quarter Sporting (CQS)</h3>
+        <p>Close-range defensive scenarios with movement, obstacles, cover, and target discrimination under time pressure.</p>
+        <table class="kv">
+          <tr><th>Distances</th><td>≤ 50 m (Steel: HG 15 · SG 10 · Rifle 50 m)</td></tr>
+          <tr><th>Firearms</th><td>Handgun, Shotgun, Rifle / Carbine</td></tr>
+          <tr><th>Scoring</th><td>Positive (Par Time) — highest score wins</td></tr>
+          <tr><th>Use of Cover</th><td>Usually applies per COF brief</td></tr>
+          <tr><th>Walkthroughs</th><td>None — adapt as presented</td></tr>
+        </table>
+      </article>
+      <article class="card divcard db">
+        <span class="tag" style="color:var(--blue)">Fundamentals &amp; speed</span>
+        <h3>Drill-Based Sporting (DB)</h3>
+        <p>Open, dynamic skill drills testing marksmanship fundamentals, weapon handling, reloads, and consistency.</p>
+        <table class="kv">
+          <tr><th>Distances</th><td>≤ 50 m (Steel: HG 15 · SG 10 · Rifle 50 m)</td></tr>
+          <tr><th>Firearms</th><td>Handgun, Shotgun, Rifle / Carbine</td></tr>
+          <tr><th>Scoring</th><td>Negative (Shot Timer) — lowest time wins</td></tr>
+          <tr><th>Use of Cover</th><td>Rarely applies (only if briefed)</td></tr>
+          <tr><th>Walkthroughs</th><td>Limited — clarify layout &amp; targets</td></tr>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="classes">
+    <h2><small>Section 02 · What you can shoot</small>Firearm classes</h2>
+    <div class="card">
+      <h3>Find your class at a glance</h3>
+      <p>Across Spectre, <b>Standard</b> means iron sights and <b>Enhanced</b> means optical sights. Bring what you already own — we will slot you into the right class on match day.</p>
+      <div class="matrix" style="margin-top:12px">
+        <table class="data">
+          <thead>
+            <tr><th>1 · Firearm</th><th>2 · Platform / size</th><th>3 · Sights</th><th>4 · 2027 class codes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Handgun</b><br>Pistol / Revolver</td>
+              <td>Pistol: Service · Compact (170–190 mm) · Subcompact · 1911 (SAO)<br>Revolver: Service (&gt; 3") · Compact (≤ 3")</td>
+              <td>Standard (Irons)<br>Enhanced (Optic)</td>
+              <td class="codes">SSP / ESP · SCP / ECP<br>SPP / EPP · JMB<br>Revolver: SRR/ERR · SCR/ECR</td>
+            </tr>
+            <tr>
+              <td><b>Rifle / Carbine</b><br>Modern / Legacy</td>
+              <td>Modern or Legacy (barrel length only)<br>• Rifle: ≥ 18.1" · Carbine: &lt; 18.1"<br>• Compact Carbine: ≤ 12.5"</td>
+              <td>Standard (Irons)<br>Enhanced (Optic)</td>
+              <td class="codes">SMR / EMR · SMC / EMC · MCC<br>Legacy: SLR/ELR · SLC/ELC · LCC</td>
+            </tr>
+            <tr>
+              <td><b>PCC</b></td>
+              <td>Pistol-Calibre Carbine (barrel ≤ 16.6")</td>
+              <td>Standard (Irons)<br>Enhanced (Optic)</td>
+              <td class="codes">SPC · EPC</td>
+            </tr>
+            <tr>
+              <td><b>Shotgun</b></td>
+              <td>Manual-Action · Self-Loading</td>
+              <td>Standard (Irons)<br>Enhanced (Optic)</td>
+              <td class="codes">SMS / EMS · SSS / ESS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 8px">Firearm class breakdown</h3>
+    <div class="grid2">
+      <article class="card"><h3>Handguns — Pistols &amp; Revolvers</h3><p>Everyday carry and duty pistols grouped by size: Service (SSP / ESP), Compact (170–190 mm length, SCP / ECP), Subcompact (SPP / EPP), 1911 (JMB), plus Revolvers (SRR / ERR / SCR / ECR). Handgun-only shooters are always welcome and receive their own ranking in multi-gun matches.</p></article>
+      <article class="card"><h3>Modern &amp; Legacy Rifles / Carbines</h3><p>Distinguished by barrel length only (all mass limits removed): Rifle (≥ 18.1"), Carbine (&lt; 18.1"), and Compact Carbine (≤ 12.5"). Modern codes: SMR / EMR / SMC / EMC / MCC. Legacy codes: SLR / ELR / SLC / ELC / LCC.</p></article>
+      <article class="card"><h3>Pistol-Calibre Carbines (PCC)</h3><p>Semi-automatic carbines chambered in pistol calibres with a barrel length up to 16.6", split into SPC (iron sights) and EPC (optical sight). An approachable, low-recoil crossover platform for both CQS and DB stages.</p></article>
+      <article class="card"><h3>Shotguns</h3><p>Split by action and sights: Manual-Action (SMS / EMS) and Self-Loading (SSS / ESS). Barrels must be cylinder bore or fitted with a cylinder or improved-cylinder choke so you can safely fire slugs when briefed. Uses SG/LG buckshot or slugs.</p></article>
+    </div>
+    <div class="note"><b>New Shooter Tip · Same Firearm &amp; Practical Gear.</b> Use the same firearm and sighting system across all COFs for that firearm type during a match. Practical defensive modifications are welcome; pure race or competition-only rigs are not. See the full Spectre 2027 Third Edition Rulebook for exact dimensions and calibre categories.</div>
+  </section>
+
+  <section class="sec" id="scoring">
+    <h2><small>Section 03 · Understanding the score sheet</small>How scoring, targets &amp; penalties work</h2>
+    <div class="card">
+      <h3>Paper &amp; cardboard target zones (2027 values)</h3>
+      <div class="zones">
+        <figure>
+          <svg viewBox="0 0 180 230" role="img" aria-label="IDPA-type target zones">
+            <rect x="62" y="8" width="56" height="42" rx="3" fill="#8ea0b8" stroke="#d6a92a"/>
+            <text x="90" y="26" text-anchor="middle" fill="#14284b" font-size="11" font-weight="700">−0</text>
+            <text x="90" y="42" text-anchor="middle" fill="#14284b" font-size="10">−1</text>
+            <path d="M28 58 h124 v150 h-124 z" fill="#6f86a8" stroke="#d6a92a"/>
+            <path d="M42 72 h96 v122 h-96 z" fill="#9aafc8"/>
+            <circle cx="90" cy="118" r="28" fill="#e8c35a" stroke="#14284b"/>
+            <text x="90" y="114" text-anchor="middle" fill="#14284b" font-size="11" font-weight="700">−0</text>
+            <text x="90" y="128" text-anchor="middle" fill="#14284b" font-size="10">HZ</text>
+            <text x="90" y="168" text-anchor="middle" fill="#14284b" font-size="11" font-weight="700">−1 · PZ I</text>
+            <text x="38" y="140" fill="#eef2f8" font-size="11">−3</text>
+            <text x="132" y="140" fill="#eef2f8" font-size="11">−3</text>
+            <text x="90" y="206" text-anchor="middle" fill="#eef2f8" font-size="11">−3 · PZ II</text>
+          </svg>
+          <figcaption>IDPA-type target</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 180 230" role="img" aria-label="IPSC-type target zones">
+            <polygon points="50,18 130,18 158,48 158,188 130,218 50,218 22,188 22,48" fill="#5d7396" stroke="#d6a92a"/>
+            <polygon points="62,34 118,34 140,56 140,176 118,200 62,200 40,176 40,56" fill="#8aa4c8"/>
+            <polygon points="78,52 102,52 114,70 114,160 102,178 78,178 66,160 66,70" fill="#e8c35a"/>
+            <text x="90" y="108" text-anchor="middle" fill="#14284b" font-size="12" font-weight="700">A</text>
+            <text x="90" y="124" text-anchor="middle" fill="#14284b" font-size="11">HZ</text>
+            <text x="52" y="110" fill="#14284b" font-size="11">C</text>
+            <text x="122" y="110" fill="#14284b" font-size="11">C</text>
+            <text x="90" y="190" text-anchor="middle" fill="#14284b" font-size="10">C · PZ I</text>
+            <text x="34" y="120" fill="#eef2f8" font-size="11">D</text>
+            <text x="140" y="120" fill="#eef2f8" font-size="11">D</text>
+            <text x="90" y="214" text-anchor="middle" fill="#eef2f8" font-size="10">D · PZ II</text>
+          </svg>
+          <figcaption>IPSC-type target</figcaption>
+        </figure>
+        <div>
+          <table class="data" style="min-width:0">
+            <thead><tr><th>Zone</th><th>IPSC / IDPA</th><th>Negative</th><th>Positive</th></tr></thead>
+            <tbody>
+              <tr><td>Hit Zone (HZ)</td><td>A / −0</td><td>+0 s</td><td>+7 pts</td></tr>
+              <tr><td>Peripheral I (PZ I)</td><td>C / −1</td><td>+1 s</td><td>+3 pts</td></tr>
+              <tr><td>Peripheral II (PZ II)</td><td>D / −3</td><td>+3 s</td><td>+1 pt</td></tr>
+              <tr><td>Miss</td><td>—</td><td>+7 s</td><td>−7 pts</td></tr>
+              <tr><td>Unengaged</td><td>—</td><td>+14 s (2M)</td><td>−14 pts (2M)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p style="margin:12px 0 0;color:var(--muted)">Best 2 hits per paper target are scored unless briefed otherwise. Unlimited COFs allow make-up shots; Limited COFs cap rounds per target (+3 s / −3 pts procedural per extra shot). For Shotguns, a buckshot hit is a group of 2+ pellets; a single slug scores once (double points in Positive).</p>
+    </div>
+
+    <h3 style="font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 8px">Scoring models made simple</h3>
+    <div class="scoregrid">
+      <article class="card divcard">
+        <span class="tag">Time-based · Drill-Based (DB)</span>
+        <h3>Negative Scoring (Lowest Wins)</h3>
+        <p>Run against a shot timer. Peripheral hits, misses, and penalties add seconds to your time; good cover (when briefed) subtracts seconds.</p>
+        <div class="formula">Score = Time + 1(PZ I) + 3(PZ II) + 7(Miss) + 7(NS) + 3(Proc) − Cover</div>
+      </article>
+      <article class="card divcard db">
+        <span class="tag" style="color:var(--blue)">Points-based · Close-Quarter (CQS)</span>
+        <h3>Positive Scoring (Highest Wins)</h3>
+        <p>Run under a Par Time. Accumulate Hit Zone points and cover bonuses while avoiding misses and penalties. Targets unengaged at Par Time = 2 misses each.</p>
+        <div class="formula">Score = HZ/PZ Points − 7(Miss) − 7(NS) − 3(Proc) + Cover</div>
+      </article>
+    </div>
+    <div class="note">Use of Cover Bonus (only when stated in the COF brief): No Use = 0 · Imperfect Use = −1 s (Neg) / +3 pts (Pos) · Good / Perfect Use = −2 s (Neg) / +6 pts (Pos).</div>
+
+    <h3 style="font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 8px">Penalties, steel &amp; disqualification at a glance</h3>
+    <div class="pen">
+      <article class="card"><h3>Procedural Penalties <span style="color:var(--gold)">+3 s / −3 pts</span></h3><p>Applied per occurrence for failing a briefed COF rule (wrong sequence/position, extra shot in a limited COF, ignoring required cover). No Tactical/Fieldcraft or transition procedurals.</p></article>
+      <article class="card"><h3>No-Shoot / Hostage <span style="color:var(--gold)">+7 s / −7 pts</span></h3><p>Penalised per hit, independent of valid threat hits. For shotguns, each single pellet on a no-shoot counts as +7 s / −7 pts with no cap (targets paired with no-shoots are briefed for slugs).</p></article>
+      <article class="card"><h3>Falling &amp; Hanging Steel</h3><p>Falling steel: Down = +0 s / +7 pts; engaged &amp; standing = 1 miss (+7 s / −7 pts); unengaged = 2 misses (+14 s / −14 pts). Hanging steel: 2 confirmed hits in the Hit Zone or Peripheral Zone.</p></article>
+      <article class="card dq"><h3>Safety Disqualification (DQ)</h3><p>Safety violations aren’t scored — they stop your match immediately: breaking the 180° safe angle, sweeping any person, negligent discharge, dropping a firearm, or an unsafe transition.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="matchday">
+    <h2><small>Section 04 · On the range</small>Your first (or next) match day</h2>
+    <h3 style="font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px">How a stage runs — 6-step flow</h3>
+    <div class="flow">
+      <article class="card"><h3><span class="num">1</span>Stage Brief</h3><p>Listen to the RO/MD brief: scoring model, targets, Par Time, start condition (long guns default to Condition 3), and any cover or transition rules.</p></article>
+      <article class="card"><h3><span class="num">2</span>Prep (If Allowed)</h3><p>Check magazines, gear, and start position. DB stages allow brief planning to clarify layout; CQS stages have no walkthrough.</p></article>
+      <article class="card"><h3><span class="num">3</span>Make Ready</h3><p>Only on the RO’s command, uncase or draw and load to the briefed start condition. Keep your muzzle safely downrange and finger off the trigger.</p></article>
+      <article class="card"><h3><span class="num">4</span>Standby &amp; Beep</h3><p>At the timer beep, solve the stage smoothly. Prioritise clean Hit Zone shots over frantic speed, stay within the 180° plane, and heed RO calls.</p></article>
+      <article class="card"><h3><span class="num">5</span>Unload &amp; Clear</h3><p>Follow the RO’s exact commands: “Unload and Show Clear” → “If Clear, Hammer Down / Flag”. Holster or bag/flag before stepping back.</p></article>
+      <article class="card"><h3><span class="num">6</span>Score &amp; Reset</h3><p>Wait for the RO to call and record hits before touching targets, then help patch paper and reset steel for the next shooter.</p></article>
+    </div>
+
+    <h3 style="font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:16px 0 8px">What to bring — match day checklist</h3>
+    <div class="chk">
+      <div class="card">
+        <h3>Firearms &amp; ammunition</h3>
+        <ul>
+          <li><span class="ok">✓</span><span><b>Unloaded firearm(s) in a bag or case:</b> Firearms arrive unloaded and are only handled under RO supervision or in designated safe areas.</span></li>
+          <li><span class="ok">✓</span><span><b>Safe belt holster (handguns):</b> Rigid or semi-rigid, securely mounted on a gun belt, fully covering the trigger guard (no competition speed rigs).</span></li>
+          <li><span class="ok">✓</span><span><b>Secure sling (long guns):</b> Required if run-dry sling transitions are briefed; must hold the firearm stably and safely.</span></li>
+          <li><span class="ok">✓</span><span><b>Magazines, pouches &amp; ammo:</b> Bring 2–3+ mags or speedloaders and check the match brief for round count (no tracer, incendiary, or armour-piercing ammo; SG/LG buckshot or slugs for shotguns).</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Safety &amp; range essentials</h3>
+        <ul>
+          <li><span class="ok">✓</span><span><b>Eye &amp; ear protection:</b> Mandatory for all shooters and spectators on the range at all times.</span></li>
+          <li><span class="ok">✓</span><span><b>Chamber flag:</b> Essential for rifles and shotguns when uncased, staged, or clearing after a COF.</span></li>
+          <li><span class="ok">✓</span><span><b>Practical range attire:</b> Closed shoes suitable for movement and clothing that will not snag holsters, slings, or controls.</span></li>
+          <li><span class="ok">✓</span><span><b>Water, hat &amp; sunblock:</b> Matches are outdoors at Somerset West Pistol Club — stay hydrated and sun-smart.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>Ready to shoot?</b> Tell your Range Officer if it’s your first match or your first time back in a while — we’re always glad to walk you through the flow. For full class dimensions, calibre lists, shotgun diagrams, and season standings, see the complete Spectre Tactical Shooting — 2027 Third Edition Rulebook (available in both Dark Mode Screen Edition and White Print Edition).
+      <div class="footlinks">
+        <a class="btn gold" href="rules.html">Read the full rulebook online</a>
+        <a class="btn" href="spectre-rules-2027-screen.pdf">Screen PDF</a>
+        <a class="btn" href="spectre-rules-2027.pdf">Print PDF</a>
+      </div>
+      Somerset West Pistol Club · Helderberg Rural, Cape Winelands
+    </div>
+  </section>
+</main>
+<footer>
+  Spectre Tactical Shooting – Starter Kit (2027 Third Edition) · Online dark-mode edition. The PDF remains the printable original.
+  <div class="footlinks">
+    <a class="btn" href="archive.html">Back to archive</a>
+    <a class="btn" href="links.html">Club links</a>
+    <a class="btn" href="rules.html">Full 2027 rulebook</a>
+  </div>
+</footer>
+</body>
+</html>

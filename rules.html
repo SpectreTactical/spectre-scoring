@@ -1,0 +1,2535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectre Tactical Shooting – 2027 Third Edition Rulebook (Online Dark Mode)</title>
+<meta name="description" content="Complete Spectre Tactical Shooting Rules, Classes and Divisions, Third Edition effective 2027 – online dark-mode edition">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --bg:#070b14; --card:#121a2b; --card2:#172033; --line:#2a3650; --text:#eef2f8; --muted:#b7c0d0;
+  --navy:#14284b; --gold:#d6a92a; --gold2:#f0d48a; --blue:#7eb0ff; --bad:#ff7b72;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:Barlow,system-ui,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --top:108px; --side:300px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 8px)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--body)}
+a{color:var(--gold2)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:80;background:var(--gold);color:#14284b;padding:8px}
+.top{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.96);border-bottom:1px solid var(--line);padding:calc(8px + var(--safe-t)) 10px 8px}
+.topin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit;min-width:0}
+.brand img{width:36px;height:36px;border-radius:8px}
+.brand b{display:block;font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.brand span{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.searchwrap{flex:1 1 180px;min-width:140px;position:relative}
+.searchwrap input{width:100%;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:#0c1424;color:var(--text);padding:8px 12px;font:inherit;-webkit-appearance:none;appearance:none}
+.searchwrap input::placeholder{color:#8b97ab}
+.searchwrap input::-webkit-search-decoration,.searchwrap input::-webkit-search-cancel-button{-webkit-appearance:none}
+.smeta{font-size:.78rem;color:var(--muted);margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.smeta button,.btn,button.iconbtn{font:600 .84rem/1.2 var(--body);min-height:40px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14284b}
+.btn.navy{background:var(--navy);border-color:#2a4a7a}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.layout{display:block}
+.toc{display:none}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(92vw,360px);background:#0d1524;border-right:1px solid var(--line);overflow:auto;padding:calc(12px + var(--safe-t)) 12px calc(16px + var(--safe-b))}
+.tocnav a,.drawer a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--text);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:.9rem}
+.tocnav a:hover,.drawer a:hover,.tocnav a.on,.drawer a.on{background:#1b2a44;color:var(--gold2)}
+.tocnav .ch,.drawer .ch{margin:8px 0 2px}
+.tocnav .ch>button,.drawer .ch>button{width:100%;text-align:left;background:transparent;border:0;color:var(--gold);font:700 .92rem var(--cond);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;cursor:pointer}
+.tocnav .sub,.drawer .sub{display:none;padding-left:8px}
+.tocnav .ch.open .sub,.drawer .ch.open .sub{display:block}
+.pg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#1d2c48;border:1px solid #3a4f74;color:var(--gold2);font:700 .72rem var(--cond);letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:16px 14px calc(48px + var(--safe-b))}
+.hero{background:linear-gradient(180deg,#14284b,#10192c);border:1px solid #2c4068;border-radius:16px;padding:20px 16px;margin-bottom:16px}
+.kicker{color:var(--gold);font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+h1{font-family:var(--cond);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.08;margin:0 0 8px;text-transform:uppercase}
+h2{font-family:var(--cond);font-size:1.45rem;letter-spacing:.03em;text-transform:uppercase;margin:28px 0 10px;padding:8px 0 8px 10px;border-left:4px solid var(--gold);border-bottom:1px solid var(--line)}
+h3{font-family:var(--cond);font-size:1.2rem;color:var(--gold2);margin:20px 0 8px}
+h4{margin:14px 0 6px;color:#d5deee}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-left:1.2em}
+li{margin:4px 0}
+.card,.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.fig figcaption,.cap{color:var(--muted);font-size:.86rem;margin-top:8px;text-align:center}
+.fig svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#0f1a30;color:var(--gold);font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase}
+tr:nth-child(even) td{background:#10192a}
+.formula{padding:8px 10px;border-radius:8px;background:#0c1424;border:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--gold2);margin:8px 0 12px}
+.note{background:#1a2438;border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0}
+mark{background:#d6a92a;color:#14284b;padding:0 1px;border-radius:2px}
+.hitsec{outline:2px solid #d6a92a55}
+.hide{display:none !important}
+.backtop{position:fixed;right:12px;bottom:calc(14px + var(--safe-b));z-index:35;display:none}
+.backtop.show{display:inline-flex}
+footer{max-width:860px;margin:0 auto;padding:0 14px 28px;color:var(--muted);font-size:.88rem}
+@media (min-width:980px){
+  :root{--top:92px}
+  .layout{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+  .toc{display:block;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:auto;border-right:1px solid var(--line);background:#0b1220;padding:12px 10px 24px}
+  #contentsBtn{display:none}
+  main,footer{max-width:none;margin:0;padding-left:22px;padding-right:22px}
+  .backtop{display:none !important}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to rulebook</a>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#cover">
+      <img src="icons/icon-192.png" alt="">
+      <span><b>2027 Rulebook</b><span>Third Edition · Dark Mode</span></span>
+    </a>
+    <div class="searchwrap">
+      <input id="q" type="search" placeholder="Search rules… shotgun, DNF, 170, SMR" autocomplete="off" aria-label="Search the rulebook">
+      <div class="smeta" id="smeta">Search the full rulebook — try shotgun, DNF, 170, SMR, falling steel.</div>
+    </div>
+    <div class="acts">
+      <button type="button" class="iconbtn" id="contentsBtn" aria-expanded="false" aria-controls="drawer">Contents</button>
+      <a class="btn gold" href="spectre-rules-2027-screen.pdf" download="spectre-rules-2027-screen.pdf">Screen PDF</a>
+      <a class="btn" href="spectre-rules-2027.pdf" download="spectre-rules-2027.pdf">Print PDF</a>
+      <a class="btn navy" href="starter-kit.html">Starter kit</a>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc" aria-label="Table of contents">
+    <div class="tocnav" id="tocNav">
+      <a href="#cover"><span>Cover</span><span class="pg">p. 1</span></a>
+<a href="#copyright"><span>Copyright & contact</span><span class="pg">p. 2</span></a>
+<div class="ch"><button type="button">Third Edition Summary <span class="pg">p. 3</span></button><div class="sub">
+<a href="#summary"><span>Third Edition Summary</span><span class="pg">p. 3</span></a>
+<a href="#summary-intro"><span>Spectre Tactical Shooting – Rules, Classes and Divisions</span><span class="pg">p. 3</span></a>
+<a href="#whats-new"><span>What’s New in the Third Edition</span><span class="pg">p. 3</span></a>
+</div></div>
+<a href="#spirit"><span>Spirit of the Rule Book and Acknowledgements</span><span class="pg">p. 9</span></a>
+<div class="ch"><button type="button">Purpose, Vision, and Mission <span class="pg">p. 10</span></button><div class="sub">
+<a href="#purpose"><span>Purpose, Vision, and Mission</span><span class="pg">p. 10</span></a>
+<a href="#purpose-p"><span>Purpose</span><span class="pg">p. 10</span></a>
+<a href="#vision"><span>Vision</span><span class="pg">p. 10</span></a>
+<a href="#mission"><span>Mission</span><span class="pg">p. 10</span></a>
+</div></div>
+<a href="#principles"><span>Foundational Principles</span><span class="pg">p. 11</span></a>
+<a href="#authority"><span>Applicability, Authority & Discretion</span><span class="pg">p. 12</span></a>
+<a href="#safety-doctrine"><span>Safety as a Governing Doctrine</span><span class="pg">p. 13</span></a>
+<div class="ch"><button type="button">Chapter 1 – Firearm Classes <span class="pg">p. 14</span></button><div class="sub">
+<a href="#ch1"><span>Chapter 1 – Firearm Classes</span><span class="pg">p. 14</span></a>
+<a href="#s1-1"><span>1.1 Pistol Classes</span><span class="pg">p. 15</span></a>
+<a href="#s1-1-1"><span>1.1.1 SSP</span><span class="pg">p. 16</span></a>
+<a href="#s1-1-2"><span>1.1.2 ESP</span><span class="pg">p. 16</span></a>
+<a href="#s1-1-3"><span>1.1.3 SCP</span><span class="pg">p. 17</span></a>
+<a href="#s1-1-4"><span>1.1.4 ECP</span><span class="pg">p. 17</span></a>
+<a href="#s1-1-5"><span>1.1.5 SPP</span><span class="pg">p. 18</span></a>
+<a href="#s1-1-6"><span>1.1.6 EPP</span><span class="pg">p. 18</span></a>
+<a href="#s1-1-7"><span>1.1.7 JMB</span><span class="pg">p. 18</span></a>
+<a href="#s1-2"><span>1.2 Revolver Classes</span><span class="pg">p. 19</span></a>
+<a href="#s1-2-1"><span>1.2.1 SRR</span><span class="pg">p. 19</span></a>
+<a href="#s1-2-2"><span>1.2.2 ERR</span><span class="pg">p. 20</span></a>
+<a href="#s1-2-3"><span>1.2.3 SCR</span><span class="pg">p. 20</span></a>
+<a href="#s1-2-4"><span>1.2.4 ECR</span><span class="pg">p. 20</span></a>
+<a href="#s1-3"><span>1.3 Shotgun Classes</span><span class="pg">p. 21</span></a>
+<a href="#s1-3-1"><span>1.3.1 SMS</span><span class="pg">p. 22</span></a>
+<a href="#s1-3-2"><span>1.3.2 EMS</span><span class="pg">p. 22</span></a>
+<a href="#s1-3-3"><span>1.3.3 SSS</span><span class="pg">p. 23</span></a>
+<a href="#s1-3-4"><span>1.3.4 ESS</span><span class="pg">p. 23</span></a>
+<a href="#s1-4"><span>1.4 Modern Service Rifle / Carbine</span><span class="pg">p. 24</span></a>
+<a href="#s1-4-1"><span>1.4.1 SMR</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-2"><span>1.4.2 EMR</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-3"><span>1.4.3 SMC</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-4"><span>1.4.4 EMC</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-5"><span>1.4.5 MCC</span><span class="pg">p. 26</span></a>
+<a href="#s1-5"><span>1.5 Legacy Service Rifle / Carbine</span><span class="pg">p. 26</span></a>
+<a href="#s1-5-1"><span>1.5.1 SLR</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-2"><span>1.5.2 ELR</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-3"><span>1.5.3 SLC</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-4"><span>1.5.4 ELC</span><span class="pg">p. 28</span></a>
+<a href="#s1-5-5"><span>1.5.5 LCC</span><span class="pg">p. 28</span></a>
+<a href="#s1-6"><span>1.6 Pistol-Calibre Carbine</span><span class="pg">p. 28</span></a>
+<a href="#s1-6-1"><span>1.6.1 SPC</span><span class="pg">p. 29</span></a>
+<a href="#s1-6-2"><span>1.6.2 EPC</span><span class="pg">p. 29</span></a>
+<a href="#s1-7"><span>1.7 Precision Rifle / Carbine</span><span class="pg">p. 29</span></a>
+<a href="#s1-7-1"><span>1.7.1 LRR</span><span class="pg">p. 30</span></a>
+<a href="#s1-7-2"><span>1.7.2 DMR</span><span class="pg">p. 31</span></a>
+<a href="#s1-7-3"><span>1.7.3 SR</span><span class="pg">p. 31</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 2 – Calibre Categories <span class="pg">p. 33</span></button><div class="sub">
+<a href="#ch2"><span>Chapter 2 – Calibre Categories</span><span class="pg">p. 33</span></a>
+<a href="#s2-1"><span>2.1 Handguns</span><span class="pg">p. 33</span></a>
+<a href="#s2-2"><span>2.2 Rifles & PCCs</span><span class="pg">p. 33</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 3 – Sporting Divisions <span class="pg">p. 34</span></button><div class="sub">
+<a href="#ch3"><span>Chapter 3 – Sporting Divisions</span><span class="pg">p. 34</span></a>
+<a href="#table-3-1"><span>Table 3.1 – Division summary</span><span class="pg">p. 34</span></a>
+<a href="#s3-1"><span>3.1 Close-Quarter Sporting (CQ)</span><span class="pg">p. 35</span></a>
+<a href="#s3-2"><span>3.2 Drill-Based Sporting (DB)</span><span class="pg">p. 37</span></a>
+<a href="#s3-3"><span>3.3 Qualification Shoot (QS)</span><span class="pg">p. 38</span></a>
+<a href="#s3-4"><span>3.4 Bush Lane (BL)</span><span class="pg">p. 40</span></a>
+<a href="#s3-5"><span>3.5 Long-Range (LR)</span><span class="pg">p. 41</span></a>
+<a href="#s3-6"><span>3.6 Firearm Transitions</span><span class="pg">p. 43</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 4 – Scoring, Penalties & Equipment Failure <span class="pg">p. 46</span></button><div class="sub">
+<a href="#ch4"><span>Chapter 4 – Scoring, Penalties & Equipment Failure</span><span class="pg">p. 46</span></a>
+<a href="#s4-1"><span>4.1 Scoring Models</span><span class="pg">p. 46</span></a>
+<a href="#s4-2"><span>4.2 General Scoring Principles</span><span class="pg">p. 46</span></a>
+<a href="#s4-2-2"><span>4.2.2 Hit Zones</span><span class="pg">p. 47</span></a>
+<a href="#s4-2-2-1"><span>4.2.2.1 Falling Steel</span><span class="pg">p. 48</span></a>
+<a href="#s4-2-2-2"><span>4.2.2.2 Hanging Steel</span><span class="pg">p. 49</span></a>
+<a href="#s4-2-2-3"><span>4.2.2.3 Shotgun Targets</span><span class="pg">p. 49</span></a>
+<a href="#s4-2-3"><span>4.2.3 Using Cover</span><span class="pg">p. 51</span></a>
+<a href="#s4-2-4"><span>4.2.4 Completing COFs</span><span class="pg">p. 52</span></a>
+<a href="#s4-2-5"><span>4.2.5 Did Not Finish (DNF)</span><span class="pg">p. 53</span></a>
+<a href="#s4-3"><span>4.3 Long-Range Scoring</span><span class="pg">p. 53</span></a>
+<a href="#s4-4"><span>4.4 Penalties</span><span class="pg">p. 55</span></a>
+<a href="#s4-5"><span>4.5 Equipment Failure</span><span class="pg">p. 57</span></a>
+<a href="#s4-6"><span>4.6 Disqualification</span><span class="pg">p. 59</span></a>
+<a href="#s4-7"><span>4.7 Match Results and Ranking</span><span class="pg">p. 61</span></a>
+<a href="#s4-8"><span>4.8 Season Standings</span><span class="pg">p. 62</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 5 – Safety (Operational Rules) <span class="pg">p. 64</span></button><div class="sub">
+<a href="#ch5"><span>Chapter 5 – Safety (Operational Rules)</span><span class="pg">p. 64</span></a>
+<a href="#s5-1"><span>5.1 Scope and Authority</span><span class="pg">p. 64</span></a>
+<a href="#s5-2"><span>5.2 Fundamental Safety Rules</span><span class="pg">p. 64</span></a>
+<a href="#s5-3"><span>5.3 Range Commands</span><span class="pg">p. 64</span></a>
+<a href="#s5-4"><span>5.4 Safe Firearm Condition</span><span class="pg">p. 64</span></a>
+<a href="#s5-4-2"><span>5.4.2 Safe Angles</span><span class="pg">p. 65</span></a>
+<a href="#s5-5"><span>5.5 Movement</span><span class="pg">p. 66</span></a>
+<a href="#s5-6"><span>5.6 Firearm Transitions</span><span class="pg">p. 66</span></a>
+<a href="#s5-7"><span>5.7 Equipment Safety</span><span class="pg">p. 67</span></a>
+<a href="#s5-8"><span>5.8 Ammunition Safety</span><span class="pg">p. 67</span></a>
+<a href="#s5-9"><span>5.9 Attire</span><span class="pg">p. 67</span></a>
+<a href="#s5-10"><span>5.10 Unsafe Conduct</span><span class="pg">p. 68</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 6 – Conduct and Participation <span class="pg">p. 69</span></button><div class="sub">
+<a href="#ch6"><span>Chapter 6 – Conduct and Participation</span><span class="pg">p. 69</span></a>
+<a href="#s6-1"><span>6.1 Scope</span><span class="pg">p. 69</span></a>
+<a href="#s6-2"><span>6.2 General Standard</span><span class="pg">p. 69</span></a>
+<a href="#s6-3"><span>6.3 Compliance</span><span class="pg">p. 69</span></a>
+<a href="#s6-4"><span>6.4 Sportsmanship</span><span class="pg">p. 69</span></a>
+<a href="#s6-5"><span>6.5 Disrepute</span><span class="pg">p. 69</span></a>
+<a href="#s6-6"><span>6.6 Alcohol, Drugs</span><span class="pg">p. 70</span></a>
+<a href="#s6-7"><span>6.7 Spectators</span><span class="pg">p. 70</span></a>
+<a href="#s6-8"><span>6.8 Enforcement</span><span class="pg">p. 70</span></a>
+</div></div>
+<div class="ch"><button type="button">Appendix A – Intermediate Calibres <span class="pg">p. 71</span></button><div class="sub">
+<a href="#appa"><span>Appendix A – Intermediate Calibres</span><span class="pg">p. 71</span></a>
+<a href="#a1"><span>A1 – Service cartridges</span><span class="pg">p. 71</span></a>
+<a href="#a2"><span>A2 – Prototype cartridges</span><span class="pg">p. 71</span></a>
+</div></div>
+<div class="ch"><button type="button">Appendix B – Approved Targets <span class="pg">p. 72</span></button><div class="sub">
+<a href="#appb"><span>Appendix B – Approved Targets</span><span class="pg">p. 72</span></a>
+<a href="#b1"><span>B1 – Cardboard Targets</span><span class="pg">p. 72</span></a>
+<a href="#b2"><span>B2 – Paper Targets</span><span class="pg">p. 72</span></a>
+<a href="#b3"><span>B3 – Steel Targets</span><span class="pg">p. 73</span></a>
+</div></div>
+<a href="#appc"><span>Appendix C – General Range Safety Rules</span><span class="pg">p. 74</span></a>
+    </div>
+  </aside>
+  <main id="book">
+    
+<section class="hero" id="cover">
+  <p class="kicker">Third Edition – Effective 2027 · Online Dark Mode</p>
+  <h1>Spectre Tactical Shooting<br>Rules, Classes, and Divisions</h1>
+  <p>Gideon Joubert</p>
+  <p>Spectre Tactical Shooting · Somerset West Pistol Club</p>
+  <p class="kicker">Print Edition source · 74 pages · page badges match the Print/Screen PDFs</p>
+</section>
+
+<section id="copyright" class="card">
+  <h2>Copyright &amp; contact <span class="pg">p. 2</span></h2>
+  <p>Spectre Tactical Shooting, operating from Somerset West Pistol Club, Helderberg Rural, Cape Winelands, 7130</p>
+  <p>Contact Gideon Joubert<br>E-mail: joubert.gd@gmail.com</p>
+  <p>Copyright 2027 Spectre Tactical Shooting<br>All rights reserved.</p>
+  <p>Spectre Tactical Shooting has no control over, or any responsibility for any author or third-party websites referred to in this book.</p>
+</section>
+
+<section id="summary">
+  <h2 id="summary-h">Third Edition Summary <span class="pg">p. 3</span></h2>
+  <article id="summary-intro">
+    <h3>Spectre Tactical Shooting – Rules, Classes and Divisions <span class="pg">p. 3</span></h3>
+    <p>The Second Edition of the Spectre Tactical Shooting Rules represented a formal consolidation and maturation of the discipline, based on several years of practical match experience, participant feedback, and operational refinement.</p>
+    <p>The First Edition successfully established the spirit, intent, and foundational structure of Spectre Tactical Shooting. The purpose of the Second Edition was not to alter that spirit, but to clarify, stabilise, and formalise it, ensuring consistency, fairness, safety, and scalability as the discipline continues to grow.</p>
+    <p>The Third Edition, effective 2027, builds on the Second Edition without altering its spirit or structure. The principal changes introduced in the Third Edition are listed below.</p>
+  </article>
+  <article id="whats-new">
+    <h3>What’s New in the Third Edition <span class="pg">p. 3</span></h3>
+    <ul>
+      <li>Modern and Legacy rifle classes are distinguished by barrel length only, all mass limits are removed, and the Modern rifle class codes are renamed SMR, EMR, SMC and EMC (Chapter 1);</li>
+      <li>The Compact pistol length range is corrected to 170–190 mm, removing the overlap with the Service class (Chapter 1);</li>
+      <li>Intermediate calibre is defined by the closed list in Appendix A, and the C.I.P. reference is removed (Chapter 2 and Appendix A);</li>
+      <li>A shotgun target design rule is added (Chapter 3), and shotgun scoring for buckshot and slugs is adopted (Section 4.2.2.3);</li>
+      <li>Rules on designated hits in limited and unlimited COFs, and on falling steel that is engaged but left standing or not engaged, are added (Section 4.2.2);</li>
+      <li>The score calculation summary is corrected (Section 4.2.4) and a Did Not Finish (DNF) rule is added (Section 4.2.5);</li>
+      <li>The same-firearm requirement applies per firearm type in multi-gun matches (Section 4.5), and match results and ranking rules are added (Section 4.7);</li>
+      <li>Long-gun start conditions (Section 5.4.1);</li>
+      <li>Tactical/Fieldcraft penalties removed;</li>
+      <li>Rules for spectators and observers are added (Chapter 6);</li>
+      <li>Table 3.1 is rebuilt as a text table and explanatory diagrams are added throughout.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="spirit">
+  <h2 id="spirit-h">Spirit of the Rule Book and Acknowledgements <span class="pg">p. 9</span></h2>
+  <p>Rule books and constitutions are inherently limited by the fact that gamesmen will automatically seek loopholes and exploitable technicalities which provide them with a competitive advantage. This leads to more numerous and more technical rules, which are then gamed again, leading in turn to more numerous and more technical rules. At some point there comes a danger that a shooting discipline becomes so far removed from its origins that it is hardly recognisable by those who founded it.</p>
+  <p>Fortunately, there is a different approach. Instead of heavily relying on numerous and very technical rules, fostering a strong and enduring organisational culture which fully embraces and protects the spirit of the sport is much more effective at regulating the behaviour and intentions of the participants.</p>
+  <p>Therefore, we strive to keep our rules as simple and easy to understand as possible, whilst simultaneously jealously guarding and gatekeeping the true meaning of our discipline.</p>
+  <p>As is the case with sporting disciplines, there will come times when participants may feel (both justifiably and unjustifiably) that the rules do not adequately address certain aspects of competition. This rule book is a living document that will be amended from time to time as we discover better ways of doing things.</p>
+  <p>That said, for many of these questions we may not have perfect answers – and it may be a bit of a journey to find the optimal way of addressing them. However, I do not see increasingly complicated and lengthy systems of rules as a remotely perfect or desirable answer either.</p>
+  <p>Hence, to keep with the spirit of our sport, we would rather err on the side of hazarding the odd arbitrary umpiring decision as opposed to writing more rules to try to fix a problem.</p>
+  <p>We hope that you find value and enjoyment in this approach, with the conscious understanding that participating in Spectre Tactical Shooting activities is more about improving, developing, and testing your own skillset as opposed to winning trophies.</p>
+  <p>I extend my thanks and heartfelt gratitude to Stefan Meyer, Maggy Meyer, Yedhvir Ramdhani, and Bryan Mennie for introducing me to the original Spectre Unit shooting club when it was still based in Pretoria. Their assistance in setting up the first experimental Spectre shoots in the Western Cape in late 2018 was instrumental in getting us to where we are today.</p>
+  <p>I would like to extend special thanks to Robert Fourie, Mike Nigrini, Glen Fourie, and Jordan Smit for their invaluable contributions to writing and developing this rule book, as well as to Max Rossle (Motivus) for his help in addressing some of the numerous trickier aspects of such an endeavour.</p>
+  <p>Particular thanks are due to Robert Fourie for the shotgun scoring system adopted in Section 4.2.2.3 of this edition, based on his “Shotgun Scoring System for SG” of 7 March 2024.</p>
+  <p>I am equally deeply grateful to Aziza Scheidereiter (CHS Guns &amp; Ammunition), Nick Gardener (CKCS Holsters), and Keith Biermann (False Bay Firearm Training Academy) for their assistance and support in growing and developing our sport, as well as supporting our participants with a considerable number of special deals and prizes.</p>
+  <p>Special thanks to Anton du Plessis (chairman of SATSA) for his association’s endorsement and support of our shooting activities, and the Somerset West Pistol Club committee for helping us become an officially recognised club activity.</p>
+  <p>Last, but not least, thank you to all our loyal participants who show up and compete in our events: we are privileged to have you as part of our family.</p>
+  <p>Gideon Joubert, January 2027<br>These rules are dedicated to the memory of Laubcher van Zyl.</p>
+</section>
+
+<section id="purpose">
+  <h2 id="purpose-h">Purpose, Vision, and Mission <span class="pg">p. 10</span></h2>
+  <article id="purpose-p"><h3>Purpose <span class="pg">p. 10</span></h3>
+    <p>The purpose of Spectre Tactical Shooting is to provide a competitive framework that develops and tests practical firearm proficiency through realistic, problem-based shooting activities conducted under time pressure.</p>
+    <p>Spectre events are designed to encourage continual self-improvement by challenging participants to apply sound marksmanship, safe weapon handling, and appropriate tactics in dynamic and varied contexts.</p>
+  </article>
+  <article id="vision"><h3>Vision <span class="pg">p. 10</span></h3>
+    <p>The vision of Spectre Tactical Shooting is to cultivate a community of responsible firearm owners who demonstrate superior competence, judgment, and mindset in the application of practical defensive shooting skills.</p>
+    <p>Spectre seeks to foster a culture valuing realism, professionalism, and accountability.</p>
+  </article>
+  <article id="mission"><h3>Mission <span class="pg">p. 10</span></h3>
+    <p>Spectre Tactical Shooting delivers structured shooting events that:</p>
+    <ul>
+      <li>Develop practical marksmanship, weapon manipulation, and decision-making skills;</li>
+      <li>Encourage adaptability and problem solving rather than memorisation or choreographed execution;</li>
+      <li>Allow participants to benchmark their performance against peers and against their own prior results;</li>
+      <li>Promote knowledge sharing between civilian shooters and participants with professional operational experience.</li>
+    </ul>
+    <p>Competition within Spectre exists as a tool for assessment and development, not as an end in itself.</p>
+  </article>
+</section>
+
+<section id="principles">
+  <h2 id="principles-h">Foundational Principles of Spectre Tactical Shooting <span class="pg">p. 11</span></h2>
+  <p>The following principles define the behavioural and cultural foundations of Spectre Tactical Shooting. They inform match design, officiating decisions, and competitor conduct, particularly in situations not explicitly addressed by prescriptive rules.</p>
+  <ol>
+    <li><b>Safety Above All</b> — Safety takes precedence over scoring, realism, competitiveness, and match completion. No aspect of Spectre Tactical Shooting justifies unsafe behaviour.</li>
+    <li><b>Accuracy Before Speed</b> — Speed is valued only insofar as it is achieved without compromising accuracy or judgment.</li>
+    <li><b>Realism Over Optimisation</b> — Equipment choices, tactics, and techniques should reflect plausible real-world applications rather than competition-specific optimisation.</li>
+    <li><b>Adaptability Over Memorisation</b> — Competitors are expected to solve problems as presented, without reliance on pre-planned choreography or rehearsed solutions.</li>
+    <li><b>Judgment Under Pressure</b> — Sound decision-making, target discrimination, and situational awareness are as important as mechanical shooting skill.</li>
+    <li><b>Respect for Authority and Process</b> — Match Directors and Range Officers are entrusted with broad discretion to ensure safety, fairness, and adherence to the spirit of the discipline.</li>
+  </ol>
+  <p>These principles are not scoring criteria, but they provide the normative framework within which all Spectre Tactical Shooting activities are conducted.</p>
+</section>
+
+<section id="authority">
+  <h2 id="authority-h">Applicability, Authority &amp; Discretion <span class="pg">p. 12</span></h2>
+  <p>This rulebook is written for Spectre Tactical Shooting as a formally administered, club-based competitive discipline conducted under the authority of approved host ranges and their appointed officials.</p>
+  <p>This document:</p>
+  <ul>
+    <li>Defines firearm classes, competitive divisions, scoring systems, and safety restrictions specific to Spectre Tactical Shooting;</li>
+    <li>Does not function as a standalone range safety manual;</li>
+    <li>Does not replace host-range standing orders, standard operating procedures, or statutory requirements.</li>
+  </ul>
+  <p>All Spectre Tactical Shooting activities are conducted subject to:</p>
+  <ul>
+    <li>Host-range rules and safety procedures;</li>
+    <li>The authority of appointed Range Officers;</li>
+    <li>Applicable national legislation.</li>
+  </ul>
+  <p>Where conflicts arise, host-range rules and Range Officer instructions take precedence.</p>
+  <p>The Match Director retains final authority regarding:</p>
+  <ul>
+    <li>Course of Fire design and briefing;</li>
+    <li>Firearm and equipment suitability;</li>
+    <li>Scoring interpretation;</li>
+    <li>Any matter affecting safety or match integrity.</li>
+  </ul>
+  <p>Decisions taken in the interests of safety are final and not subject to appeal during a match.</p>
+</section>
+
+<section id="safety-doctrine">
+  <h2 id="safety-doctrine-h">Safety as a Governing Doctrine <span class="pg">p. 13</span></h2>
+  <p>Safety is the overriding doctrine that governs all aspects of Spectre Tactical Shooting.</p>
+  <p>All rules contained in this document – including those relating to equipment, scoring, divisions, and procedures – are subordinate to safety considerations. Where adherence to a rule would create an unsafe condition, that rule must yield to safety.</p>
+  <p>Safety within Spectre Tactical Shooting is enforced through:</p>
+  <ul>
+    <li>Mandatory pre-match safety briefings;</li>
+    <li>Equipment inspections;</li>
+    <li>Continuous Range Officer oversight;</li>
+    <li>Immediate corrective action where unsafe behaviour is observed.</li>
+  </ul>
+  <p>Unsafe firearm handling, unsafe movement, or disregard for Range Officer instructions will result in immediate disqualification, irrespective of intent or competitive impact.</p>
+  <p>The safety provisions contained in this rulebook document minimum standards and expectations. They do not limit the authority of Range Officers or Match Directors to impose additional restrictions or to halt a Course of Fire or match entirely if required to preserve safety.</p>
+  <p>Detailed operational safety restrictions are set out in Chapter 5 and Appendix C.</p>
+  <p>Spectre Tactical Shooting accepts no responsibility for the implementation, interpretation, or application of these rules by external parties outside of officially sanctioned Spectre activities conducted at approved host ranges.</p>
+</section>
+
+    <section id="ch1">
+  <h2 id="ch1-h">Chapter 1 – Firearm Classes <span class="pg">p. 14</span></h2>
+  <p>Spectre events provide for the use of various firearm types in numerous configurations. The nature of our competitive Divisions (see Chapter 3 – Sporting Divisions) is highly diverse and requires that participants solve problems of varying complexity whilst subjected to time pressure in the form of Par Time restrictions or a shot timer.</p>
+  <p>Due to the extensively varied characteristics of the courses of fire possible in each Division, participants are required to make use of different types of equipment to successfully compete.</p>
+  <p>Some courses of fire will naturally lend themselves to specific Firearm Classes, whilst being entirely unsuitable for other Classes.</p>
+  <p>In keeping with the Spirit of Spectre Tactical Shooting, firearm classes are compiled to adhere as closely as is practically possible to the real-world configurations whilst striving to accurately group them into relevant categories.</p>
+  <p>Aftermarket parts, modifications, and enhancements that are applicable to civilian defensive carry, military, law enforcement, and security contexts are allowed and encouraged.</p>
+  <p>However, the use of aftermarket (OEM and non-OEM) parts, enhancements, and modifications that have no purpose outside of a pure sport shooting context is strongly discouraged.</p>
+  <p>When doubt exists, the MD retains final and sole discretion in determining whether a given firearm complies with the Spirit of Spectre.</p>
+  <p>Across all firearm categories, ‘Standard’ and ‘Enhanced’ denote relative configuration complexity and capability within that category, not identical feature sets between different firearm types.</p>
+  <p>All firearms must comply with the safety requirements set out in Chapter 5.</p>
+  <figure class="fig" id="fig-1-1"><svg viewBox="0 0 720 420" role="img" aria-label="Figure 1.1 class decision guide">
+<rect width="720" height="420" rx="12" fill="#0c1424"/>
+<text x="360" y="32" text-anchor="middle" fill="#d6a92a" font-size="18" font-family="Barlow Condensed, sans-serif" font-weight="700">CLASS DECISION GUIDE</text>
+<text x="360" y="52" text-anchor="middle" fill="#b7c0d0" font-size="12">Size and barrel thresholds only; every other class rule in Chapter 1 still applies.</text>
+<text x="40" y="82" fill="#7eb0ff" font-size="13" font-weight="700">PISTOLS: frame size</text>
+<rect x="40" y="94" width="220" height="44" rx="8" fill="#1b2a44" stroke="#7eb0ff"/>
+<text x="150" y="121" text-anchor="middle" fill="#eef2f8" font-size="13">Height &gt; 138 mm or length &gt; 190 mm?</text>
+<text x="270" y="118" fill="#d6a92a" font-size="12">Yes →</text>
+<rect x="310" y="94" width="160" height="44" rx="8" fill="#14284b" stroke="#d6a92a"/>
+<text x="390" y="121" text-anchor="middle" fill="#f0d48a" font-size="14" font-weight="700">SERVICE</text>
+<text x="150" y="156" text-anchor="middle" fill="#b7c0d0" font-size="12">No</text>
+<rect x="40" y="166" width="220" height="44" rx="8" fill="#1b2a44" stroke="#7eb0ff"/>
+<text x="150" y="193" text-anchor="middle" fill="#eef2f8" font-size="13">Height &lt; 120 mm or length &lt; 170 mm?</text>
+<text x="270" y="190" fill="#d6a92a" font-size="12">Yes →</text>
+<rect x="310" y="166" width="160" height="44" rx="8" fill="#14284b" stroke="#d6a92a"/>
+<text x="390" y="193" text-anchor="middle" fill="#f0d48a" font-size="14" font-weight="700">SUBCOMPACT</text>
+<text x="150" y="228" text-anchor="middle" fill="#b7c0d0" font-size="12">No</text>
+<rect x="40" y="238" width="280" height="40" rx="8" fill="#3a2e12" stroke="#d6a92a"/>
+<text x="180" y="263" text-anchor="middle" fill="#f0d48a" font-size="13" font-weight="700">COMPACT · H 120–138 mm, L 170–190 mm</text>
+<text x="40" y="308" fill="#7eb0ff" font-size="13" font-weight="700">MODERN &amp; LEGACY RIFLES: barrel length (no mass limits)</text>
+<rect x="40" y="322" width="200" height="36" rx="8" fill="#14284b" stroke="#d6a92a"/>
+<text x="140" y="345" text-anchor="middle" fill="#f0d48a" font-size="13">RIFLE · 18,1" or longer</text>
+<text x="140" y="372" text-anchor="middle" fill="#b7c0d0" font-size="11">SMR/EMR · SLR/ELR</text>
+<rect x="260" y="322" width="200" height="36" rx="8" fill="#14284b" stroke="#d6a92a"/>
+<text x="360" y="345" text-anchor="middle" fill="#f0d48a" font-size="13">CARBINE · over 12,5" and under 18,1"</text>
+<text x="360" y="372" text-anchor="middle" fill="#b7c0d0" font-size="11">SMC/EMC · SLC/ELC</text>
+<rect x="480" y="322" width="200" height="36" rx="8" fill="#14284b" stroke="#d6a92a"/>
+<text x="580" y="345" text-anchor="middle" fill="#f0d48a" font-size="13">COMPACT CARBINE · ≤ 12,5"</text>
+<text x="580" y="372" text-anchor="middle" fill="#b7c0d0" font-size="11">MCC / LCC · OAL ≤ 855 mm</text>
+<text x="360" y="404" text-anchor="middle" fill="#b7c0d0" font-size="11">Standard / Enhanced and Modern / Legacy are decided by the configuration rules in Chapter 1. PCC limits are unchanged.</text>
+</svg><figcaption>Figure 1.1 – Class decision guide (pistol size and rifle barrel length)</figcaption></figure>
+
+  <article id="s1-1">
+    <h3>1.1 Pistol Classes <span class="pg">p. 15</span></h3>
+    <h4>Pistol Class Overview</h4>
+    <p>Pistols used in Spectre Tactical Shooting represent real-world defensive and service sidearms suitable for civilian carry, law-enforcement, military, and security applications.</p>
+    <p>Pistol Classes are divided by:</p>
+    <ul>
+      <li>Size category (Service, Compact, Subcompact): these size categories reflect real-world concealability, handling characteristics, and duty versus concealed-carry use.</li>
+      <li>Sighting system (Standard / Enhanced).</li>
+      <li>Operating system (DA/SA, SAO where applicable).</li>
+    </ul>
+    <p>All firearms must comply with the safety requirements set out in Chapter 5.</p>
+    <h4>General Pistol Class Rules</h4>
+    <p>The following apply to all pistol classes unless otherwise stated:</p>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Pistols are classified as Minor or Major.</li><li>See Chapter 2 – Calibre Categories, section 2.1 Handguns.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Pistols compete only against pistols of the same Class.</li></ul>
+    <p><b>Carry Method &amp; Conditions</b></p>
+    <ul><li>Pistols may be carried concealed or unconcealed.</li><li>Pistols may be carried chambered or unchambered.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <ul><li>The MD retains final authority on:</li><li>Carry condition.</li><li>Concealment requirements.</li><li>Suitability of firearm to the Spirit of Spectre.</li></ul>
+
+    <article id="s1-1-1">
+      <h4>1.1.1 Standard Service Pistol – (SSP) Class <span class="pg">p. 16</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Firearm must be a full-size service pistol issued by any military or police force, or civilian-market equivalents thereof.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Service / Full-Size if any of the following are exceeded:</p>
+      <ul><li>Height: 138 mm</li><li>Length: 190 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-2">
+      <h4>1.1.2 Enhanced Service Pistol – (ESP) Class <span class="pg">p. 16</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Firearm must be a full-size service pistol issued by any military or police force, or civilian-market equivalents thereof.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Service / Full-Size if any of the following are exceeded:</p>
+      <ul><li>Height: 138 mm</li><li>Length: 190 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>Carry-grade optical sight required.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-3">
+      <h4>1.1.3 Standard Compact Pistol – (SCP) Class <span class="pg">p. 17</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Compact semi-automatic pistols only.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Compact if all apply:</p>
+      <ul><li>Height: 120–138 mm</li><li>Length: 170–190 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-4">
+      <h4>1.1.4 Enhanced Compact Pistol – (ECP) Class <span class="pg">p. 17</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Compact semi-automatic pistols only.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Compact if all apply:</p>
+      <ul><li>Height: 120–138 mm</li><li>Length: 170–190 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>Carry-grade optical sight required.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-5">
+      <h4>1.1.5 Standard Subcompact Pistol – (SPP) Class <span class="pg">p. 18</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Subcompact semi-automatic pistols only.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Subcompact if any apply:</p>
+      <ul><li>Height less than 120 mm</li><li>Length less than 170 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-6">
+      <h4>1.1.6 Enhanced Subcompact Pistol – (EPP) Class <span class="pg">p. 18</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Subcompact semi-automatic pistols only.</li><li>Hammer-fired pistols must be Double-Action (DA) on at least the first shot.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A pistol is considered Subcompact if any apply:</p>
+      <ul><li>Height less than 120 mm</li><li>Length less than 170 mm</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>Carry-grade optical sight required.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+    <article id="s1-1-7">
+      <h4>1.1.7 1911 John Moses Browning – (JMB) Class <span class="pg">p. 18</span></h4>
+      <p>The JMB Class exists as a historically significant and enduring service pistol platform with unique manual-of-arms characteristics distinct from modern striker-fired pistols.</p>
+      <p><b>Platform</b></p>
+      <ul><li>Single-Action, hammer-fired only.</li><li>1911-pattern pistols only.</li></ul>
+      <p><b>Carry Condition</b></p>
+      <ul><li>Condition 1 mandatory.</li></ul>
+      <p><b>Size Categories</b></p>
+      <ul><li>Full-size and compact permitted, using the same dimensional definitions as SSP and SCP.</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+      <p><b>Triggers &amp; Muzzle Devices</b></p>
+      <ul><li>Aftermarket competition triggers prohibited.</li><li>Compensators prohibited.</li></ul>
+    </article>
+  </article>
+
+  <article id="s1-2">
+    <h3>1.2 Revolver Classes <span class="pg">p. 19</span></h3>
+    <h4>Revolver Class Overview</h4>
+    <p>Revolvers used in Spectre Tactical Shooting represent practical service and concealed-carry revolvers suitable for defensive, law-enforcement, security, and traditional service applications.</p>
+    <p>Revolver Classes are divided by:</p>
+    <ul><li>Size category (Service vs Compact).</li><li>Sighting system (Standard / Enhanced).</li></ul>
+    <h4>General Revolver Class Rules</h4>
+    <p>The following apply to all Revolver Classes unless otherwise stated:</p>
+    <p><b>Safety Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Revolvers are classified as Minor or Major calibre.</li><li>See Chapter 2 – Calibre Categories, section 2.1 Handguns.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Revolvers compete only against revolvers of the same Class.</li></ul>
+    <p><b>Carry Method</b></p>
+    <ul><li>Revolvers may be carried concealed or unconcealed.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of holsters and concealment.</li><li>Carry condition and presentation.</li><li>Compliance with the Spirit of Spectre.</li></ul>
+    <article id="s1-2-1">
+      <h4>1.2.1 Standard Service Revolver – (SRR) Class <span class="pg">p. 19</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Service revolvers only.</li><li>Single-Action or Double-Action permitted.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A revolver is considered a Service Revolver if any of the following apply:</p>
+      <ul><li>Barrel length longer than 3 inches</li><li>Overall length longer than 9.25 inches</li></ul>
+      <p><b>Capacity &amp; Calibre</b></p>
+      <ul><li>Minimum cylinder capacity: 5 rounds.</li><li>Minimum calibre: .38 Special.</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+    </article>
+    <article id="s1-2-2">
+      <h4>1.2.2 Enhanced Service Revolver – (ERR) Class <span class="pg">p. 20</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Service revolvers only.</li><li>Single-Action or Double-Action permitted.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A revolver is considered a Service Revolver if any of the following apply:</p>
+      <ul><li>Barrel length longer than 3 inches</li><li>Overall length longer than 9.25 inches</li></ul>
+      <p><b>Capacity &amp; Calibre</b></p>
+      <ul><li>Minimum cylinder capacity: 5 rounds.</li><li>Minimum calibre: .38 Special.</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>Carry-grade optical sight required.</li></ul>
+    </article>
+    <article id="s1-2-3">
+      <h4>1.2.3 Standard Compact Revolver – (SCR) Class <span class="pg">p. 20</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Compact revolvers only.</li><li>Double-Action capable revolvers only.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A revolver is considered Compact if all of the following apply:</p>
+      <ul><li>Barrel length 3 inches or less</li><li>Overall length 9.25 inches or less</li></ul>
+      <p><b>Capacity &amp; Calibre</b></p>
+      <ul><li>Minimum cylinder capacity: 5 rounds.</li><li>Minimum calibre: .38 Special.</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>No optical sights permitted.</li></ul>
+    </article>
+    <article id="s1-2-4">
+      <h4>1.2.4 Enhanced Compact Revolver – (ECR) Class <span class="pg">p. 20</span></h4>
+      <p><b>Platform</b></p>
+      <ul><li>Compact revolvers only.</li><li>Double-Action capable revolvers only.</li></ul>
+      <p><b>Dimensions</b></p>
+      <p>A revolver is considered Compact if all of the following apply:</p>
+      <ul><li>Barrel length 3 inches or less</li><li>Overall length 9.25 inches or less</li></ul>
+      <p><b>Capacity &amp; Calibre</b></p>
+      <ul><li>Minimum cylinder capacity: 5 rounds.</li><li>Minimum calibre: .38 Special.</li></ul>
+      <p><b>Optics</b></p>
+      <ul><li>Carry-grade optical sight required.</li></ul>
+    </article>
+  </article>
+
+  <article id="s1-3">
+    <h3>1.3 Shotgun Classes <span class="pg">p. 21</span></h3>
+    <h4>Shotgun Class Overview</h4>
+    <p>Shotguns used in Spectre Tactical Shooting represent practical fighting and service shotguns suitable for defensive, patrol, and deployment contexts.</p>
+    <p>Shotgun Classes are divided by:</p>
+    <ul><li>Action type (Manual-Action vs Self-Loading).</li><li>Configuration (Standard vs Enhanced).</li><li>Optics allowance.</li></ul>
+    <h4>General Shotgun Class Rules</h4>
+    <p>The following apply to all Shotgun Classes unless otherwise stated:</p>
+    <p><b>Safety Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Gauge</b></p>
+    <ul><li>Shotguns must be 12-Gauge.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Shotguns compete only against shotguns of the same Class.</li></ul>
+    <p><b>Carry &amp; Sling</b></p>
+    <ul><li>All shotguns must be carried with a sling suitable for patrol or deployment use.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of shotgun configuration.</li><li>Sling setup.</li><li>Compliance with the Spirit of Spectre.</li></ul>
+    <h4>Shotgun Action Definitions <span class="pg">p. 22</span></h4>
+    <p><b>Manual-Action Shotgun</b> Includes:</p>
+    <ul><li>Pump-action.</li><li>Break-action.</li><li>Lever-action.</li></ul>
+    <p><b>Self-Loading Shotgun</b> Includes:</p>
+    <ul><li>Gas-operated.</li><li>Inertia-driven.</li><li>Recoil-operated semi-automatic shotguns.</li></ul>
+    <article id="s1-3-1">
+      <h4>1.3.1 Standard Manual-Action Shotgun – (SMS) Class <span class="pg">p. 22</span></h4>
+      <p><b>Action</b></p><ul><li>Manual-action shotguns only.</li></ul>
+      <p><b>Capacity</b></p><ul><li>Minimum loaded capacity: 2 shells.</li></ul>
+      <p><b>Optics</b></p><ul><li>No optical sights permitted.</li></ul>
+      <p><b>Chokes</b></p><ul><li>Barrels must be cylinder bore or fitted with a cylinder or improved cylinder choke, as some COFs require slugs.</li></ul>
+      <p><b>Furniture &amp; Accessories</b></p>
+      <ul><li>Only original factory accessories and furniture permitted.</li><li>Aftermarket stocks, grips, forends, and accessories prohibited unless they faithfully emulate original factory parts.</li></ul>
+      <p><b>Magazine Tubes</b></p><ul><li>Aftermarket magazine tubes that increase capacity prohibited.</li></ul>
+    </article>
+    <article id="s1-3-2">
+      <h4>1.3.2 Enhanced Manual-Action Shotgun – (EMS) Class <span class="pg">p. 22</span></h4>
+      <p><b>Action</b></p><ul><li>Manual-action shotguns only.</li></ul>
+      <p><b>Capacity</b></p><ul><li>Minimum loaded capacity: 2 shells.</li></ul>
+      <p><b>Optics</b></p><ul><li>Optical sights permitted.</li><li>Must be suitable for patrol or deployment use.</li></ul>
+      <p><b>Chokes</b></p><ul><li>Barrels must be cylinder bore or fitted with a cylinder or improved cylinder choke, as some COFs require slugs.</li></ul>
+      <p><b>Furniture &amp; Accessories</b></p>
+      <ul><li>Use of recoil mitigation devices, suppressor systems, aftermarket stocks, grips, and forends permitted.</li><li>All accessories must be suitable for patrol or deployment use.</li></ul>
+      <p><b>Magazine Tubes</b></p><ul><li>Aftermarket magazine tubes permitted provided they are suitable for patrol or deployment use.</li></ul>
+    </article>
+    <article id="s1-3-3">
+      <h4>1.3.3 Standard Self-Loading Shotgun – (SSS) Class <span class="pg">p. 23</span></h4>
+      <p><b>Action</b></p><ul><li>Self-loading shotguns only.</li></ul>
+      <p><b>Capacity</b></p><ul><li>Tube-fed or magazine-fed permitted.</li><li>No ammunition capacity limits.</li></ul>
+      <p><b>Optics</b></p><ul><li>No optical sights permitted.</li></ul>
+      <p><b>Chokes</b></p><ul><li>Barrels must be cylinder bore or fitted with a cylinder or improved cylinder choke, as some COFs require slugs.</li></ul>
+      <p><b>Furniture &amp; Accessories</b></p>
+      <ul><li>Only original factory accessories and furniture permitted.</li><li>Aftermarket stocks, grips, forends, and accessories prohibited unless they faithfully emulate original factory parts.</li></ul>
+      <p><b>Magazine Tubes</b></p><ul><li>Aftermarket magazine tubes that increase capacity prohibited.</li></ul>
+    </article>
+    <article id="s1-3-4">
+      <h4>1.3.4 Enhanced Self-Loading Shotgun – (ESS) Class <span class="pg">p. 23</span></h4>
+      <p><b>Action</b></p><ul><li>Self-loading shotguns only.</li></ul>
+      <p><b>Capacity</b></p><ul><li>Tube-fed or magazine-fed permitted.</li><li>No ammunition capacity limits.</li></ul>
+      <p><b>Optics</b></p><ul><li>Optical sights permitted.</li><li>Must be suitable for patrol or deployment use.</li></ul>
+      <p><b>Chokes</b></p><ul><li>Barrels must be cylinder bore or fitted with a cylinder or improved cylinder choke, as some COFs require slugs.</li></ul>
+      <p><b>Furniture &amp; Accessories</b></p>
+      <ul><li>Use of recoil mitigation devices, suppressor systems, aftermarket stocks, grips, and forends permitted.</li><li>All accessories must be suitable for patrol or deployment use.</li></ul>
+      <p><b>Magazine Tubes</b></p><ul><li>Aftermarket magazine tubes permitted provided they are suitable for patrol or deployment use.</li></ul>
+    </article>
+  </article>
+</section>
+
+    <section id="ch1b">
+  <article id="s1-4">
+    <h3>1.4 Modern Service Rifle / Carbine Classes <span class="pg">p. 24</span></h3>
+    <h4>Modern Service Rifle / Carbine Class Overview</h4>
+    <p>Modern Service Rifles and Carbines used in Spectre Tactical Shooting represent contemporary, modular rifle platforms currently issued or commonly employed in modern military, law-enforcement, and private security contexts.</p>
+    <p>These platforms are characterised by:</p>
+    <ul>
+      <li>Modern ergonomic control layouts.</li>
+      <li>Straight-line recoil systems.</li>
+      <li>Modular accessory interfaces (e.g. M-LOK, KeyMod, Picatinny).</li>
+      <li>Flat-top receivers or equivalent systems designed for optics mounting.</li>
+    </ul>
+    <p>Modern Service Rifle / Carbine Classes are intended to reflect realistic duty and patrol configurations rather than competition-optimised sporting rifles.</p>
+    <h4>General Modern Service Rifle / Carbine Class Rules</h4>
+    <p>The following apply to all Modern Service Rifle / Carbine Classes unless otherwise stated:</p>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Rifles and carbines are classified into Intermediate and Full Power calibre categories.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+    <p><b>Safety &amp; Equipment Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Carry Method</b></p>
+    <ul><li>All rifles and carbines must be carried with a sling suitable for patrol or deployment use.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Modern Service Rifles and Carbines compete only against firearms within the same Class.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of the firearm to the Spirit of Spectre.</li><li>Acceptability of accessories, optics, and modifications.</li><li>Safety compliance and match-specific requirements.</li></ul>
+    <article id="s1-4-1">
+      <h4>1.4.1 Standard Modern Service Rifle – (SMR) Class <span class="pg">p. 25</span></h4>
+      <p>Rifles in this class must comply with the following:</p>
+      <ul><li>Barrel length is 18,1 inches or longer.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>No optical sights permitted.</li><li>Factory iron or polymer sights only.</li><li>Aftermarket sights allowed if they emulate original factory design (e.g. enlarged apertures, night sights).</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Only original factory accessories and furniture allowed, unless aftermarket parts faithfully emulate the form and function of factory components.</li><li>No competition-oriented accessories permitted.</li></ul>
+    </article>
+    <article id="s1-4-2">
+      <h4>1.4.2 Enhanced Modern Service Rifle – (EMR) Class <span class="pg">p. 25</span></h4>
+      <p>Rifles in this class must comply with the following:</p>
+      <ul><li>Barrel length is 18,1 inches or longer.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights required (unmagnified or magnified).</li><li>Separate magnifiers permitted.</li><li>Optics must be suitable for patrol or deployment use.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Accessories suitable for patrol or deployment use permitted (vertical grips, weapon lights, BUIS, etc.).</li><li>Aftermarket stocks, rails, handguards, triggers, etc., permitted if appropriate for service use.</li><li>Recoil mitigation systems allowed (mil-spec muzzle brakes, compensators, suppressors).</li></ul>
+    </article>
+    <article id="s1-4-3">
+      <h4>1.4.3 Standard Modern Service Carbine – (SMC) Class <span class="pg">p. 25</span></h4>
+      <p>Carbines in this class must comply with the following:</p>
+      <ul><li>Barrel length shorter than 18,1 inches; and</li><li>Longer than 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>No optical sights permitted.</li><li>Factory or factory-equivalent iron sights only.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>As per SMR (iron-sight-only configuration).</li></ul>
+    </article>
+    <article id="s1-4-4">
+      <h4>1.4.4 Enhanced Modern Service Carbine – (EMC) Class <span class="pg">p. 25</span></h4>
+      <p>Carbines in this class must comply with the following:</p>
+      <ul><li>Barrel length shorter than 18,1 inches; and</li><li>Longer than 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights required (unmagnified or magnified).</li><li>Separate magnifiers permitted.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>As per EMR (service-appropriate).</li></ul>
+    </article>
+    <article id="s1-4-5">
+      <h4>1.4.5 Modern Compact Carbine – (MCC) Class <span class="pg">p. 26</span></h4>
+      <p>Compact Carbines in this class must comply with the following:</p>
+      <ul><li>Overall length (stock unfolded) may not exceed 33,63 inches.</li><li>Barrel length may not exceed 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights permitted if suitable for patrol or deployment use.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Aftermarket service-appropriate accessories permitted.</li><li>Recoil mitigation devices permitted (mil-spec brakes, compensators, suppressors).</li></ul>
+    </article>
+  </article>
+
+  <article id="s1-5">
+    <h3>1.5 Legacy Service Rifle / Carbine Classes <span class="pg">p. 26</span></h3>
+    <h4>Legacy Service Rifle / Carbine Class Overview</h4>
+    <p>Legacy Service Rifles and Carbines represent earlier-generation military rifle platforms whose ergonomics, operating systems, and accessory interfaces differ substantially from modern modular service rifles.</p>
+    <p>These platforms are characterised by:</p>
+    <ul>
+      <li>Traditional or non-modular furniture.</li>
+      <li>Limited or non-integrated optics mounting solutions.</li>
+      <li>Heavier recoil impulses.</li>
+      <li>Older control layouts and manual-of-arms.</li>
+    </ul>
+    <p>Examples include (but are not limited to): AK-pattern rifles, FN FAL, G3 / HK91, Vz-58, Galil ARM / SAR, SKS, and Vektor R4 / R5 series rifles and their variants.</p>
+    <p>Legacy Service Rifle / Carbine Classes exist to preserve meaningful differentiation between modern and older service platforms while recognising their continued real-world relevance and use.</p>
+    <h4>General Legacy Service Rifle / Carbine Class Rules</h4>
+    <p>The following apply to all Legacy Service Rifle / Carbine Classes unless otherwise stated:</p>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Rifles and carbines are classified into Intermediate and Full Power calibre categories.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+    <p><b>Safety &amp; Equipment Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Carry Method</b></p>
+    <ul><li>All rifles and carbines must be carried with a sling suitable for patrol or deployment use.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Legacy Service Rifles and Carbines compete only against firearms within the same Class.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of the firearm to the Spirit of Spectre.</li><li>Acceptability of accessories, optics, and modifications.</li><li>Safety compliance and match-specific requirements.</li></ul>
+    <article id="s1-5-1">
+      <h4>1.5.1 Standard Legacy Service Rifle – (SLR) Class <span class="pg">p. 27</span></h4>
+      <p>Rifles in this class must comply with:</p>
+      <ul><li>Barrel length 18,1 inches or longer.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>No optical sights permitted.</li><li>Factory or faithfully-emulated iron sights only.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Only factory or factory-pattern furniture permitted.</li><li>No competition modifications.</li></ul>
+    </article>
+    <article id="s1-5-2">
+      <h4>1.5.2 Enhanced Legacy Service Rifle – (ELR) Class <span class="pg">p. 27</span></h4>
+      <p>Rifles in this class must comply with:</p>
+      <ul><li>Barrel 18,1 inches or longer.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights required and must be suitable for patrol or field use.</li><li>Unmagnified or magnified optics allowed.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Aftermarket stocks, handguards, and mounts allowed if suitable for practical service use.</li><li>Recoil mitigation devices permitted (mil-spec brakes, suppressors, etc.).</li></ul>
+    </article>
+    <article id="s1-5-3">
+      <h4>1.5.3 Standard Legacy Service Carbine – (SLC) Class <span class="pg">p. 27</span></h4>
+      <p>Carbines in this class must comply with:</p>
+      <ul><li>Barrel length shorter than 18,1 inches, and</li><li>Longer than 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>No optical sights permitted.</li><li>Factory or faithfully-emulated iron sights only.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>As per SLR.</li></ul>
+    </article>
+    <article id="s1-5-4">
+      <h4>1.5.4 Enhanced Legacy Service Carbine – (ELC) Class <span class="pg">p. 28</span></h4>
+      <p>Carbines in this class must comply with:</p>
+      <ul><li>Barrel length shorter than 18,1 inches, and</li><li>Longer than 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights required.</li><li>Unmagnified or magnified optics allowed.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>As per ELR.</li></ul>
+    </article>
+    <article id="s1-5-5">
+      <h4>1.5.5 Legacy Compact Carbine – (LCC) Class <span class="pg">p. 28</span></h4>
+      <p>Compact Carbines in this class must comply with the following:</p>
+      <ul><li>Overall length (stock unfolded) may not exceed 33,63 inches.</li><li>Barrel length may not exceed 12,5 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights permitted if suitable for patrol or deployment use.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Aftermarket service-appropriate accessories permitted.</li><li>Recoil mitigation devices permitted (mil-spec brakes, compensators, suppressors).</li></ul>
+    </article>
+  </article>
+
+  <article id="s1-6">
+    <h3>1.6 Pistol-Calibre Carbine Classes <span class="pg">p. 28</span></h3>
+    <h4>Pistol-Calibre Carbine Class Overview</h4>
+    <p>Pistol-Calibre Carbines (PCCs) used in Spectre Tactical Shooting are shoulder-fired firearms chambered in traditional handgun calibres, intended to bridge the gap between handguns and rifles in close- to medium-range applications.</p>
+    <p>These platforms are commonly employed in law-enforcement, security, and specialised civilian contexts where controllability, rapid follow-up shots, and compatibility with handgun ammunition are advantageous.</p>
+    <h4>General Pistol-Calibre Carbine Class Rules</h4>
+    <p>The following apply to all Pistol-Calibre Carbine Classes unless otherwise stated:</p>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Pistol-calibre carbines are classified as Minor or Major calibre on the same basis as handguns.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+    <p><b>Dimensional Limits</b></p>
+    <p>All PCCs must comply with the following maximum limits:</p>
+    <ul><li>Overall length (stock unfolded): 959 mm.</li><li>Barrel length: 16,6 inches.</li></ul>
+    <p><b>Safety &amp; Equipment Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Carry Method</b></p>
+    <ul><li>All PCCs and carbines must be carried with a sling suitable for patrol or deployment use.</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Pistol-Calibre Carbines compete only against firearms within the same Class.</li></ul>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of the firearm to the Spirit of Spectre.</li><li>Acceptability of accessories, optics, and modifications.</li><li>Safety compliance and match-specific requirements.</li></ul>
+    <article id="s1-6-1">
+      <h4>1.6.1 Standard Pistol-Calibre Carbine (SPC) Class <span class="pg">p. 29</span></h4>
+      <p>Pistol-calibre carbines in this class must comply with:</p>
+      <p><b>Optics:</b></p>
+      <ul><li>No optical sights permitted.</li><li>Aftermarket sights are permitted only if they faithfully emulate the design and function of original factory-fitted sights.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Only original factory accessories and furniture permitted.</li><li>Aftermarket stocks, grips, handguards, rails, triggers, bolts, or internal components are not permitted unless they directly and faithfully emulate the form and functionality of original factory components.</li><li>No competition-oriented accessories permitted.</li></ul>
+      <p><b>Recoil &amp; Report Mitigation:</b></p>
+      <ul><li>Recoil or report mitigation systems limited to mil-spec muzzle devices.</li></ul>
+    </article>
+    <article id="s1-6-2">
+      <h4>1.6.2 Enhanced Pistol-Calibre Carbine (EPC) Class <span class="pg">p. 29</span></h4>
+      <p>Pistol-calibre carbines in this class must comply with:</p>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sights required and must be suitable for patrol or deployment use (can be magnified or unmagnified).</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Aftermarket stocks, grips, handguards, rails, triggers, bolts, or internal components are permitted if they are suitable for patrol or deployment use.</li></ul>
+      <p><b>Recoil &amp; Report Mitigation:</b></p>
+      <ul><li>Recoil or report mitigation systems limited to mil-spec muzzle devices.</li></ul>
+    </article>
+  </article>
+
+  <article id="s1-7">
+    <h3>1.7 Precision Rifle / Carbine Classes <span class="pg">p. 29</span></h3>
+    <h4>Precision Rifle / Carbine Class Overview</h4>
+    <p>Precision Rifles and Carbines used in Spectre Tactical Shooting are firearms specifically designed and configured for medium- and long-range precision shooting, emphasising accuracy, ballistic consistency, and shooter skill over speed of engagement.</p>
+    <p>These platforms reflect real-world applications such as designated marksman, reconnaissance, and precision-engagement roles, and are employed in scenarios where deliberate shot placement and environmental analysis are critical.</p>
+    <h4>General Precision Rifle / Carbine Class Rules</h4>
+    <p>The following apply to all Precision Rifle / Carbine Classes unless otherwise stated:</p>
+    <p><b>Engagement Distances</b></p>
+    <p>Precision shooting is divided into:</p>
+    <ul><li>Medium Range: 200–500 metres.</li><li>Long Range: beyond 500 metres.</li></ul>
+    <p><b>Calibre Categories</b></p>
+    <ul><li>Precision rifles and carbines are classified into Intermediate or Full Power calibre categories.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+    <p><b>Safety &amp; Equipment Requirements</b></p>
+    <ul><li>All firearms must comply with the safety requirements set out in Chapter 5.</li></ul>
+    <p><b>Carry Method</b></p>
+    <ul><li>All precision rifles and carbines must be carried with a sling suitable for patrol or deployment use.</li></ul>
+    <p><b>Ancillary Equipment</b></p>
+    <p>Shooters may make use of:</p>
+    <ul><li>Wind-reading devices.</li><li>Range-finding devices.</li><li>Pre-prepared elevation and windage data (dope charts).</li></ul>
+    <p><b>Competition Scope</b></p>
+    <ul><li>Precision Rifles and Carbines compete only against firearms within the same Class.</li></ul>
+    <p><b>Dimensional &amp; Mass Limits</b></p>
+    <p>Dimensional and mass limits for Precision Rifles are defined at subclass level where applicable.</p>
+    <p><b>Match Director Discretion</b></p>
+    <p>The MD retains final authority regarding:</p>
+    <ul><li>Suitability of the firearm to the Spirit of Spectre.</li><li>Acceptability of accessories, optics, and modifications.</li><li>Safety compliance and match-specific requirements.</li></ul>
+    <article id="s1-7-1">
+      <h4>1.7.1 Long-Range Rifle (LRR) Class <span class="pg">p. 30</span></h4>
+      <p>Precision rifles in this class must comply with the following:</p>
+      <p><b>Platform</b></p>
+      <ul><li>Semi-automatic or bolt-action centrefire rifles.</li></ul>
+      <p><b>Calibre</b></p>
+      <ul><li>Must be chambered in a Full Power calibre.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+      <p><b>Barrel Length</b></p>
+      <ul><li>Minimum barrel length of 21 inches.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Variable magnification optical sight required beginning at minimum 15× magnification.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Use of aftermarket stocks, handguards, rails, triggers, bolts, and other internal components is permitted.</li><li>Bipods and other suitable precision-oriented accessories are permitted.</li></ul>
+      <p><b>Recoil &amp; Report Mitigation</b></p>
+      <ul><li>Recoil and / or report mitigation systems are permitted.</li></ul>
+    </article>
+    <article id="s1-7-2">
+      <h4>1.7.2 Designated Marksman Rifle / Carbine (DMR) Class <span class="pg">p. 31</span></h4>
+      <p>Rifles in this class must comply with the following:</p>
+      <p><b>Platform</b></p>
+      <ul><li>Civilian or commercial variants of firearms that are or were in service with any military or police unit.</li><li>Semi-automatic rifles or carbines only.</li></ul>
+      <p><b>Calibre</b></p>
+      <ul><li>May be chambered in Intermediate or Full Power calibre categories.</li><li>See Chapter 2 – Calibre Categories.</li></ul>
+      <p><b>Barrel Length</b></p>
+      <ul><li>Minimum barrel length of 16 inches.</li></ul>
+      <p><b>Magazine Capacity</b></p>
+      <ul><li>Minimum magazine capacity of 10 rounds.</li></ul>
+      <p><b>Optics:</b></p>
+      <ul><li>Optical sight required.</li><li>Optics must provide:</li><li>Minimum magnification of 3,5×</li><li>Maximum magnification of 15×</li><li>Variable-magnification optics are permitted.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Use of aftermarket stocks, grips, handguards, rails, triggers, bolts, and internal components is permitted provided they are suitable for DMR use.</li></ul>
+      <p><b>Recoil &amp; Report Mitigation</b></p>
+      <ul><li>Recoil and / or report mitigation systems are permitted.</li></ul>
+    </article>
+    <article id="s1-7-3">
+      <h4>1.7.3 Scout Rifle (SR) Class <span class="pg">p. 31</span></h4>
+      <p>Scout Rifles in this class must comply with the following:</p>
+      <p><b>Platform</b></p>
+      <ul><li>Bolt-action rifle only.</li></ul>
+      <p><b>Calibre</b></p>
+      <ul><li>Must be chambered in .308 Winchester.</li></ul>
+      <p><b>Dimensions &amp; Mass</b></p>
+      <ul><li>Overall length may not exceed 40 inches (1 metre).</li><li>Maximum unloaded mass of 3 kilograms (6,6 pounds).</li></ul>
+      <p><b>Sighting System:</b></p>
+      <ul><li>Must be fitted with iron sights or optics.</li><li>Optics must be forward-mounted, low-magnification telescopic sights, typically between 2× and 3× power, to preserve peripheral vision.</li></ul>
+      <p><b>Trigger</b></p>
+      <ul><li>Aftermarket triggers are permitted provided a minimum 3-pound trigger pull is maintained.</li></ul>
+      <p><b>Furniture &amp; Accessories:</b></p>
+      <ul><li>Rifle must be fitted with a practical sling.</li><li>Bipods and other suitable accessories are permitted.</li></ul>
+      <p><b>Recoil &amp; Report Mitigation</b></p>
+      <ul><li>Recoil and / or report mitigation systems are permitted.</li></ul>
+    </article>
+  </article>
+</section>
+
+    <section id="ch2">
+  <h2>Chapter 2 – Calibre Categories <span class="pg">p. 33</span></h2>
+  <p>Calibre categories exist to balance recoil management, terminal performance, target interaction, and safety considerations across different firearm platforms. These categories are not intended to reward ballistic advantage, but to ensure equitable scoring and safe engagement of targets.</p>
+  <p>Calibre categories are divided into two sections – one for handgun calibres, and the other for rifle calibres and pistol-calibre carbines.</p>
+  <article id="s2-1">
+    <h3>2.1 Handguns <span class="pg">p. 33</span></h3>
+    <p>Centrefire handgun ammunition is classified as Minor or Major Category based on measured ballistic performance expressed as Power Factor (PF). It is calculated as follows: PF = Bullet Mass (grains) × Muzzle Velocity (feet per second) ÷ 1000.</p>
+    <ul>
+      <li>Minimum PF for Minor Category is 125.</li>
+      <li>Minimum PF for Major Category is 165.</li>
+    </ul>
+    <p>Power Factor may be verified by the Match Director if there is reasonable doubt regarding compliance. In the absence of verification, factory ammunition is presumed compliant unless clearly unsafe or unsuitable.</p>
+  </article>
+  <article id="s2-2">
+    <h3>2.2 Rifles &amp; Pistol-Calibre Carbines <span class="pg">p. 33</span></h3>
+    <p>Centrefire rifle ammunition is classified as Intermediate or Full Power. Intermediate calibre cartridges are those listed in Appendix A – List of Intermediate Calibre Cartridges. Any centrefire rifle cartridge not listed is Full Power unless the Match Director approves it as Intermediate before the match; approved cartridges are added to Appendix A in the next revision.</p>
+    <p>Pistol-Calibre Carbines are classified as either Minor or Major on the same basis as Handguns (see 2.1 Handguns above).</p>
+  </article>
+</section>
+
+<section id="ch3">
+  <h2>Chapter 3 – Sporting Divisions <span class="pg">p. 34</span></h2>
+  <h3>How to Use This Chapter</h3>
+  <p>Each Sporting Division defines the type of problems competitors will be required to solve, rather than merely prescribing distances, targets, or firearm types.</p>
+  <p>Courses of Fire (COFs) are designed and briefed by the Match Director in accordance with the principles of the selected Division.</p>
+  <p>Competitors are responsible for selecting Firearm Classes suitable for the Division and COFs presented. When in doubt, competitors must consult the Match Director before shooting.</p>
+
+  <article id="table-3-1">
+    <h3>Table 3.1 – Sporting Division Summary <span class="pg">p. 34</span></h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Division</th><th>Movement</th><th>Planning</th><th>Permitted Firearms</th><th>Scoring Model</th><th>Primary Skill Emphasis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Close-Quarter Sporting (CQ)</td><td>High</td><td>None</td><td>Handgun, Shotgun, Rifle</td><td>Positive (Par Time)</td><td>Tactics, movement, cover</td></tr>
+          <tr><td>Drill-Based Sporting (DB)</td><td>High or Fixed</td><td>Limited</td><td>Handgun, Shotgun, Rifle</td><td>Negative (Timer)</td><td>Fundamentals &amp; consistency</td></tr>
+          <tr><td>Qualification Shoot (QS)</td><td>Fixed</td><td>Fixed</td><td>As per standard</td><td>As per standard</td><td>Standard compliance</td></tr>
+          <tr><td>Bush Lane (BL)</td><td>High</td><td>None</td><td>Handgun, Shotgun, Rifle</td><td>Positive (Par Time)</td><td>Navigation &amp; judgment</td></tr>
+          <tr><td>Long-Range (LR)</td><td>Static</td><td>Limited</td><td>Precision Rifle</td><td>Special (Hits vs Shots)</td><td>Ballistics &amp; precision</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <h3>Formal Rule Blocks</h3>
+  <h4>Steel Target Safety Rule</h4>
+  <p>Steel targets may only be engaged when the Match Director has confirmed that:</p>
+  <ul>
+    <li>The firearm type and Firearm Class are suitable;</li>
+    <li>The calibre category is appropriate;</li>
+    <li>The engagement distance meets minimum safety requirements;</li>
+    <li>The target construction and mounting are suitable for the firearm and ammunition used.</li>
+  </ul>
+  <p>When in doubt, steel targets must not be engaged.</p>
+  <h4>Shotgun Target Design Rule</h4>
+  <p>A COF must not require a competitor to engage a target with a no-shoot or hostage using buckshot. The competitor must be equipped and briefed to engage such targets with slugs.</p>
+  <figure class="fig" id="fig-3-1"><svg viewBox="0 0 720 280" role="img" aria-label="Figure 3.1 steel target distances">
+<rect width="720" height="280" rx="12" fill="#0c1424"/>
+<text x="360" y="28" text-anchor="middle" fill="#d6a92a" font-size="18" font-family="Barlow Condensed, sans-serif" font-weight="700">STEEL TARGET DISTANCES</text>
+<text x="40" y="56" fill="#7eb0ff" font-size="13">Minimum distance to steel</text>
+<text x="40" y="82" fill="#eef2f8" font-size="12">Shotgun</text><rect x="120" y="70" width="28" height="14" fill="#7eb0ff"/><text x="154" y="82" fill="#f0d48a" font-size="12">≥ 10 m</text>
+<text x="40" y="106" fill="#eef2f8" font-size="12">Handgun</text><rect x="120" y="94" width="42" height="14" fill="#7eb0ff"/><text x="168" y="106" fill="#f0d48a" font-size="12">≥ 15 m</text>
+<text x="40" y="130" fill="#eef2f8" font-size="12">Rifle</text><rect x="120" y="118" width="140" height="14" fill="#7eb0ff"/><text x="266" y="130" fill="#f0d48a" font-size="12">≥ 50 m</text>
+<text x="40" y="160" fill="#7eb0ff" font-size="13">Maximum distance by division</text>
+<text x="40" y="184" fill="#eef2f8" font-size="12">CQ / DB</text><rect x="120" y="172" width="70" height="14" fill="#d6a92a"/><text x="196" y="184" fill="#f0d48a" font-size="12">up to 50 m</text>
+<text x="40" y="208" fill="#eef2f8" font-size="12">BL</text><rect x="120" y="196" width="280" height="14" fill="#d6a92a"/><text x="406" y="208" fill="#f0d48a" font-size="12">up to 300 m</text>
+<text x="40" y="232" fill="#eef2f8" font-size="12">LR medium</text><rect x="300" y="220" width="220" height="14" fill="#d6a92a"/><text x="526" y="232" fill="#f0d48a" font-size="12">200–500 m</text>
+<text x="40" y="256" fill="#eef2f8" font-size="12">LR long</text><rect x="560" y="244" width="80" height="14" fill="#d6a92a"/><text x="646" y="256" fill="#f0d48a" font-size="12">over 500 m</text>
+</svg><figcaption>Figure 3.1 – Steel target distances. All bars drawn to the same scale. Standard steel: 20 cm circular plate up to 300 m (App. B3).</figcaption></figure>
+
+  <article id="s3-1">
+    <h3>3.1 Close-Quarter Sporting (CQ) Division <span class="pg">p. 35</span></h3>
+    <h4>Purpose</h4>
+    <p>The Close-Quarter Sporting (CQ) Division is designed to test a competitor’s ability to solve realistic close-range defensive problems under time pressure.</p>
+    <p>It emphasises tactically correct movement, effective use of cover and concealment, target discrimination, and rapid decision-making in confined or complex environments.</p>
+    <p>CQ Division prioritises realistic engagement distances, adaptive problem-solving, and correct application of defensive shooting principles, rather than pre-planned or choreographed execution.</p>
+    <h4>Permitted Firearms</h4>
+    <p>Handguns, Shotguns, and Rifles may be used in the CQ Division, subject to the specific Course of Fire (COF) design and safety considerations as determined by the Match Director.</p>
+    <h4>Engagement Distances</h4>
+    <p><b>Minimum Engagement Distances</b></p>
+    <ul><li>Handguns (steel targets): 15 metres</li><li>Shotguns (steel targets): 10 metres</li><li>Rifles (steel targets): 50 metres</li></ul>
+    <p><b>Maximum Engagement Distance</b></p>
+    <ul><li>50 metres</li></ul>
+    <p>There is no minimum engagement distance for paper or cardboard targets, subject to range safety rules and Match Director approval.</p>
+    <h4>Course Design Characteristics</h4>
+    <p>CQ Division Courses of Fire are characterised by:</p>
+    <ul>
+      <li>Movement through confined or restricted spaces.</li>
+      <li>Use of cover and concealment.</li>
+      <li>Shooting on the move where appropriate.</li>
+      <li>Limited visibility and complex angles of engagement.</li>
+      <li>Multiple target types, including threat and non-threat targets.</li>
+    </ul>
+    <p>Environmental constraints may be simulated using artificial structures or obstacles such as walls, doorways, barrels, tyres, or similar items to restrict movement, vision, or angles of approach.</p>
+    <p>Where appropriate, cardiovascular or physical exertion may be imposed immediately prior to commencing a COF in order to simulate stress and fatigue, e.g. sprints, burpees, push-ups, kettlebell swings.</p>
+    <p>Such exertion must always be applied in a rational manner that preserves safety.</p>
+    <h4>Scoring Model</h4>
+    <p>CQ Division uses the Positive Scoring Model with an associated Par Time.</p>
+    <ul>
+      <li>Points are awarded for hits in designated Hit Zones.</li>
+      <li>Penalties are subtracted from the shooter’s score.</li>
+      <li>Failure to complete the COF within Par Time results in unengaged targets being scored as misses.</li>
+    </ul>
+    <p>See Chapter 4 – Scoring, Penalties &amp; Equipment Failure for detailed scoring mechanics.</p>
+    <h4>Use of Cover &amp; Concealment</h4>
+    <p>CQ Division usually applies Use of Cover bonuses, as stated in the COF brief.</p>
+    <p>Competitors are expected to make rational and effective use of available cover and concealment when engaging targets, reloading, and moving through the course.</p>
+    <p>Use of cover is scored in accordance with section 4.2.3 – Using Cover &amp; Concealment.</p>
+    <h4>Planning &amp; Walkthrough Restrictions</h4>
+    <p>Pre-shoot walkthroughs, rehearsals, or choreographed stage planning are not permitted in CQ Division.</p>
+    <p>Competitors will be required to adapt to the scenario as presented, in keeping with the Spirit of Spectre Tactical Shooting.</p>
+    <h4>Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>COF design and briefing.</li>
+      <li>Firearm suitability for specific CQ scenarios.</li>
+      <li>Engagement distances and target selection.</li>
+      <li>Application of scoring and penalties.</li>
+      <li>Any safety-related decisions during the match.</li>
+    </ul>
+    <p>All Match Director decisions in the interests of safety are final.</p>
+    <h4>Division Summary</h4>
+    <p>The Close-Quarter Sporting Division rewards competitors who can:</p>
+    <ul>
+      <li>Move decisively and safely under pressure.</li>
+      <li>Apply correct tactics expeditiously.</li>
+      <li>Adapt without prior planning.</li>
+      <li>Use cover intelligently.</li>
+      <li>Solve realistic close-range problems efficiently.</li>
+    </ul>
+    <p>CQ Division reflects the core ethos of Spectre Tactical Shooting: realism, adaptability, and disciplined execution under stress.</p>
+  </article>
+
+  <article id="s3-2">
+    <h3>3.2 Drill-Based Sporting (DB) Division <span class="pg">p. 37</span></h3>
+    <h4>Purpose</h4>
+    <p>The Drill-Based Sporting (DB) Division is designed to test a competitor’s fundamental shooting skills under dynamic conditions. The COFs are usually open, with no complex structures to navigate and few, if any, items of cover.</p>
+    <p>DB Division emphasises marksmanship fundamentals, weapon handling, and consistency of execution.</p>
+    <h4>Permitted Firearms</h4>
+    <p>Handguns, Shotguns, and Rifles may be used in the DB Division, subject to the specific Course of Fire (COF) design and safety considerations as determined by the Match Director.</p>
+    <h4>Engagement Distances</h4>
+    <p><b>Minimum Engagement Distances</b></p>
+    <ul><li>Handguns (steel targets): 15 metres</li><li>Shotguns (steel targets): 10 metres</li><li>Rifles (steel targets): 50 metres</li></ul>
+    <p><b>Maximum Engagement Distance</b></p>
+    <ul><li>50 metres</li></ul>
+    <p>There is no minimum engagement distance for paper or cardboard targets, subject to range safety rules and Match Director approval.</p>
+    <h4>Course Design Characteristics</h4>
+    <p>DB Division Courses of Fire are characterised by:</p>
+    <ul>
+      <li>Clearly defined Shooting Positions (SPs).</li>
+      <li>SPs can be static single positions per COF or multiple SPs.</li>
+      <li>Rapid movement between multiple SPs, and shooting-on-the-move.</li>
+      <li>Pre-defined target arrays and engagement sequences.</li>
+      <li>Forced weapon manipulations, such as emergency and tactical reloads.</li>
+    </ul>
+    <p>Environmental complexity, navigation, and target discrimination are minimised.</p>
+    <h4>Scoring Model</h4>
+    <p>DB Division uses the Negative Scoring Model, measured against elapsed time.</p>
+    <ul><li>Time penalties are applied for misses and procedural errors.</li></ul>
+    <p>See Chapter 4 – Scoring, Penalties &amp; Equipment Failure for detailed scoring mechanics.</p>
+    <h4>Use of Cover &amp; Concealment</h4>
+    <p>Use of cover and concealment does not usually apply in DB Division unless required by individual stage design and explicitly specified in the COF brief.</p>
+    <p>Competitors are not penalised for engaging targets without the use of cover unless cover requirements are clearly stated and in play.</p>
+    <h4>Planning &amp; Walkthrough Restrictions</h4>
+    <p>Limited pre-shoot walkthroughs may be permitted in DB Division, subject to Match Director approval.</p>
+    <p>Such walkthroughs are intended to clarify drill structure and target layout only, and may not be used to rehearse timing, movement, or engagement cadence.</p>
+    <h4>Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Drill design and briefing.</li>
+      <li>Firearm suitability for specific DB drills.</li>
+      <li>Engagement distances and target selection.</li>
+      <li>Application of scoring and penalties.</li>
+      <li>Any safety-related decisions during the match.</li>
+    </ul>
+    <p>All Match Director decisions in the interests of safety are final.</p>
+    <h4>Division Summary</h4>
+    <p>The Drill-Based Sporting Division rewards competitors who can:</p>
+    <ul>
+      <li>Demonstrate strong shooting fundamentals.</li>
+      <li>Balance speed with accuracy and discipline.</li>
+      <li>Perform under time pressure without reliance on tactics or scenario cues.</li>
+    </ul>
+  </article>
+
+  <article id="s3-3">
+    <h3>3.3 Qualification Shoot (QS) Division <span class="pg">p. 38</span></h3>
+    <h4>Purpose</h4>
+    <p>The Qualification Shoot (QS) Division is designed to assess a competitor’s ability to meet defined performance standards under controlled and repeatable conditions.</p>
+    <p>It serves as a baseline evaluation of competence in firearm handling, marksmanship, and procedural compliance.</p>
+    <p>QS Division prioritises consistency and adherence to prescribed standards.</p>
+    <h4>Permitted Firearms</h4>
+    <p>Only firearms and Firearm Classes explicitly specified in the Qualification Shoot Course of Fire may be used in the QS Division.</p>
+    <p>Competitors must ensure their equipment complies with the requirements of the specific qualification being undertaken.</p>
+    <h4>Engagement Distances</h4>
+    <p>Engagement distance limits are determined by the prescriptions of the applicable Qualification Shoot COF.</p>
+    <h4>Course Design Characteristics</h4>
+    <p>QS Division Courses of Fire are characterised by:</p>
+    <ul>
+      <li>Fixed Shooting Positions.</li>
+      <li>Prescribed target arrays.</li>
+      <li>Defined engagement distances and sequences.</li>
+      <li>Standardised round counts and time limits.</li>
+    </ul>
+    <p>Courses are designed to be repeatable and comparable across different matches and venues.</p>
+    <p>No variation, improvisation, or discretionary modification of the COF is permitted unless required for safety.</p>
+    <h4>Scoring Model</h4>
+    <p>QS Division uses the scoring model specified in the qualification standard being conducted.</p>
+    <p>This may include, but is not limited to:</p>
+    <ul><li>Pass / Fail evaluation.</li><li>Minimum score thresholds.</li><li>Time-based standards.</li></ul>
+    <p>Scoring criteria and requirements must be clearly briefed prior to commencement.</p>
+    <h4>Use of Cover &amp; Concealment</h4>
+    <p>Use of cover and concealment, and the associated penalties, do not apply in QS Division unless explicitly included in the qualification standard.</p>
+    <h4>Planning &amp; Walkthrough Restrictions</h4>
+    <p>Pre-shoot walkthroughs are permitted in QS Division to the extent necessary to understand the prescribed course layout and procedures, and not to rehearse timing, cadence, or engagement techniques beyond what is required for procedural clarity.</p>
+    <h4>Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Verification of equipment compliance.</li>
+      <li>Enforcement of qualification standards.</li>
+      <li>Interpretation of scoring criteria.</li>
+      <li>Application of safety rules.</li>
+      <li>Any safety-related decisions during the qualification.</li>
+    </ul>
+    <p>All Match Director decisions in the interests of safety are final.</p>
+    <h4>Division Summary</h4>
+    <p>The Qualification Shoot Division ensures that competitors can:</p>
+    <ul>
+      <li>Meet clearly defined performance standards;</li>
+      <li>Follow instructions and procedures precisely; and</li>
+      <li>Demonstrate baseline shooting competence.</li>
+    </ul>
+    <p>QS Division exists to establish minimum standards, not to determine competitive ranking.</p>
+  </article>
+
+  <article id="s3-4">
+    <h3>3.4 Bush Lane (BL) Division <span class="pg">p. 40</span></h3>
+    <h4>Purpose</h4>
+    <p>The Bush Lane (BL) Division is designed to test a competitor’s ability to navigate terrain, identify and engage targets, and manage time and resources.</p>
+    <p>It emphasises navigation, situational awareness, and decision-making under time pressure while requiring competent marksmanship and safe firearm handling.</p>
+    <h4>Permitted Firearms</h4>
+    <p>Handguns, Shotguns, and Rifles may be used in the BL Division, subject to the specific Course of Fire (COF) design and safety considerations as determined by the Match Director.</p>
+    <h4>Engagement Distances</h4>
+    <p><b>Minimum Engagement Distances</b></p>
+    <ul><li>Handguns (steel targets): 15 metres</li><li>Shotguns (steel targets): 10 metres</li><li>Rifles (steel targets): 50 metres</li></ul>
+    <p><b>Maximum Engagement Distance</b></p>
+    <ul><li>300 metres</li></ul>
+    <p>There is no minimum engagement distance for paper or cardboard targets, subject to range safety rules and Match Director approval.</p>
+    <h4>Course Design Characteristics</h4>
+    <p>BL Division Courses of Fire are characterised by:</p>
+    <ul>
+      <li>Movement through natural or simulated outdoor terrain.</li>
+      <li>Targets revealed progressively as the shooter navigates the COF.</li>
+    </ul>
+    <p>Competitors are required to make real-time decisions regarding:</p>
+    <ul>
+      <li>Route selection;</li>
+      <li>Engagement order;</li>
+      <li>Target prioritisation; and</li>
+      <li>Time management.</li>
+    </ul>
+    <p>Pre-shoot walkthroughs, rehearsals, or memorisation of the course layout are not permitted.</p>
+    <h4>Scoring Model</h4>
+    <p>BL Division uses the Positive Scoring Model with an associated Par Time.</p>
+    <ul>
+      <li>Points are awarded for hits in designated Hit Zones.</li>
+      <li>Penalties are subtracted from the shooter’s score.</li>
+      <li>Failure to complete the COF within Par Time results in unengaged targets being scored as misses.</li>
+    </ul>
+    <p>See Chapter 4 – Scoring, Penalties &amp; Equipment Failure for detailed scoring mechanics.</p>
+    <h4>Use of Cover &amp; Concealment</h4>
+    <p>Use of cover and concealment may apply in BL Division where natural terrain, vegetation, or artificial obstacles provide meaningful cover.</p>
+    <p>If applicable, cover requirements will be briefed by the Match Director.</p>
+    <h4>Planning &amp; Walkthrough Restrictions</h4>
+    <p>Pre-shoot walkthroughs of the course layout are not permitted in BL Division.</p>
+    <p>Competitors are expected to adapt to the environment as encountered.</p>
+    <h4>Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Course layout and environmental design.</li>
+      <li>Firearm suitability for specific BL environments.</li>
+      <li>Engagement distances and target placement.</li>
+      <li>Application of scoring and penalties.</li>
+      <li>Any safety-related decisions during the match.</li>
+    </ul>
+    <p>All Match Director decisions in the interests of safety are final.</p>
+    <h4>Division Summary</h4>
+    <p>The Bush Lane Division rewards competitors who can:</p>
+    <ul>
+      <li>Navigate unfamiliar terrain efficiently.</li>
+      <li>Identify and prioritise targets under uncertainty.</li>
+      <li>Balance speed, accuracy, and judgment.</li>
+      <li>Adapt without prior knowledge or planning.</li>
+    </ul>
+    <p>BL Division reflects real-world conditions where situational awareness and decision-making are as important as marksmanship.</p>
+  </article>
+
+  <article id="s3-5">
+    <h3>3.5 Long-Range (LR) Division <span class="pg">p. 41</span></h3>
+    <h4>Purpose</h4>
+    <p>The Long-Range (LR) Division is designed to test a competitor’s ability to engage targets accurately at extended distances under time pressure.</p>
+    <p>It emphasises precision marksmanship, ballistic knowledge, and wind reading.</p>
+    <h4>Permitted Firearms</h4>
+    <p>Only Precision Rifles and Carbines eligible under Chapter 1, Section 1.7 may be used in the LR Division. Competitors are responsible for ensuring they have the required equipment to complete the COF.</p>
+    <h4>Engagement Distances</h4>
+    <p>Engagement distances are determined by the Match Director, with medium range defined as 200–500 metres and long range beyond 500 metres.</p>
+    <h4>Course Design Characteristics</h4>
+    <p>LR Division Courses of Fire are characterised by:</p>
+    <ul><li>Static Shooting Positions.</li><li>Limited round counts.</li><li>Time-constrained engagements.</li></ul>
+    <p>Courses may require competitors to:</p>
+    <ul>
+      <li>Estimate distance and apply ballistic corrections.</li>
+      <li>Manage wind effects.</li>
+      <li>Engage targets from improvised or supported positions.</li>
+    </ul>
+    <h4>Scoring Model</h4>
+    <p>LR Division uses a Special Scoring Model appropriate to precision shooting.</p>
+    <p>Scoring may include, but is not limited to:</p>
+    <ul>
+      <li>Hits versus shots fired.</li>
+      <li>Tiered target difficulty.</li>
+      <li>Time penalties for missed or unengaged targets.</li>
+    </ul>
+    <p>Scoring methodology will be clearly defined in the COF briefing.</p>
+    <p>See Chapter 4 – Scoring, Penalties &amp; Equipment Failure for applicable scoring principles.</p>
+    <h4>Use of Cover &amp; Concealment</h4>
+    <p>Use of cover and concealment does not apply in LR Division.</p>
+    <h4>Planning &amp; Walkthrough Restrictions</h4>
+    <p>Pre-shoot walkthroughs are permitted in LR Division to familiarise competitors with Shooting Positions, target locations, and safety considerations.</p>
+    <p>Walkthroughs may not be used to range targets, record ballistic data, or rehearse engagement sequences unless explicitly permitted by the Match Director.</p>
+    <h4>Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Target placement and engagement distances</li>
+      <li>Calibre and equipment suitability</li>
+      <li>Course design and Shooting Positions</li>
+      <li>Scoring methodology</li>
+      <li>Any safety-related decisions during the match</li>
+    </ul>
+    <p>All Match Director decisions in the interests of safety are final.</p>
+    <h4>Division Summary</h4>
+    <p>The Long-Range Division rewards competitors who can:</p>
+    <ul>
+      <li>Apply ballistic knowledge accurately</li>
+      <li>Read environmental conditions effectively</li>
+      <li>Deliver precise fire under time constraints</li>
+    </ul>
+  </article>
+
+  <article id="s3-6">
+    <h3>3.6 Firearm Transitions Within a Course of Fire <span class="pg">p. 43</span></h3>
+    <p>Spectre Tactical Shooting permits the integration of multiple firearm types within a single Course of Fire (COF), including transitions between long guns and handguns, where explicitly designed and briefed by the Match Director.</p>
+    <p>Transitions are a procedural element of stage design, not a scoring mechanism. All transitions must be executed in a manner consistent with safe firearm handling principles as defined in Chapter 5.</p>
+    <h4>3.6.1 General Principles</h4>
+    <ul>
+      <li>Firearm transitions are only permitted on stages explicitly designed and briefed for such transitions.</li>
+      <li>The method of transition must be clearly specified during the COF briefing.</li>
+      <li>Competitors may only transition between firearms in the manner prescribed for that stage.</li>
+    </ul>
+    <p>Any unsafe firearm handling during a transition will result in immediate disqualification in accordance with Section 4.6.</p>
+    <h4>3.6.2 Requirement for an Empty Long Gun</h4>
+    <p>A competitor may only transition from a rifle or shotgun to a handgun when the long gun is empty.</p>
+    <p>For the purposes of Spectre Tactical Shooting, a long gun is considered empty when no ammunition remains available to the feeding system by stage design or administrative clearing, as applicable to the approved transition method.</p>
+    <p>Under no circumstances may a competitor transition with a loaded long gun.</p>
+    <h4>3.6.3 Approved Transition Methods</h4>
+    <p>The following transition methods are recognised as acceptable within Spectre Tactical Shooting. The Match Director may specify which method applies to a given stage.</p>
+    <h4>3.6.3.1 Run-Dry Sling Transition</h4>
+    <p>Where a Course of Fire mandates a fixed number of rounds to be loaded into a rifle or shotgun, and stage design ensures that all long-gun targets are engaged using those rounds with no opportunity for make-up shots (i.e. a limited stage), a run-dry sling transition may be used, provided that all of the following conditions are met:</p>
+    <ol type="a">
+      <li>The long gun is run dry by design, with no ammunition remaining in the feeding system;</li>
+      <li>The final long-gun target(s) are engaged using the last available round(s);</li>
+      <li>The safety is applied immediately after the final engagement;</li>
+      <li>The firearm is retained using an approved sling in a stable, muzzle-safe orientation;</li>
+      <li>The competitor then transitions directly to the handgun.</li>
+    </ol>
+    <p>This method is commonly described as “run it dry, put it on safe, and let it hang”.</p>
+    <p>This method is only permitted on stages explicitly designed and briefed for its use.</p>
+    <h4>3.6.3.2 Dump-Barrel Transition</h4>
+    <p>This is a non-sling alternative to the Run-Dry Sling Transition. A designated transition point is provided where an empty long gun may be placed into a clearly marked, padded, or lined container before the competitor draws and employs their handgun.</p>
+    <p>For dump-barrel transitions, all of the following conditions must be met:</p>
+    <ol type="a">
+      <li>The long gun is run dry by stage design, in the same manner as with Run-Dry Sling Transitions;</li>
+      <li>The safety is applied immediately after the final long-gun engagement;</li>
+      <li>The firearm is safely placed into the designated container;</li>
+      <li>The firearm must be fully contained within the container before the competitor may draw the handgun.</li>
+    </ol>
+    <figure class="fig" id="fig-3-2">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Run-Dry Sling Transition (§3.6.3.1)</th><th>Dump-Barrel Transition (§3.6.3.2)</th></tr></thead>
+          <tbody>
+            <tr><td>Limited stage: fixed round count, no make-up shots. Only when designed and briefed.</td><td>Designated transition point with a marked, padded or lined container.</td></tr>
+            <tr><td>a) Long gun run dry by design</td><td>a) Long gun run dry by design</td></tr>
+            <tr><td>b) Last round(s) on final long-gun target(s)</td><td>b) Safety on immediately</td></tr>
+            <tr><td>c) Safety on immediately</td><td>c) Place it safely in the container</td></tr>
+            <tr><td>d) Let it hang on an approved sling, muzzle-safe</td><td>d) Fully contained before drawing the handgun</td></tr>
+            <tr><td>e) Transition directly to handgun<br>“Run it dry, put it on safe, and let it hang”</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Figure 3.2 – Approved transition methods. The Match Director may specify which method applies to a given stage.</figcaption>
+    </figure>
+    <h4>3.6.4 Match Director Authority</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Whether firearm transitions are permitted on a stage;</li>
+      <li>Which transition method applies;</li>
+      <li>Stage design measures required to ensure transitions can be executed clearly and without ambiguity.</li>
+    </ul>
+  </article>
+</section>
+
+    <section id="ch4">
+  <h2>Chapter 4 – Scoring, Penalties &amp; Equipment Failure <span class="pg">p. 46</span></h2>
+
+  <article id="s4-1">
+    <h3>4.1 Scoring Models Used in Spectre Tactical Shooting <span class="pg">p. 46</span></h3>
+    <p>Spectre Tactical Shooting employs different scoring models depending on the Sporting Division and the nature of the Course of Fire (COF).</p>
+    <p>The primary scoring models are:</p>
+    <ul>
+      <li>Positive Scoring, used primarily in Close-Quarter (CQ) and Bush Lane (BL) Divisions;</li>
+      <li>Negative Scoring, used primarily in the Drill-Based (DB) Division;</li>
+      <li>Special Scoring Models, used in the Long-Range (LR) Division and Qualification Shoots (QS).</li>
+    </ul>
+    <p>The applicable scoring model for each COF will be specified by the Match Director during the COF briefing.</p>
+    <h4>4.1.1 Positive Scoring Model</h4>
+    <p>Under the Positive Scoring Model, a competitor’s score is determined by the total number of points accumulated for hits in designated Hit Zones, adjusted by penalties and bonuses as applicable, and subject to a Par Time. Higher scores indicate better performance.</p>
+    <h4>4.1.2 Negative Scoring Model</h4>
+    <p>Under the Negative Scoring Model, a competitor’s score is determined by elapsed time, with additional time added for peripheral hits, misses, and penalties. Lower times indicate better performance.</p>
+    <h4>4.1.3 Match Director Discretion</h4>
+    <p>The Match Director may adapt scoring methodologies to accommodate target types, environmental conditions, or match-specific requirements, provided such adaptations are briefed to competitors prior to the commencement of the COF.</p>
+  </article>
+
+  <article id="s4-2">
+    <h3>4.2 General Scoring Principles <span class="pg">p. 46</span></h3>
+    <p>Scoring is designed to reward competitors for achieving accurate hits in designated Hit Zones, either in the shortest possible time or at or under Par Time, depending on the scoring model used. Where applicable, correct use of cover and concealment forms an integral part of the final score.</p>
+    <h4>4.2.1 Par Time</h4>
+    <p>Par Time is a benchmark defined as the acceptable time within which a skilled and competent shooter is expected to successfully complete a specific Course of Fire while adhering to safety, accuracy, and tactical requirements.</p>
+    <p>Par Time is primarily used in the Close-Quarter (CQ) and Bush Lane (BL) Divisions and may also be applied in Qualification Shoots (QS) or other Divisions where explicitly specified by the Match Director.</p>
+    <p>Par Time serves the following purposes:</p>
+    <ul>
+      <li>To introduce realistic urgency without encouraging unrealistic tactics;</li>
+      <li>To prevent excessive time-wasting and stagnation during a COF;</li>
+      <li>To ensure results remain measurable, comparable, and consistent across matches and seasons.</li>
+    </ul>
+    <p>Par Times used by Spectre Tactical Shooting are not arbitrary. They are derived from realistic performance standards and historical data.</p>
+    <p>The consequences of exceeding Par Time are defined in Section 4.2.4.</p>
+
+    <article id="s4-2-2">
+      <h4>4.2.2 Hit Zones <span class="pg">p. 47</span></h4>
+      <p>All cardboard and paper targets are assigned designated Hit Zones (HZs), except where otherwise specified for Long-Range Division scoring.</p>
+      <p>Examples of acceptable Hit Zones include:</p>
+      <ul>
+        <li>The A (Alpha) Zone on IPSC-style targets;</li>
+        <li>The −0 (Down Zero) zone on IDPA-style targets.</li>
+      </ul>
+      <p>The area immediately adjacent to the Hit Zone is defined as the Peripheral Zone (PZ) and includes:</p>
+      <ul>
+        <li>C (Charlie) zone, Peripheral Zone I (PZ I), and D (Delta) zone, Peripheral Zone II (PZ II), on IPSC-style targets; or</li>
+        <li>−1 (Down One) zone, PZ I, and −3 (Down Three) zone, PZ II, on IDPA-style targets.</li>
+      </ul>
+      <p>Unless otherwise stipulated by the Match Director during the COF briefing, the best two (2) scoring hits on each target are scored. Filling-in of targets is permitted unless targets or stages are explicitly limited. (Shotgun scoring is done differently; see Section 4.2.2.3 – Shotgun Targets for details).</p>
+      <p>The COF brief may designate a different number of hits per target, or per zone of a target (for example, a Mozambique drill of two (2) hits to the body and one (1) hit to the head). Where hits are designated, that number of hits is scored.</p>
+      <p>In a limited COF, the competitor fires exactly the designated number of shots at each target, and every designated shot is scored. Each extra shot fired at a target incurs a procedural penalty (Section 4.4.2) per extra shot, and the best designated hits are still scored. A round fired as an extra shot is not available for later targets, and any resulting failure to engage is scored accordingly.</p>
+      <p>In an unlimited COF, make-up shots are permitted and the best designated hits on each target are scored.</p>
+      <p>A designated hit that strikes outside its designated area (for example, a designated head shot striking the body) is scored as a miss.</p>
+      <p>Hit Zone engagement requirements are as follows:</p>
+      <ul>
+        <li>Minor, Major, Intermediate, and Full Power calibre categories: two (2) scoring hits;</li>
+        <li>Shotguns: as set out in Section 4.2.2.3.</li>
+      </ul>
+      <p><b>IPSC / IDPA-Type Target Scoring Values</b></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Zone</th><th>Negative Scoring</th><th>Positive Scoring</th></tr></thead>
+          <tbody>
+            <tr><td>Hit Zone (HZ)</td><td>+0 seconds</td><td>+7 points</td></tr>
+            <tr><td>Peripheral Zone I (PZ I)</td><td>+1 second</td><td>+3 points</td></tr>
+            <tr><td>Peripheral Zone II (PZ II)</td><td>+3 seconds</td><td>+1 point</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Under the Negative Scoring Model, each point scored represents one second added to the competitor’s time.</p>
+      <p>Under the Positive Scoring Model, points are accumulated and tallied.</p>
+      <p>A miss is scored as plus seven (7) seconds added to the competitor’s time, or minus seven (7) points from the competitor’s score.</p>
+      <figure class="fig" id="fig-4-1"><svg viewBox="0 0 720 360" role="img" aria-label="Figure 4.1 scoring zones">
+<rect width="720" height="360" rx="12" fill="#0c1424"/>
+<text x="360" y="28" text-anchor="middle" fill="#d6a92a" font-size="18" font-family="Barlow Condensed, sans-serif" font-weight="700">SCORING ZONES</text>
+<text x="360" y="48" text-anchor="middle" fill="#b7c0d0" font-size="12">Hit Zone (HZ), Peripheral Zone I (PZ I) and Peripheral Zone II (PZ II). Schematic, not to scale.</text>
+<text x="180" y="74" text-anchor="middle" fill="#7eb0ff" font-size="13">IDPA-type target</text>
+<rect x="148" y="84" width="64" height="40" fill="#8ea0b8" stroke="#d6a92a"/>
+<text x="180" y="102" text-anchor="middle" fill="#14284b" font-size="11">−0</text>
+<text x="180" y="116" text-anchor="middle" fill="#14284b" font-size="10">−1</text>
+<rect x="110" y="128" width="140" height="170" fill="#6f86a8" stroke="#d6a92a"/>
+<rect x="126" y="144" width="108" height="138" fill="#9aafc8"/>
+<circle cx="180" cy="196" r="28" fill="#e8c35a"/>
+<text x="180" y="192" text-anchor="middle" fill="#14284b" font-size="11" font-weight="700">−0 HZ</text>
+<text x="180" y="248" text-anchor="middle" fill="#14284b" font-size="11">−1 · PZ I</text>
+<text x="180" y="290" text-anchor="middle" fill="#eef2f8" font-size="11">−3 · PZ II</text>
+<text x="520" y="74" text-anchor="middle" fill="#7eb0ff" font-size="13">IPSC-type target</text>
+<polygon points="470,90 570,90 600,120 600,270 570,300 470,300 440,270 440,120" fill="#5d7396" stroke="#d6a92a"/>
+<polygon points="484,108 556,108 580,132 580,256 556,280 484,280 460,256 460,132" fill="#8aa4c8"/>
+<polygon points="504,128 536,128 550,148 550,236 536,256 504,256 490,236 490,148" fill="#e8c35a"/>
+<text x="520" y="190" text-anchor="middle" fill="#14284b" font-size="12" font-weight="700">A HZ</text>
+<text x="472" y="190" fill="#14284b" font-size="11">C</text>
+<text x="556" y="190" fill="#14284b" font-size="11">C</text>
+<text x="452" y="200" fill="#eef2f8" font-size="11">D</text>
+<text x="576" y="200" fill="#eef2f8" font-size="11">D</text>
+<text x="520" y="292" text-anchor="middle" fill="#eef2f8" font-size="11">D · PZ II</text>
+</svg><figcaption>Figure 4.1 – Scoring zones and values</figcaption></figure>
+
+      <article id="s4-2-2-1">
+        <h4>4.2.2.1 Falling Steel Targets <span class="pg">p. 48</span></h4>
+        <p>Falling steel targets are scored as a hit when the plate or target falls. If a plate is displaced into a position where it cannot reasonably be re-engaged, it will be scored as a hit.</p>
+        <p>All falling steel targets must be engaged until down, unless engagement is prevented by Par Time expiration or ammunition limitations specified in the COF.</p>
+        <p>Scoring for falling steel:</p>
+        <ul>
+          <li>Plate knocked down: +0 seconds or +7 points;</li>
+          <li>Plate engaged but left standing: one (1) miss, +7 seconds or −7 points per plate;</li>
+          <li>Plate not engaged: failure to engage, scored as two (2) misses, +14 seconds or −14 points per plate, as for paper targets.</li>
+        </ul>
+        <p>Scorers must record whether each falling steel target left standing was engaged.</p>
+        <p>Falling steel must be calibrated such that a 9×19 mm 124-grain bullet travelling at approximately 1000 feet per second (or equivalent energy) will reliably knock the plate down. If this standard is met, the steel is considered adequately calibrated.</p>
+      </article>
+
+      <article id="s4-2-2-2">
+        <h4>4.2.2.2 Hanging Steel Targets <span class="pg">p. 49</span></h4>
+        <p>Hanging steel targets are scored based on observable impact within the target’s designated Hit Zone.</p>
+        <p>Hit Zones may consist of:</p>
+        <ul>
+          <li>The entire steel target; or</li>
+          <li>A clearly marked zone identified by a nominated paint colour, which must be briefed to all competitors.</li>
+        </ul>
+        <p>A successful engagement requires two (2) scoring hits within the Hit Zone or Peripheral Zone, unless otherwise specified by the Match Director.</p>
+        <p>Scoring for hanging steel:</p>
+        <ul>
+          <li>Hit Zone hit: +0 seconds or +7 points;</li>
+          <li>Peripheral Zone hit: +1 second or +3 points.</li>
+        </ul>
+        <p>A miss, defined as failure to achieve the required two scoring hits, is scored as +7 seconds or −7 points.</p>
+        <p>Range Officers are responsible for calling and recording hits. Targets must be repainted or otherwise reset as required to ensure accurate hit confirmation.</p>
+      </article>
+
+      <article id="s4-2-2-3">
+        <h4>4.2.2.3 Shotgun Targets (Buckshot and Slugs) <span class="pg">p. 49</span></h4>
+        <p>This section applies to shotguns engaging IPSC / IDPA-type paper or cardboard targets with buckshot or slugs. Where it conflicts with the general Hit Zone engagement requirements above, this section prevails for shotguns.</p>
+        <p><b>Permitted loads:</b></p>
+        <ul>
+          <li>The recommended load is either SG or LG buckshot;</li>
+          <li>Slugs are permitted;</li>
+          <li>Loads smaller than SG (such as AAA) are not permitted.</li>
+        </ul>
+        <p><b>Definition of a hit:</b></p>
+        <ul>
+          <li>A shotgun “hit” is a group of a minimum of two (2) pellets impacting together on the target;</li>
+          <li>A single, isolated pellet impact does not constitute a hit.</li>
+        </ul>
+        <p><b>Scoring:</b></p>
+        <ul>
+          <li>The best two (2) hits on each target are scored;</li>
+          <li>Each hit is scored according to the zone in which the group lies, using the values for IPSC / IDPA-type targets under the applicable scoring model: Hit Zone +0 seconds or +7 points; Peripheral Zone I (PZ I) +1 second or +3 points; Peripheral Zone II (PZ II) +3 seconds or +1 point;</li>
+          <li>Where fewer than two (2) hits are achieved on a target, each hit not achieved is scored as a miss (+7 seconds or −7 points).</li>
+        </ul>
+        <p>Examples (refer to Figure 4.2 – Shotgun scoring):</p>
+        <ul>
+          <li>Two groups in the Hit Zone: 0 &amp; 0;</li>
+          <li>One group in the Hit Zone and one in PZ I: 0 &amp; +1;</li>
+          <li>Two groups in PZ I: +1 &amp; +1;</li>
+          <li>One group in PZ I and one in PZ II: +1 &amp; +3;</li>
+          <li>One group in PZ II and no second group: +3 &amp; miss.</li>
+        </ul>
+        <p><b>No-shoot and hostage targets:</b></p>
+        <p>Where a scoring target is placed with a no-shoot or hostage target, the COF brief requires it to be engaged with slugs (see Chapter 3, Shotgun Target Design Rule). Each single pellet striking a no-shoot or hostage target incurs a +7-second penalty (−7 points under the Positive Scoring Model), with no maximum.</p>
+        <p><b>Slugs:</b></p>
+        <p>A target designated for slug is engaged with one slug; no second hit is required. The slug hit is scored by the zone it strikes. In the Negative Scoring Model the standard zone penalty applies once; in the Positive Scoring Model the points for that zone are doubled, i.e. slugs count double points in the positive scoring model.</p>
+        <figure class="fig" id="fig-4-2">
+          <p><b>Shotgun scoring</b> — Buckshot: SG recommended, LG permitted, loads smaller than SG not permitted. Redrawn from R. Fourie, Shotgun Scoring System for SG (7 March 2024).</p>
+          <ol>
+            <li>A hit is a group of at least two (2) pellets (gold box). A single isolated pellet is not a hit.</li>
+            <li>The best two (2) hits on each target are scored, by the zone in which each group lies.</li>
+            <li>Each hit not achieved is scored as a miss (+7 s / −7 pts).</li>
+            <li>Targets placed with a no-shoot or hostage target must be engaged with slugs, as briefed.</li>
+          </ol>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Example</th><th>Score</th></tr></thead>
+              <tbody>
+                <tr><td>Two groups in HZ</td><td>0 &amp; 0</td></tr>
+                <tr><td>HZ + PZ I</td><td>0 &amp; +1</td></tr>
+                <tr><td>Two groups in PZ I</td><td>+1 &amp; +1</td></tr>
+                <tr><td>PZ I + PZ II</td><td>+1 &amp; +3</td></tr>
+                <tr><td>PZ II and no second group</td><td>+3 &amp; miss</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>No-shoot / hostage — per pellet.</b> Each single pellet on a no-shoot or hostage target: +7 s per pellet, no cap. Example: 3 pellets = +21 s.</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Slug targets — one slug</th><th>Negative</th><th>Positive</th></tr></thead>
+              <tbody>
+                <tr><td>HZ</td><td>+0 s</td><td>+14 pts</td></tr>
+                <tr><td>PZ I</td><td>+1 s</td><td>+6 pts</td></tr>
+                <tr><td>PZ II</td><td>+3 s</td><td>+2 pts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>One slug engages the target; scored once by zone. Positive mode: zone points doubled.</p>
+          <figcaption>Figure 4.2 – Shotgun scoring (after R. Fourie, 7 March 2024)</figcaption>
+        </figure>
+      </article>
+    </article>
+
+    <article id="s4-2-3">
+      <h4>4.2.3 Using Cover &amp; Concealment <span class="pg">p. 51</span></h4>
+      <p>Spectre Tactical Shooting strongly encourages the correct and rational use of cover and concealment where applicable. Effective use of cover is considered a core defensive and tactical skill and is positively reinforced through scoring bonuses rather than punitive penalties, except where the COF brief makes the use of cover a requirement, in which case Section 4.4.2 applies.</p>
+      <p>Use of Cover scoring applies only where the COF brief states it.</p>
+      <p>Use of cover is evaluated by the Range Officer on a three-point scale for each discrete use of cover.</p>
+      <p>A “use of cover” refers to a distinct engagement, reload, or movement action where cover is available and relevant.</p>
+      <p>The scoring scale is as follows:</p>
+      <p><b>No Use or Attempted Use of Cover</b></p>
+      <p>Examples include standing fully exposed while engaging targets or reloading despite available cover, or failing to slice the pie around corners.</p>
+      <p><b>Imperfect Use of Cover</b></p>
+      <p>Examples include partial use of cover with excessive body exposure, standing upright behind low cover, or inconsistent positioning.</p>
+      <p><b>Good or Perfect Use of Cover</b></p>
+      <p>Examples include minimising exposure, reloading behind cover, avoiding fatal funnels, varying engagement positions, and slicing the pie correctly.</p>
+      <p>Scoring adjustments per use of cover:</p>
+      <ul>
+        <li>No Use of Cover: −0 seconds or +0 points</li>
+        <li>Imperfect Use of Cover: −1 second or +3 points</li>
+        <li>Good / Perfect Use of Cover: −2 seconds or +6 points</li>
+      </ul>
+      <figure class="fig" id="fig-4-3">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>None</th><th>Imperfect</th><th>Good / Perfect</th></tr></thead>
+            <tbody>
+              <tr><td>−0 s / +0 pts<br>Fully exposed while engaging or reloading</td><td>−1 s / +3 pts<br>Partial cover, excessive exposure</td><td>−2 s / +6 pts<br>Minimal exposure, reloads behind cover</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Figure 4.3 – Use of cover scale. Applied only where the COF brief states it; never in LR; in DB only if stated (§4.2.3).</figcaption>
+      </figure>
+      <p>Verbal reminders or encouragement by Range Officers during a COF are permitted and encouraged. When in doubt, competitors must be given the benefit of the doubt.</p>
+      <p>For COFs involving multiple cover positions, the Match Director may apply an aggregate cover score based on overall performance. Aggregate scoring must be briefed to competitors prior to the commencement of the COF.</p>
+    </article>
+
+    <article id="s4-2-4">
+      <h4>4.2.4 Completing Courses of Fire: Accuracy, Speed, and Tactics Combined <span class="pg">p. 52</span></h4>
+      <p>Courses of Fire are completed either against a shot timer or under a Par Time restriction, as specified by the Match Director.</p>
+      <p>Under the Negative Scoring Model, the competitor’s COF score is their elapsed time plus seconds added for Peripheral Zone hits, misses, and penalties, minus any applicable cover bonus.</p>
+      <p>Under the Positive Scoring Model, the competitor’s COF score is the total points accumulated for Hit Zone and Peripheral Zone hits, minus points for misses, plus any applicable cover bonus.</p>
+      <p>Failure to engage a target results in two (2) misses being scored per target, with no additional procedural penalties.</p>
+      <p>If a competitor exceeds Par Time without completing the COF, any targets not engaged before Par Time expiration are scored as two misses per target.</p>
+      <p><b>Summary of Score Calculation</b></p>
+      <p>Negative Scoring Model (Shot Timer):</p>
+      <div class="formula">Final COF Score = Time + 1(PZ I) + 3(PZ II) + 7(Misses) + 7(No-shoots) + 3(Procedurals) − Cover bonus</div>
+      <p>Where PZ I is a C zone or Down One zone hit (+1 second); PZ II is a D zone or Down Three zone hit (+3 seconds); an unengaged target counts as two (2) misses; for shotguns, each pellet on a no-shoot or hostage target counts as one no-shoot, and a slug is counted once by zone (Section 4.2.2.3); and the cover bonus applies only where the COF brief states it (Section 4.2.3).</p>
+      <p>Positive Scoring Model (Par Time):</p>
+      <div class="formula">Final COF Score = Points from HZ and PZ hits − 7 points per miss − 7(No-shoots) − 3(Procedurals) + Use of Cover bonus</div>
+    </article>
+
+    <article id="s4-2-5">
+      <h4>4.2.5 Did Not Finish (DNF) <span class="pg">p. 53</span></h4>
+      <p>A competitor who starts but does not complete a Course of Fire shot against a timer is recorded as Did Not Finish (DNF) for that COF. A DNF receives no score for that COF and the competitor is not ranked in the overall or combined (multi-gun) results for the match. Results for every COF the competitor did complete stand and are ranked in those COF results. This rule does not apply where a Par Time expires, which is scored under Section 4.2.4, or where the competitor is disqualified, which is dealt with under Section 4.6.</p>
+    </article>
+  </article>
+
+  <article id="s4-3">
+    <h3>4.3 Long-Range Division Scoring <span class="pg">p. 53</span></h3>
+    <p>The Long-Range (LR) Division uses a dedicated scoring model designed to prioritise precision, ballistic judgment, and efficient ammunition management.</p>
+    <p>Long-Range scoring differs fundamentally from CQ, BL, and DB Divisions and is based on a Hit / Miss evaluation of steel targets, combined with shot economy and time discipline.</p>
+    <h4>4.3.1 Target Types and Hit Confirmation</h4>
+    <p>Long-Range Division targets consist exclusively of steel plates or gongs of varying sizes.</p>
+    <p>A hit is recorded when any audible or clearly observable visual reaction is produced on the target as a result of a fired shot. Hits must be called and confirmed by the designated Range Officer (RO).</p>
+    <p>Ricochets, splash, dust impact, or near misses do not constitute a hit.</p>
+    <h4>4.3.2 Engagement Attempts</h4>
+    <p>Unless otherwise specified by the Match Director in the Course of Fire (COF) briefing:</p>
+    <ul>
+      <li>Each hanging steel target may be engaged with a maximum of two (2) shots.</li>
+      <li>Failure to achieve a hit within the allowed attempts constitutes a miss for that target.</li>
+      <li>Additional shots are not allowed and may incur penalties if fired.</li>
+    </ul>
+    <h4>4.3.3 Scoring Methodology</h4>
+    <p>Scoring in the Long-Range Division is determined using the following criteria, listed in order of precedence:</p>
+    <ol>
+      <li>Total number of confirmed hits.</li>
+      <li>Total number of shots fired.</li>
+      <li>Completion time.</li>
+    </ol>
+    <p>Competitors are ranked according to:</p>
+    <ul>
+      <li>The highest number of hits;</li>
+      <li>The fewest number of shots fired.</li>
+    </ul>
+    <p>Where a Par Time is applied to the COF:</p>
+    <ul>
+      <li>All competitors who complete the COF within Par Time will rank above competitors who exceed Par Time.</li>
+      <li>Shots fired or hits achieved after Par Time expiration do not count.</li>
+    </ul>
+    <p>In the event that two or more competitors achieve the same number of hits using the same number of shots and remain within Par Time, ranking will be determined by the fastest completion time. If competitors remain tied, they will share placing.</p>
+    <h4>4.3.4 Par Time Application in Long-Range Division</h4>
+    <p>Par Time in the Long-Range Division is used to prevent excessive time expenditure and to preserve match flow.</p>
+    <p>When Par Time is applied:</p>
+    <ul>
+      <li>Competitors may continue firing until Par Time expires.</li>
+      <li>Any shots fired after Par Time expiration are not counted.</li>
+      <li>Any targets not successfully engaged before Par Time expiration are scored as misses.</li>
+    </ul>
+    <p>The Match Director must clearly brief the Par Time and its application prior to the commencement of the COF.</p>
+    <h4>4.3.5 Ammunition and Equipment Accountability</h4>
+    <p>The total number of shots fired by each competitor during the COF will be recorded.</p>
+    <p>Competitors are responsible for:</p>
+    <ul>
+      <li>Managing ammunition efficiently;</li>
+      <li>Applying correct ballistic solutions;</li>
+      <li>Ensuring their equipment configuration is suitable for the distances presented.</li>
+    </ul>
+    <p>Malfunctions or ballistic miscalculations do not constitute grounds for additional attempts or reshoots, except where safety or range equipment failure is involved, as determined by the Match Director.</p>
+    <h4>4.3.6 Match Director Discretion</h4>
+    <p>The Match Director retains final authority regarding:</p>
+    <ul>
+      <li>Stage design, stage equipment, and engagement distances;</li>
+      <li>Application of Par Time;</li>
+      <li>Tie-breaking procedures where required by match-specific conditions;</li>
+      <li>Any safety-related decisions during the COF.</li>
+    </ul>
+    <p>All Match Director decisions made in the interests of safety and match integrity are final.</p>
+  </article>
+
+  <article id="s4-4">
+    <h3>4.4 Penalties <span class="pg">p. 55</span></h3>
+    <p>Penalties in Spectre Tactical Shooting exist to discourage unsafe, unsporting, or procedurally incorrect behaviour while preserving the realistic and adaptive nature of the discipline. Penalties are not intended to micromanage competitor behaviour or to replace tactical judgment with rigid rule enforcement.</p>
+    <p>Unless otherwise specified by the Match Director, penalties are applied uniformly across all Sporting Divisions where relevant.</p>
+    <p>All penalties are applied with the presumption of good faith. In all cases, competitors will be given the benefit of any reasonable doubt.</p>
+    <h4>4.4.1 Classification of Penalties</h4>
+    <p>Penalties in Spectre Tactical Shooting consist of procedural penalties.</p>
+    <p>Unsafe firearm handling that rises to the level of immediate danger is addressed under Section 4.6 – Disqualification.</p>
+    <h4>4.4.2 Procedural Penalties</h4>
+    <p>Procedural penalties are applied when a competitor fails to comply with clearly defined Course of Fire (COF) requirements or instructions, provided the failure does not constitute a safety violation.</p>
+    <p>Procedural penalties may include, but are not limited to:</p>
+    <ul>
+      <li>Engaging a target out of the prescribed sequence where a sequence is explicitly mandated;</li>
+      <li>Engaging a target from an incorrect position where positions are explicitly defined;</li>
+      <li>Firing more rounds than permitted at a limited target;</li>
+      <li>Failing to engage targets on the move where the COF brief requires shooting on the move;</li>
+      <li>Failure to use cover where the COF brief requires it;</li>
+      <li>Engaging a target that was designated as non-engageable for the COF.</li>
+    </ul>
+    <p>Unless otherwise specified by the Match Director, each procedural error incurs:</p>
+    <ul>
+      <li>+3 seconds under the Negative Scoring Model; or</li>
+      <li>−3 points under the Positive Scoring Model.</li>
+    </ul>
+    <p>Procedural penalties are applied per occurrence, not per shot, unless explicitly briefed otherwise. Extra shots fired at a target in a limited COF are penalised per extra shot.</p>
+    <p>Where a failure results in unengaged targets, those targets are scored as two (2) misses each, with no additional procedural penalties.</p>
+    <h4>4.4.3 No-Shoot and Hostage Targets</h4>
+    <p>Engaging a designated no-shoot or hostage target constitutes a penalty per hit.</p>
+    <p>Each hit on a no-shoot or hostage target incurs:</p>
+    <ul>
+      <li>+7 seconds per hit under the Negative Scoring Model; or</li>
+      <li>−7 points per hit under the Positive Scoring Model.</li>
+    </ul>
+    <p>For shotguns, each single pellet striking a no-shoot or hostage target is penalised as one hit, with no maximum (Section 4.2.2.3).</p>
+    <p>Hits on no-shoot targets do not negate hits on valid targets and are scored independently.</p>
+    <h4>4.4.4 Penalty Application and Briefing Requirements</h4>
+    <p>The Match Director is responsible for briefing competitors prior to the commencement of each COF regarding:</p>
+    <ul>
+      <li>Which penalties are applicable;</li>
+      <li>Whether penalties are applied per shot or per occurrence;</li>
+      <li>Any Division- or COF-specific penalty modifications.</li>
+    </ul>
+    <p>Penalties not clearly briefed may not be applied retroactively.</p>
+    <h4>4.4.5 Philosophy of Penalties</h4>
+    <p>Spectre Tactical Shooting intentionally limits the scope and complexity of penalties. The discipline prioritises realistic problem-solving, adaptability, and safe firearm handling over strict procedural optimisation.</p>
+    <p>Where competitor intent is ambiguous, penalties should err on the side of restraint. Where behaviour undermines safety or the integrity of the match, decisive action is appropriate.</p>
+    <figure class="fig" id="fig-4-4">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Item</th><th>Negative model</th><th>Positive model</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td>Hit Zone (HZ) hit</td><td>+0 s</td><td>+7 pts</td><td>4.2.2</td></tr>
+            <tr><td>PZ I hit (C / −1)</td><td>+1 s</td><td>+3 pts</td><td>4.2.2</td></tr>
+            <tr><td>PZ II hit (D / −3)</td><td>+3 s</td><td>+1 pt</td><td>4.2.2</td></tr>
+            <tr><td>Miss (incl. designated hit outside area)</td><td>+7 s</td><td>−7 pts</td><td>4.2.2</td></tr>
+            <tr><td>Target not engaged</td><td>2 misses (+14 s)</td><td>2 misses (−14 pts)</td><td>4.2.4</td></tr>
+            <tr><td>Falling steel down</td><td>+0 s</td><td>+7 pts</td><td>4.2.2.1</td></tr>
+            <tr><td>Falling steel engaged, left standing</td><td>+7 s</td><td>−7 pts</td><td>4.2.2.1</td></tr>
+            <tr><td>Falling steel not engaged</td><td>+14 s</td><td>−14 pts</td><td>4.2.2.1</td></tr>
+            <tr><td>Hanging steel HZ / PZ hit</td><td>+0 s / +1 s</td><td>+7 / +3 pts</td><td>4.2.2.2</td></tr>
+            <tr><td>Slug hit (one per slug target)</td><td>zone value once</td><td>zone points ×2</td><td>4.2.2.3</td></tr>
+            <tr><td>No-shoot / hostage hit</td><td>+7 s per hit</td><td>−7 pts per hit</td><td>4.4.3</td></tr>
+            <tr><td>Shotgun pellet on no-shoot / hostage</td><td>+7 s per pellet</td><td>−7 pts per pellet</td><td>4.2.2.3</td></tr>
+            <tr><td>Procedural (incl. each extra shot, limited COF)</td><td>+3 s</td><td>−3 pts</td><td>4.4.2</td></tr>
+            <tr><td>Cover: none / imperfect / good</td><td>−0 / −1 / −2 s</td><td>+0 / +3 / +6 pts</td><td>4.2.3</td></tr>
+            <tr><td>Did Not Finish (DNF)</td><td colspan="2">No COF score; not ranked overall / combined</td><td>4.2.5</td></tr>
+            <tr><td>Disqualification (e.g. unsafe handling)</td><td colspan="2">Disqualified from the match; not ranked</td><td>4.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Figure 4.4 – Penalty quick reference. Per occurrence unless stated. Cover bonus applies only where the COF brief states it.</figcaption>
+    </figure>
+  </article>
+
+  <article id="s4-5">
+    <h3>4.5 Competitor Equipment Failure <span class="pg">p. 57</span></h3>
+    <ul>
+      <li>Competitors are required to use the same firearm and sighting system for all Courses of Fire during a single match. In a match that includes more than one firearm type, this requirement applies separately to each firearm type.</li>
+      <li>Where a competitor’s firearm or sighting system becomes unserviceable or unsafe during a match, the competitor may, at the discretion of the Match Director (MD), continue competing using a substitute firearm in accordance with the provisions of this section.</li>
+      <li>Equipment failure provisions exist to preserve fair competition while allowing reasonable continuation of participation where possible.</li>
+    </ul>
+    <h4>4.5.1 Definition of Equipment Failure</h4>
+    <p>A firearm or sighting system is considered unserviceable when it suffers a failure that:</p>
+    <ul>
+      <li>Cannot be safely or reasonably rectified on the range; and</li>
+      <li>Renders the firearm inoperable, unreliable, or unsafe to continue using.</li>
+    </ul>
+    <p>Normal stoppages, user-induced malfunctions, or failures that can be promptly rectified do not constitute equipment failure.</p>
+    <p>The Match Director retains final authority in determining whether an equipment failure qualifies under this section.</p>
+    <h4>4.5.2 Substitute Firearm – Same Class</h4>
+    <p>Where available, a competitor may substitute their original firearm with a substitute firearm that:</p>
+    <ul>
+      <li>Complies fully with the same Firearm Class as the original firearm;</li>
+      <li>Uses the same type of action and calibre;</li>
+      <li>Is fitted with the same type of sighting system (iron or optical);</li>
+      <li>Does not confer a competitive advantage over the original firearm.</li>
+    </ul>
+    <p>A substitute firearm meeting these criteria allows the competitor to continue competing in the same Firearm Class without penalty.</p>
+    <h4>4.5.3 Substitute Firearm – Downgraded Capability</h4>
+    <p>Where a compliant same-class substitute firearm is not available, a competitor may, at the discretion of the Match Director, continue competing using a substitute firearm that represents a downgraded capability, provided that:</p>
+    <ul>
+      <li>The substitute firearm complies fully with all safety requirements;</li>
+      <li>The substitute firearm does not confer any competitive advantage relative to the original firearm;</li>
+      <li>The substitute firearm uses the same calibre category (e.g. Minor, Intermediate, Full Power);</li>
+      <li>The downgrade represents a clear and material reduction in capability, configuration, or efficiency.</li>
+    </ul>
+    <p>Examples of acceptable downgraded capability include, but are not limited to:</p>
+    <ul>
+      <li>Optical sight replaced with iron sights;</li>
+      <li>Enhanced configuration replaced with a Standard configuration;</li>
+      <li>Service-sized firearm replaced with a compact or subcompact firearm of the same type;</li>
+    </ul>
+    <p>Use of a downgraded-capability substitute firearm does not change the competitor’s Firearm Class.</p>
+    <p>The competitor remains scored, ranked, and recorded in their original Firearm Class for the remainder of the match.</p>
+    <p>The downgrade is treated as a competitive disadvantage voluntarily accepted due to equipment failure.</p>
+    <h4>4.5.4 Scoring and Classification After Downgrade</h4>
+    <p>Where a competitor continues using a downgraded-capability substitute firearm:</p>
+    <ul>
+      <li>All scores remain attributed to the competitor’s original Firearm Class;</li>
+      <li>No reclassification, re-scoring, or retroactive adjustment is permitted;</li>
+      <li>No reshoots or stage resets are granted as a result of the downgrade.</li>
+    </ul>
+    <p>The competitor accepts the practical performance consequences of the downgrade.</p>
+    <h4>4.5.5 No Suitable Substitute Available</h4>
+    <p>If a competitor is unable to provide either:</p>
+    <ul>
+      <li>A compliant same-class substitute firearm; or</li>
+      <li>A compliant downgraded-capability substitute firearm as defined above,</li>
+    </ul>
+    <p>the competitor may not continue competing in that Firearm Class for the remainder of the match and may not switch to a different Firearm Class.</p>
+    <p>The competitor will not obtain scores for any remaining Courses of Fire in that Firearm Class.</p>
+    <h4>4.5.6 Match Director Authority</h4>
+    <p>The Match Director retains sole and final authority regarding:</p>
+    <ul>
+      <li>Determination of qualifying equipment failure;</li>
+      <li>Approval of substitute firearms;</li>
+      <li>Determination of whether a proposed substitute constitutes a downgrade;</li>
+      <li>Determination of whether a substitute firearm confers a competitive advantage.</li>
+    </ul>
+    <p>All Match Director decisions under this section are final.</p>
+  </article>
+
+  <article id="s4-6">
+    <h3>4.6 Disqualification <span class="pg">p. 59</span></h3>
+    <p>Safety is the overriding priority in Spectre Tactical Shooting. Unsafe firearm handling is not penalised – it results in immediate disqualification.</p>
+    <p>Disqualification exists to protect competitors, officials, spectators, and the integrity of the discipline. It is not punitive in nature and is applied decisively where safety is compromised.</p>
+    <h4>4.6.1 Authority to Disqualify</h4>
+    <p>Any Range Officer (RO) may immediately stop a competitor and declare a safety violation.</p>
+    <p>The Match Director (MD) will confirm the disqualification and ensure that the competitor is removed from further participation in the match.</p>
+    <p>Where an immediate safety risk exists, the RO’s decision is final for the purpose of stopping the competitor. Administrative confirmation follows thereafter.</p>
+    <h4>4.6.2 Grounds for Disqualification</h4>
+    <p>A competitor will be disqualified from the match for any of the following actions. This list is non-exhaustive.</p>
+    <p><b>Unsafe Firearm Handling</b></p>
+    <ul>
+      <li>Endangering any person, including oneself;</li>
+      <li>Allowing the muzzle of a firearm – loaded or unloaded – to sweep or cover any part of another person;</li>
+      <li>Sweeping oneself with the muzzle of a firearm, except as permitted below;</li>
+      <li>Discharging a firearm in any direction other than an approved target or the backstop;</li>
+      <li>Negligent discharge.</li>
+      <li>Handling firearms outside designated safe areas or without RO supervision.</li>
+    </ul>
+    <p><b>Sweeping Exception:</b> Certain body types combined with certain holster designs may make it impractical to holster or draw a firearm without briefly sweeping a portion of the shooter’s own lower extremities. Sweeping of the shooter’s own body below the belt during the draw or holstering does not constitute grounds for disqualification, provided that the competitor’s trigger finger is clearly outside the trigger guard.</p>
+    <p><b>Loss of Control of a Firearm</b></p>
+    <ul>
+      <li>Dropping a loaded firearm;</li>
+      <li>Dropping an unloaded firearm during a Course of Fire;</li>
+      <li>Losing positive control of a firearm at any point during a Course of Fire.</li>
+    </ul>
+    <p><b>Trigger Discipline Violations</b></p>
+    <ul>
+      <li>Placing a finger inside the trigger guard while reloading or clearing malfunctions;</li>
+      <li>Placing a finger inside the trigger guard while moving or transitioning between targets where firing is not immediately intended.</li>
+    </ul>
+    <p><b>Wilful Disregard for Safety Instructions</b></p>
+    <ul>
+      <li>Ignoring or deliberately disobeying RO or MD safety commands;</li>
+      <li>Continuing a Course of Fire after being instructed to stop.</li>
+    </ul>
+    <h4>4.6.3 Effect of Disqualification</h4>
+    <p>A competitor who is disqualified:</p>
+    <ul>
+      <li>Must immediately cease participation in the match;</li>
+      <li>May not continue shooting in any Firearm Class or Division for the remainder of the match;</li>
+      <li>Will retain any scores recorded prior to the disqualification only where required for administrative record-keeping, but will not be ranked.</li>
+    </ul>
+    <p>Disqualification applies to the entire match, not merely a single Course of Fire.</p>
+    <h4>4.6.4 No Appeals During the Match</h4>
+    <p>Disqualification decisions are final for the duration of the match.</p>
+    <p>Any discussion regarding the circumstances of a disqualification may take place after the conclusion of the match and must be conducted respectfully through the Match Director.</p>
+    <h4>4.6.5 Philosophy of Disqualification</h4>
+    <p>Competitors are expected to demonstrate safe firearm handling at all times.</p>
+    <p>Safety violations are not mistakes to be corrected through scoring – they are conditions under which shooting must stop.</p>
+    <p>Every competitor shares responsibility for maintaining a safe environment. Where safety is compromised, participation ends.</p>
+    <figure class="fig" id="fig-4-5">
+      <p><b>COF stopped: RO decision flow</b> — Sections 4.2.5 (DNF), 4.5 (Equipment Failure) and 4.6 (Disqualification).</p>
+      <ol>
+        <li>Competitor stops before completing the COF.</li>
+        <li>Unsafe firearm handling or other DQ ground? Yes → Disqualified (§4.6). Not ranked in the match.</li>
+        <li>Par Time expired? Yes → Score as completed; unengaged targets = 2 misses (§4.2.4).</li>
+        <li>Equipment failure as defined in §4.5 (not a normal stoppage)? No → DNF for that COF (§4.2.5). Not ranked overall / combined.</li>
+        <li>Yes → MD decides substitute option (§4.5): same-class substitute (continue in same class, no penalty); downgraded-capability substitute (continue, scored in original class); or no suitable substitute (no further scores in that Firearm Class).</li>
+      </ol>
+      <p>A COF in progress when the failure occurs and that is not completed is recorded as DNF (§4.2.5). The Match Director has final authority on qualifying equipment failure.</p>
+      <figcaption>Figure 4.5 – COF stopped: DNF, equipment failure or disqualification</figcaption>
+    </figure>
+  </article>
+
+  <article id="s4-7">
+    <h3>4.7 Match Results and Ranking <span class="pg">p. 61</span></h3>
+    <h4>4.7.1 Overall Result</h4>
+    <p>All COFs in a ranked match use the same scoring model. A competitor’s match total is the sum of their scores for every COF in the match. Under the Negative Scoring Model the lowest total ranks first; under the Positive Scoring Model the highest total ranks first.</p>
+    <h4>4.7.2 Handgun Ranking</h4>
+    <p>Where a match includes COFs for more than one firearm type, a separate Handgun ranking is also published, using the sum of the handgun-only COF scores, ranked in the same order as the overall result.</p>
+    <h4>4.7.3 Class Rankings</h4>
+    <p>In addition to the Overall and Handgun rankings, per-class rankings are published only for classes with three (3) or more ranked competitors.</p>
+    <h4>4.7.4 Ties</h4>
+    <p>Where two or more competitors have the same total, the competitor with the most Hit Zone hits across the COFs counted ranks higher. If still tied, they share the rank.</p>
+    <h4>4.7.5 Did Not Finish</h4>
+    <p>Competitors recorded as DNF on any COF counted (Section 4.2.5) are not ranked in that result.</p>
+    <figure class="fig" id="fig-4-6">
+      <p><b>Match ranking: worked example</b> — Illustrative figures only (§4.7). One scoring model per match: here negative (seconds), lowest total first.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Competitor</th><th>Class</th><th>COF 1 handgun</th><th>COF 2 shotgun</th><th>COF 3 handgun</th><th>Match total</th><th>Handgun total</th><th>HZ hits</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Service</td><td>32,4</td><td>41,0</td><td>28,6</td><td>102,0</td><td>61,0</td><td>20</td></tr>
+            <tr><td>B</td><td>Service</td><td>30,1</td><td>44,6</td><td>27,3</td><td>102,0</td><td>57,4</td><td>18</td></tr>
+            <tr><td>C</td><td>Compact</td><td>35,0</td><td>38,2</td><td>31,3</td><td>104,5</td><td>66,3</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Class rankings (§4.7.3): Service 2, Compact 1 competitor(s); under 3 each, so none published.</p>
+      <p><b>Overall (§4.7.1, §4.7.4):</b> 1 A 102,0 (20 HZ hits); 2 B 102,0 (18 HZ hits); 3 C 104,5. A and B tie on 102,0; A has more Hit Zone hits across the COFs counted, so ranks higher.</p>
+      <p><b>Handgun ranking (§4.7.2):</b> 1 B 57,4; 2 A 61,0; 3 C 66,3. COF 1 + COF 3 only. A competitor recorded DNF on a counted COF is not ranked.</p>
+      <figcaption>Figure 4.6 – Match ranking worked example (illustrative figures)</figcaption>
+    </figure>
+  </article>
+
+  <article id="s4-8">
+    <h3>4.8 Season Standings <span class="pg">p. 62</span></h3>
+    <p>Season standings are compiled from the overall results of the club shoots held in a season.</p>
+    <h4>4.8.1 Points per Shoot</h4>
+    <p>Each competitor earns points out of 100 at each shoot, calculated from the overall match result, with all competitors in one pool:</p>
+    <ul>
+      <li>Negative Scoring Model: winner’s total ÷ competitor’s total × 100;</li>
+      <li>Positive Scoring Model: competitor’s total ÷ winner’s total × 100.</li>
+    </ul>
+    <p>Points are rounded to two (2) decimal places. A competitor recorded as DNF (Section 4.2.5) or disqualified (Section 4.6) scores 0 points for that shoot, but the shoot counts as attended. A competitor who does not attend a shoot earns no points, and the shoot is not counted as attended.</p>
+    <h4>4.8.2 Season Total</h4>
+    <p>A competitor’s season total is the sum of their points from all shoots in the season. No results are dropped and there is no minimum attendance.</p>
+    <h4>4.8.3 Season Table</h4>
+    <p>One Overall season table is published, covering all competitors.</p>
+    <h4>4.8.4 Ties</h4>
+    <p>Where season totals are equal, the competitor who attended more shoots ranks higher. If still tied, the competitor with the better best single-shoot result ranks higher. If still tied, the competitors share the place.</p>
+  </article>
+</section>
+
+    <section id="ch5">
+  <h2>Chapter 5 – Safety (Operational Rules) <span class="pg">p. 64</span></h2>
+  <article id="s5-1">
+    <h3>5.1 Scope and Authority <span class="pg">p. 64</span></h3>
+    <p>This chapter gives operational effect to the safety doctrine set out earlier in this rulebook, applicable to all Spectre Tactical Shooting activities. These rules govern firearm handling, movement, equipment condition, and conduct on the firing line and within Courses of Fire (COFs).</p>
+    <p>All safety rules are subordinate to host-range standing orders and the instructions of appointed Range Officers (ROs). Where a conflict exists, host-range rules and RO instructions take precedence.</p>
+    <p>The Match Director (MD) and ROs retain absolute authority to enforce safety, halt a COF, modify a stage, or disqualify a competitor where unsafe conditions exist or may reasonably arise.</p>
+    <p>Safety-related decisions are final and are not subject to appeal during a match.</p>
+  </article>
+  <article id="s5-2">
+    <h3>5.2 Fundamental Safety Rules <span class="pg">p. 64</span></h3>
+    <p>The following fundamental safety rules apply at all times, irrespective of firearm type, Division, or stage design:</p>
+    <ol>
+      <li>Firearms must always be treated as loaded.</li>
+      <li>Muzzles must remain pointed in a safe direction at all times.</li>
+      <li>Fingers must remain clearly outside the trigger guard until sights are on target and the competitor has committed to firing.</li>
+      <li>Competitors must positively identify targets before engaging them.</li>
+    </ol>
+    <p>Any violation of these rules that creates immediate danger will result in disqualification.</p>
+  </article>
+  <article id="s5-3">
+    <h3>5.3 Range Commands and Compliance <span class="pg">p. 64</span></h3>
+    <p>Competitors must comply immediately and without question with all RO commands, including but not limited to:</p>
+    <ul>
+      <li>“Stop”.</li>
+      <li>“Cease Fire”.</li>
+      <li>“Unload and Show Clear”.</li>
+      <li>“If Clear, Hammer Down / Flag”.</li>
+    </ul>
+    <p>Failure to comply promptly with an RO command constitutes unsafe conduct.</p>
+    <p>ROs may issue corrective verbal instructions during a COF to prevent unsafe actions. Such instructions do not constitute coaching and do not incur penalties.</p>
+  </article>
+  <article id="s5-4">
+    <h3>5.4 Safe Firearm Condition and Handling <span class="pg">p. 64</span></h3>
+    <h4>5.4.1 General</h4>
+    <p>Firearms must be in a safe condition appropriate to the stage design and RO instructions at all times.</p>
+    <p>Chambered or unchambered carry conditions are permitted only where explicitly allowed by the Firearm Class rules and approved by the MD.</p>
+    <p><b>Long-Gun Start Conditions</b></p>
+    <p>The COF brief specifies one of the following start conditions for long guns:</p>
+    <ul>
+      <li>Condition 1: magazine or tube loaded, round chambered, safety on;</li>
+      <li>Condition 3: magazine or tube loaded, chamber empty, action closed, safety on; or</li>
+      <li>Empty / staged: firearm unloaded, action open, ammunition staged as specified in the brief.</li>
+    </ul>
+    <p>Where the COF brief does not specify a start condition, Condition 3 applies.</p>
+    <figure class="fig" id="fig-5-1">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Condition 1</th><th>Condition 3 (default)</th><th>Empty / staged</th></tr></thead>
+          <tbody>
+            <tr><td>Magazine / tube loaded<br>Round chambered<br>Safety on</td><td>Magazine / tube loaded<br>Chamber empty<br>Action closed, safety on</td><td>Unloaded<br>Action open<br>Ammunition staged per brief</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Figure 5.1 – Long-gun start conditions. Specified in the COF brief (§5.4.1). If the brief is silent, Condition 3 applies. Gold = loaded (magazine / chamber). Dashed = action open.</figcaption>
+    </figure>
+    <article id="s5-4-2">
+      <h4>5.4.2 Safe Angles and Muzzle Discipline <span class="pg">p. 65</span></h4>
+      <p>The safe angle is the 180-degree plane: an imaginary vertical plane passing through the competitor, perpendicular to the downrange direction. The muzzle must never point uprange of this plane. The Match Director or host range may set a narrower safe angle for a COF, which is stated in the COF brief.</p>
+      <p>Breaking the safe angle with a loaded or unloaded firearm results in disqualification in accordance with Section 4.6.</p>
+      <p>Sweeping any person with the muzzle of a firearm, whether loaded or unloaded, constitutes a serious safety violation.</p>
+      <figure class="fig" id="fig-5-2"><svg viewBox="0 0 720 340" role="img" aria-label="Figure 5.2 safe angles and muzzle discipline">
+<rect width="720" height="340" rx="12" fill="#0c1424"/>
+<text x="360" y="28" text-anchor="middle" fill="#d6a92a" font-size="18" font-family="Barlow Condensed, sans-serif" font-weight="700">SAFE ANGLES AND MUZZLE DISCIPLINE</text>
+<text x="360" y="48" text-anchor="middle" fill="#b7c0d0" font-size="12">Plan view. The 180-degree plane (§5.4.2). The MD may set a narrower angle for a COF.</text>
+<circle cx="230" cy="190" r="110" fill="#1a2740"/>
+<path d="M120 190 A110 110 0 0 1 340 190 Z" fill="#3a4a28"/>
+<path d="M120 190 A110 110 0 0 0 340 190 Z" fill="#3a2428"/>
+<line x1="110" y1="190" x2="350" y2="190" stroke="#d6a92a" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="230" cy="190" r="10" fill="#14284b" stroke="#f0d48a"/>
+<text x="230" y="120" text-anchor="middle" fill="#f0d48a" font-size="12">SAFE: muzzle downrange of the 180-degree plane</text>
+<text x="230" y="270" text-anchor="middle" fill="#ff7b72" font-size="12">UNSAFE: muzzle pointing uprange of the plane = DQ</text>
+<text x="230" y="318" text-anchor="middle" fill="#b7c0d0" font-size="11">↓ Uprange · Targets / backstop ↑</text>
+<text x="400" y="90" fill="#eef2f8" font-size="13">1  Never point the muzzle uprange of the 180-degree plane, or outside any narrower angle set by the MD. Loaded or unloaded. Breaking the safe angle = DQ.</text>
+<text x="400" y="150" fill="#eef2f8" font-size="13">2  Never sweep any person with the muzzle.</text>
+<text x="400" y="190" fill="#eef2f8" font-size="13">3  Finger outside the trigger guard while moving unless engaging a target.</text>
+<text x="400" y="240" fill="#eef2f8" font-size="13">4  During transitions, follow the briefed method; dumped long guns must be safe (§5.6).</text>
+</svg><figcaption>Figure 5.2 – Safe angles and muzzle discipline</figcaption></figure>
+    </article>
+  </article>
+  <article id="s5-5">
+    <h3>5.5 Movement and Positioning <span class="pg">p. 66</span></h3>
+    <p>Competitors must move in a manner that preserves muzzle discipline and trigger safety at all times.</p>
+    <p>Movement with a finger inside the trigger guard is prohibited unless actively engaging a target.</p>
+    <p>Running with a firearm in an unsafe orientation, stumbling while failing to maintain control, or unsafe entry or exit from shooting positions may constitute grounds for disqualification.</p>
+  </article>
+  <article id="s5-6">
+    <h3>5.6 Firearm Transitions <span class="pg">p. 66</span></h3>
+    <p>Firearm transitions are permitted only on stages explicitly designed and briefed for such transitions.</p>
+    <p>The following constitute unsafe firearm handling during a transition and result in disqualification in accordance with Section 4.6:</p>
+    <ul>
+      <li>The muzzle breaks the safe angle;</li>
+      <li>A long gun is dumped with a round chambered or with the safety off;</li>
+      <li>A firearm is dropped.</li>
+    </ul>
+    <p>Unsafe handling during a transition will result in immediate disqualification.</p>
+  </article>
+  <article id="s5-7">
+    <h3>5.7 Equipment Safety Requirements <span class="pg">p. 67</span></h3>
+    <h4>5.7.1 General</h4>
+    <p>All firearms, holsters, slings, and ancillary equipment must be in safe working condition.</p>
+    <p>Equipment that is damaged, defective, insecure, or otherwise unsafe may be withdrawn from use by the MD at any time.</p>
+    <h4>5.7.2 Holsters</h4>
+    <p>Holsters must:</p>
+    <ul>
+      <li>Be of rigid or semi-rigid construction that maintains its shape;</li>
+      <li>Be securely attached to the participant’s body by means of a suitable gun belt;</li>
+      <li>Be positioned in a manner that permits a safe drawstroke without muzzling or flagging the participant or any other person;</li>
+      <li>Securely retain the firearm during movement;</li>
+      <li>Completely cover the trigger guard;</li>
+      <li>Allow safe, unobstructed draw and re-holstering.</li>
+    </ul>
+    <p>Competition speed rigs with no real-world application are prohibited.</p>
+    <h4>5.7.3 Slings</h4>
+    <p>Slings must:</p>
+    <ul>
+      <li>Be securely affixed using appropriate hardware;</li>
+      <li>Allow safe control of the firearm during movement and transitions;</li>
+      <li>Not interfere with safe firearm operation.</li>
+    </ul>
+    <p>The MD retains final authority regarding sling suitability.</p>
+  </article>
+  <article id="s5-8">
+    <h3>5.8 Ammunition Safety <span class="pg">p. 67</span></h3>
+    <p>The following ammunition types are prohibited:</p>
+    <ul>
+      <li>Tracer;</li>
+      <li>Incendiary;</li>
+      <li>Explosive;</li>
+      <li>Armour-piercing or hardened-core projectiles;</li>
+      <li>Any ammunition deemed unsafe by the MD or host range.</li>
+    </ul>
+    <p>Ammunition must be appropriate to the firearm, target type, and engagement distance.</p>
+  </article>
+  <article id="s5-9">
+    <h3>5.9 Attire and Personal Equipment <span class="pg">p. 67</span></h3>
+    <p>Competitors must wear attire suitable for safe movement and firearm handling.</p>
+    <p>Garments or equipment that create tripping hazards, interfere with holsters or slings, or impede safe firearm manipulation are prohibited.</p>
+    <p>Load-bearing equipment is permitted provided it does not compromise safety.</p>
+  </article>
+  <article id="s5-10">
+    <h3>5.10 Unsafe Conduct and Disqualification <span class="pg">p. 68</span></h3>
+    <p>Unsafe conduct includes, but is not limited to:</p>
+    <ul>
+      <li>Negligent discharge;</li>
+      <li>Loss of control of a firearm;</li>
+      <li>Sweeping any person;</li>
+      <li>Failure to comply with RO commands;</li>
+      <li>Unsafe transitions;</li>
+      <li>Gross disregard for safety rules.</li>
+    </ul>
+    <p>Any unsafe act that creates immediate risk will result in immediate disqualification.</p>
+    <p>Disqualification for safety reasons is final and not subject to appeal during the match.</p>
+  </article>
+</section>
+
+<section id="ch6">
+  <h2>Chapter 6 – Conduct and Participation <span class="pg">p. 69</span></h2>
+  <article id="s6-1">
+    <h3>6.1 Scope <span class="pg">p. 69</span></h3>
+    <p>This chapter governs participant conduct in relation to Spectre Tactical Shooting activities. It applies to behaviour before, during, and after matches, whether on the firing line, within Courses of Fire, or elsewhere on host-range premises.</p>
+    <p>This chapter does not regulate immediate firearm safety matters, which are governed exclusively by Chapter 5.</p>
+  </article>
+  <article id="s6-2">
+    <h3>6.2 General Standard of Conduct <span class="pg">p. 69</span></h3>
+    <p>Participants are expected to conduct themselves in a manner that reflects professionalism, responsibility, and respect for:</p>
+    <ul>
+      <li>Range Officers and Match Officials;</li>
+      <li>Other participants and spectators;</li>
+      <li>Host ranges and their staff;</li>
+      <li>The reputation and continued viability of Spectre Tactical Shooting.</li>
+    </ul>
+    <p>Participation in Spectre Tactical Shooting is a privilege, not a right.</p>
+  </article>
+  <article id="s6-3">
+    <h3>6.3 Compliance with Officials and Procedures <span class="pg">p. 69</span></h3>
+    <p>Participants must comply promptly and respectfully with all lawful instructions issued by Range Officers, the Match Director, or event organisers.</p>
+    <p>Disputes, questions, or requests for clarification must be raised in a calm and orderly manner, and only at appropriate times as directed by match officials.</p>
+    <p>Argumentative, disruptive, or abusive behaviour towards officials or other participants is prohibited.</p>
+  </article>
+  <article id="s6-4">
+    <h3>6.4 Sportsmanship and Integrity <span class="pg">p. 69</span></h3>
+    <p>Participants must compete honestly and in good faith.</p>
+    <p>The following conduct is prohibited:</p>
+    <ul>
+      <li>Deliberate misrepresentation of equipment, firearm condition, or compliance;</li>
+      <li>Attempts to gain advantage through deception, intimidation, or interference;</li>
+      <li>Unsportsmanlike conduct that undermines fair competition;</li>
+      <li>Knowingly exploiting loopholes in a manner contrary to the spirit of the discipline.</li>
+    </ul>
+  </article>
+  <article id="s6-5">
+    <h3>6.5 Conduct Bringing the Discipline into Disrepute <span class="pg">p. 69</span></h3>
+    <p>Conduct that brings Spectre Tactical Shooting, the host range, or associated organisations into disrepute is prohibited.</p>
+    <p>Such conduct may include, but is not limited to:</p>
+    <ul>
+      <li>Aggressive, threatening, or abusive behaviour;</li>
+      <li>Reckless or irresponsible conduct outside of active Courses of Fire;</li>
+      <li>Disregard for host-range rules or property;</li>
+      <li>Behaviour that jeopardises relationships with host ranges, sponsors, or partner organisations.</li>
+    </ul>
+  </article>
+  <article id="s6-6">
+    <h3>6.6 Alcohol, Drugs, and Impairment <span class="pg">p. 70</span></h3>
+    <p>No participant may take part in Spectre Tactical Shooting activities while under the influence of alcohol, narcotics, or any substance that may impair judgment, coordination, or safe conduct.</p>
+    <p>Event organisers and host ranges retain the right to deny participation or remove any person reasonably suspected of impairment.</p>
+  </article>
+  <article id="s6-7">
+    <h3>6.7 Spectators and Observers <span class="pg">p. 70</span></h3>
+    <p>All spectators and observers present at a Spectre Tactical Shooting event must:</p>
+    <ul>
+      <li>Remain behind the marked spectator line and obey all instructions from Range Officers;</li>
+      <li>Not handle any firearm, or coach any competitor, during a Course of Fire;</li>
+      <li>Not interfere with competitors or match officials;</li>
+      <li>Wear eye and ear protection while on the range.</li>
+    </ul>
+    <p>The Match Director may remove from the range any spectator or observer who fails to comply with these requirements.</p>
+  </article>
+  <article id="s6-8">
+    <h3>6.8 Enforcement and Sanctions <span class="pg">p. 70</span></h3>
+    <p>Where conduct in breach of this chapter occurs during a match, the Match Director may, at their discretion:</p>
+    <ul>
+      <li>Issue a warning;</li>
+      <li>Require the participant to cease participation for the remainder of the match;</li>
+      <li>Remove the participant from the range.</li>
+    </ul>
+    <p>Where conduct occurs outside of an active match context, Spectre Tactical Shooting organisers retain discretion to restrict or deny future participation.</p>
+    <p>Actions taken under this chapter are discretionary and are not subject to formal appeal processes within the context of a match.</p>
+  </article>
+</section>
+
+<section id="appa">
+  <h2>Appendix A – List of Intermediate Calibre Cartridges <span class="pg">p. 71</span></h2>
+  <p>This appendix is the closed list of cartridges classified as Intermediate calibre for the purposes of Section 2.2. Any centrefire rifle cartridge not listed is Full Power unless the Match Director approves it as Intermediate before the match; cartridges so approved are added to this appendix in the next revision.</p>
+  <article id="a1">
+    <h3>A1 – Service cartridges <span class="pg">p. 71</span></h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th>Service cartridge</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>.30 Carbine cartridge.</td></tr>
+          <tr><td>2</td><td>.300 BLK cartridge.</td></tr>
+          <tr><td>3</td><td>5.45×39mm cartridge.</td></tr>
+          <tr><td>4</td><td>5.56×45mm NATO (or .223 Remington) cartridge.</td></tr>
+          <tr><td>5</td><td>5.8×42mm cartridge.</td></tr>
+          <tr><td>6</td><td>6.5×48mm Creedmoor cartridge.</td></tr>
+          <tr><td>7</td><td>7.62×39mm cartridge.</td></tr>
+          <tr><td>8</td><td>7.62×45mm cartridge.</td></tr>
+          <tr><td>9</td><td>7.92×33mm Kurz cartridge.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article id="a2">
+    <h3>A2 – Prototype cartridges <span class="pg">p. 71</span></h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th>Prototype cartridge</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>4.85×49mm cartridge.</td></tr>
+          <tr><td>2</td><td>6×45mm SAW cartridge.</td></tr>
+          <tr><td>3</td><td>6.5 Grendel cartridge.</td></tr>
+          <tr><td>4</td><td>.280 British cartridge.</td></tr>
+          <tr><td>5</td><td>6.8mm Remington SPC cartridge.</td></tr>
+          <tr><td>6</td><td>7.5×38mm cartridge.</td></tr>
+          <tr><td>7</td><td>7.65×33mm cartridge.</td></tr>
+          <tr><td>8</td><td>7.65×35mm cartridge.</td></tr>
+          <tr><td>9</td><td>7.75×39mm GeCo cartridge.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section id="appb">
+  <h2>Appendix B – Examples of Approved Targets <span class="pg">p. 72</span></h2>
+  <article id="b1">
+    <h3>B1 – Cardboard Targets <span class="pg">p. 72</span></h3>
+    <p>Full-sized IDPA-type and IPSC-type cardboard targets are acceptable for all Spectre Tactical Shooting Sporting Divisions outside of Long-Range Division. Any other cardboard target with easily perceivable Hit Zones can also be used.</p>
+    <figure class="fig" id="fig-b1"><svg viewBox="0 0 720 300" role="img" aria-label="Appendix B cardboard targets">
+<rect width="720" height="300" rx="12" fill="#0c1424"/>
+<text x="180" y="28" text-anchor="middle" fill="#7eb0ff" font-size="13">Fig. 1 — IDPA Target</text>
+<rect x="148" y="40" width="64" height="36" fill="#8ea0b8" stroke="#d6a92a"/>
+<rect x="110" y="80" width="140" height="170" fill="#6f86a8" stroke="#d6a92a"/>
+<circle cx="180" cy="145" r="26" fill="#e8c35a"/>
+<text x="180" y="149" text-anchor="middle" fill="#14284b" font-size="11">−0 HZ</text>
+<text x="520" y="28" text-anchor="middle" fill="#7eb0ff" font-size="13">Fig. 2 — IPSC Target</text>
+<polygon points="470,46 570,46 600,76 600,226 570,256 470,256 440,226 440,76" fill="#5d7396" stroke="#d6a92a"/>
+<polygon points="504,86 536,86 550,106 550,196 536,216 504,216 490,196 490,106" fill="#e8c35a"/>
+<text x="520" y="156" text-anchor="middle" fill="#14284b" font-size="12">A HZ</text>
+</svg><figcaption>Appendix B – Examples of approved cardboard targets</figcaption></figure>
+  </article>
+  <article id="b2">
+    <h3>B2 – Paper Targets <span class="pg">p. 72</span></h3>
+    <p>For paper targets, both the FBI QIT-97 and QIT-99 targets are acceptable. Other types of military or police rifle and handgun targets are also fit for purpose.</p>
+    <figure class="fig" id="fig-b2"><svg viewBox="0 0 720 280" role="img" aria-label="FBI QIT targets">
+<rect width="720" height="280" rx="12" fill="#0c1424"/>
+<text x="200" y="28" text-anchor="middle" fill="#7eb0ff" font-size="13">Fig. 3 FBI QIT-99 Target</text>
+<path d="M160 50 h80 v30 c30 10 40 40 40 80 v70 h-160 v-70 c0-40 10-70 40-80 z" fill="none" stroke="#d6a92a" stroke-width="3"/>
+<rect x="178" y="58" width="44" height="28" fill="none" stroke="#7eb0ff"/>
+<rect x="176" y="130" width="48" height="40" fill="none" stroke="#7eb0ff"/>
+<text x="520" y="28" text-anchor="middle" fill="#7eb0ff" font-size="13">Fig. 4 FBI QIT-97 Target</text>
+<path d="M490 50 h60 v40 c20 16 28 40 28 80 v60 h-116 v-60 c0-40 8-64 28-80 z" fill="none" stroke="#d6a92a" stroke-width="3"/>
+<rect x="508" y="100" width="24" height="80" fill="none" stroke="#7eb0ff"/>
+<text x="360" y="262" text-anchor="middle" fill="#b7c0d0" font-size="12">Dashed lower area: not part of the scoring target. Scoring zones as specified in the COF brief.</text>
+</svg><figcaption>Fig. 3 FBI QIT-99 Target · Fig. 4 FBI QIT-97 Target</figcaption></figure>
+  </article>
+  <article id="b3">
+    <h3>B3 – Steel Targets <span class="pg">p. 73</span></h3>
+    <p>Steel targets are normally in the form of circular or square plates or poppers, as used in numerous other sport shooting disciplines.</p>
+    <p>Long-Range Division makes use of circular steel targets of various sizes, with 20 cm diameter being standard for ranges up to 300 metres.</p>
+    <p>Steel silhouette targets in the shape of IDPA-type or IPSC-type targets that are free-standing or suspended from a frame are also acceptable.</p>
+  </article>
+</section>
+
+<section id="appc">
+  <h2>Appendix C – General Range Safety Rules <span class="pg">p. 74</span></h2>
+  <p>This appendix is provided for general guidance only. In the event of any conflict, Chapter 5 and Range Officer instructions take precedence.</p>
+  <p>The following is a non-exhaustive list of some common and generally applied shooting range safety rules.</p>
+  <p>Spectre Tactical Shooting participants are expected to familiarise themselves with all relevant and applicable firearm and range safety rules and procedures, and strictly adhere to all of them when and where they apply.</p>
+  <ol>
+    <li>The Range Officer has the final authority on the shooting range and has the right to act against unsafe and disobedient participants.</li>
+    <li>The instructions of the Range Officer must be executed unconditionally and immediately.</li>
+    <li>Participants are subject to the relevant shooting range’s rules and must sign the Range Register and Indemnity Form.</li>
+    <li>No person under the influence of alcohol or narcotics may enter the shooting range.</li>
+    <li>No alcohol may be consumed during the shooting exercise or on the shooting range.</li>
+    <li>Firearms should arrive at the shooting range complex unloaded in a purpose-built bag or case.</li>
+    <li>Firearms may only be removed from their bag or case at the direct command and under the supervision of the Range Officer, and must always be pointed in a safe, i.e. downrange direction.</li>
+    <li>Firearms may not be handled on the firing line while any person is in front of the firing line.</li>
+    <li>Declared safe firearms must be in bags or cases during movement between shooting points.</li>
+    <li>Hearing and eye protection are mandatory.</li>
+  </ol>
+</section>
+
+  </main>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Contents">
+  <div class="scrim"></div>
+  <div class="panel">
+    <p class="kicker">Contents</p>
+    <a href="#cover"><span>Cover</span><span class="pg">p. 1</span></a>
+<a href="#copyright"><span>Copyright & contact</span><span class="pg">p. 2</span></a>
+<div class="ch"><button type="button">Third Edition Summary <span class="pg">p. 3</span></button><div class="sub">
+<a href="#summary"><span>Third Edition Summary</span><span class="pg">p. 3</span></a>
+<a href="#summary-intro"><span>Spectre Tactical Shooting – Rules, Classes and Divisions</span><span class="pg">p. 3</span></a>
+<a href="#whats-new"><span>What’s New in the Third Edition</span><span class="pg">p. 3</span></a>
+</div></div>
+<a href="#spirit"><span>Spirit of the Rule Book and Acknowledgements</span><span class="pg">p. 9</span></a>
+<div class="ch"><button type="button">Purpose, Vision, and Mission <span class="pg">p. 10</span></button><div class="sub">
+<a href="#purpose"><span>Purpose, Vision, and Mission</span><span class="pg">p. 10</span></a>
+<a href="#purpose-p"><span>Purpose</span><span class="pg">p. 10</span></a>
+<a href="#vision"><span>Vision</span><span class="pg">p. 10</span></a>
+<a href="#mission"><span>Mission</span><span class="pg">p. 10</span></a>
+</div></div>
+<a href="#principles"><span>Foundational Principles</span><span class="pg">p. 11</span></a>
+<a href="#authority"><span>Applicability, Authority & Discretion</span><span class="pg">p. 12</span></a>
+<a href="#safety-doctrine"><span>Safety as a Governing Doctrine</span><span class="pg">p. 13</span></a>
+<div class="ch"><button type="button">Chapter 1 – Firearm Classes <span class="pg">p. 14</span></button><div class="sub">
+<a href="#ch1"><span>Chapter 1 – Firearm Classes</span><span class="pg">p. 14</span></a>
+<a href="#s1-1"><span>1.1 Pistol Classes</span><span class="pg">p. 15</span></a>
+<a href="#s1-1-1"><span>1.1.1 SSP</span><span class="pg">p. 16</span></a>
+<a href="#s1-1-2"><span>1.1.2 ESP</span><span class="pg">p. 16</span></a>
+<a href="#s1-1-3"><span>1.1.3 SCP</span><span class="pg">p. 17</span></a>
+<a href="#s1-1-4"><span>1.1.4 ECP</span><span class="pg">p. 17</span></a>
+<a href="#s1-1-5"><span>1.1.5 SPP</span><span class="pg">p. 18</span></a>
+<a href="#s1-1-6"><span>1.1.6 EPP</span><span class="pg">p. 18</span></a>
+<a href="#s1-1-7"><span>1.1.7 JMB</span><span class="pg">p. 18</span></a>
+<a href="#s1-2"><span>1.2 Revolver Classes</span><span class="pg">p. 19</span></a>
+<a href="#s1-2-1"><span>1.2.1 SRR</span><span class="pg">p. 19</span></a>
+<a href="#s1-2-2"><span>1.2.2 ERR</span><span class="pg">p. 20</span></a>
+<a href="#s1-2-3"><span>1.2.3 SCR</span><span class="pg">p. 20</span></a>
+<a href="#s1-2-4"><span>1.2.4 ECR</span><span class="pg">p. 20</span></a>
+<a href="#s1-3"><span>1.3 Shotgun Classes</span><span class="pg">p. 21</span></a>
+<a href="#s1-3-1"><span>1.3.1 SMS</span><span class="pg">p. 22</span></a>
+<a href="#s1-3-2"><span>1.3.2 EMS</span><span class="pg">p. 22</span></a>
+<a href="#s1-3-3"><span>1.3.3 SSS</span><span class="pg">p. 23</span></a>
+<a href="#s1-3-4"><span>1.3.4 ESS</span><span class="pg">p. 23</span></a>
+<a href="#s1-4"><span>1.4 Modern Service Rifle / Carbine</span><span class="pg">p. 24</span></a>
+<a href="#s1-4-1"><span>1.4.1 SMR</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-2"><span>1.4.2 EMR</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-3"><span>1.4.3 SMC</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-4"><span>1.4.4 EMC</span><span class="pg">p. 25</span></a>
+<a href="#s1-4-5"><span>1.4.5 MCC</span><span class="pg">p. 26</span></a>
+<a href="#s1-5"><span>1.5 Legacy Service Rifle / Carbine</span><span class="pg">p. 26</span></a>
+<a href="#s1-5-1"><span>1.5.1 SLR</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-2"><span>1.5.2 ELR</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-3"><span>1.5.3 SLC</span><span class="pg">p. 27</span></a>
+<a href="#s1-5-4"><span>1.5.4 ELC</span><span class="pg">p. 28</span></a>
+<a href="#s1-5-5"><span>1.5.5 LCC</span><span class="pg">p. 28</span></a>
+<a href="#s1-6"><span>1.6 Pistol-Calibre Carbine</span><span class="pg">p. 28</span></a>
+<a href="#s1-6-1"><span>1.6.1 SPC</span><span class="pg">p. 29</span></a>
+<a href="#s1-6-2"><span>1.6.2 EPC</span><span class="pg">p. 29</span></a>
+<a href="#s1-7"><span>1.7 Precision Rifle / Carbine</span><span class="pg">p. 29</span></a>
+<a href="#s1-7-1"><span>1.7.1 LRR</span><span class="pg">p. 30</span></a>
+<a href="#s1-7-2"><span>1.7.2 DMR</span><span class="pg">p. 31</span></a>
+<a href="#s1-7-3"><span>1.7.3 SR</span><span class="pg">p. 31</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 2 – Calibre Categories <span class="pg">p. 33</span></button><div class="sub">
+<a href="#ch2"><span>Chapter 2 – Calibre Categories</span><span class="pg">p. 33</span></a>
+<a href="#s2-1"><span>2.1 Handguns</span><span class="pg">p. 33</span></a>
+<a href="#s2-2"><span>2.2 Rifles & PCCs</span><span class="pg">p. 33</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 3 – Sporting Divisions <span class="pg">p. 34</span></button><div class="sub">
+<a href="#ch3"><span>Chapter 3 – Sporting Divisions</span><span class="pg">p. 34</span></a>
+<a href="#table-3-1"><span>Table 3.1 – Division summary</span><span class="pg">p. 34</span></a>
+<a href="#s3-1"><span>3.1 Close-Quarter Sporting (CQ)</span><span class="pg">p. 35</span></a>
+<a href="#s3-2"><span>3.2 Drill-Based Sporting (DB)</span><span class="pg">p. 37</span></a>
+<a href="#s3-3"><span>3.3 Qualification Shoot (QS)</span><span class="pg">p. 38</span></a>
+<a href="#s3-4"><span>3.4 Bush Lane (BL)</span><span class="pg">p. 40</span></a>
+<a href="#s3-5"><span>3.5 Long-Range (LR)</span><span class="pg">p. 41</span></a>
+<a href="#s3-6"><span>3.6 Firearm Transitions</span><span class="pg">p. 43</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 4 – Scoring, Penalties & Equipment Failure <span class="pg">p. 46</span></button><div class="sub">
+<a href="#ch4"><span>Chapter 4 – Scoring, Penalties & Equipment Failure</span><span class="pg">p. 46</span></a>
+<a href="#s4-1"><span>4.1 Scoring Models</span><span class="pg">p. 46</span></a>
+<a href="#s4-2"><span>4.2 General Scoring Principles</span><span class="pg">p. 46</span></a>
+<a href="#s4-2-2"><span>4.2.2 Hit Zones</span><span class="pg">p. 47</span></a>
+<a href="#s4-2-2-1"><span>4.2.2.1 Falling Steel</span><span class="pg">p. 48</span></a>
+<a href="#s4-2-2-2"><span>4.2.2.2 Hanging Steel</span><span class="pg">p. 49</span></a>
+<a href="#s4-2-2-3"><span>4.2.2.3 Shotgun Targets</span><span class="pg">p. 49</span></a>
+<a href="#s4-2-3"><span>4.2.3 Using Cover</span><span class="pg">p. 51</span></a>
+<a href="#s4-2-4"><span>4.2.4 Completing COFs</span><span class="pg">p. 52</span></a>
+<a href="#s4-2-5"><span>4.2.5 Did Not Finish (DNF)</span><span class="pg">p. 53</span></a>
+<a href="#s4-3"><span>4.3 Long-Range Scoring</span><span class="pg">p. 53</span></a>
+<a href="#s4-4"><span>4.4 Penalties</span><span class="pg">p. 55</span></a>
+<a href="#s4-5"><span>4.5 Equipment Failure</span><span class="pg">p. 57</span></a>
+<a href="#s4-6"><span>4.6 Disqualification</span><span class="pg">p. 59</span></a>
+<a href="#s4-7"><span>4.7 Match Results and Ranking</span><span class="pg">p. 61</span></a>
+<a href="#s4-8"><span>4.8 Season Standings</span><span class="pg">p. 62</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 5 – Safety (Operational Rules) <span class="pg">p. 64</span></button><div class="sub">
+<a href="#ch5"><span>Chapter 5 – Safety (Operational Rules)</span><span class="pg">p. 64</span></a>
+<a href="#s5-1"><span>5.1 Scope and Authority</span><span class="pg">p. 64</span></a>
+<a href="#s5-2"><span>5.2 Fundamental Safety Rules</span><span class="pg">p. 64</span></a>
+<a href="#s5-3"><span>5.3 Range Commands</span><span class="pg">p. 64</span></a>
+<a href="#s5-4"><span>5.4 Safe Firearm Condition</span><span class="pg">p. 64</span></a>
+<a href="#s5-4-2"><span>5.4.2 Safe Angles</span><span class="pg">p. 65</span></a>
+<a href="#s5-5"><span>5.5 Movement</span><span class="pg">p. 66</span></a>
+<a href="#s5-6"><span>5.6 Firearm Transitions</span><span class="pg">p. 66</span></a>
+<a href="#s5-7"><span>5.7 Equipment Safety</span><span class="pg">p. 67</span></a>
+<a href="#s5-8"><span>5.8 Ammunition Safety</span><span class="pg">p. 67</span></a>
+<a href="#s5-9"><span>5.9 Attire</span><span class="pg">p. 67</span></a>
+<a href="#s5-10"><span>5.10 Unsafe Conduct</span><span class="pg">p. 68</span></a>
+</div></div>
+<div class="ch"><button type="button">Chapter 6 – Conduct and Participation <span class="pg">p. 69</span></button><div class="sub">
+<a href="#ch6"><span>Chapter 6 – Conduct and Participation</span><span class="pg">p. 69</span></a>
+<a href="#s6-1"><span>6.1 Scope</span><span class="pg">p. 69</span></a>
+<a href="#s6-2"><span>6.2 General Standard</span><span class="pg">p. 69</span></a>
+<a href="#s6-3"><span>6.3 Compliance</span><span class="pg">p. 69</span></a>
+<a href="#s6-4"><span>6.4 Sportsmanship</span><span class="pg">p. 69</span></a>
+<a href="#s6-5"><span>6.5 Disrepute</span><span class="pg">p. 69</span></a>
+<a href="#s6-6"><span>6.6 Alcohol, Drugs</span><span class="pg">p. 70</span></a>
+<a href="#s6-7"><span>6.7 Spectators</span><span class="pg">p. 70</span></a>
+<a href="#s6-8"><span>6.8 Enforcement</span><span class="pg">p. 70</span></a>
+</div></div>
+<div class="ch"><button type="button">Appendix A – Intermediate Calibres <span class="pg">p. 71</span></button><div class="sub">
+<a href="#appa"><span>Appendix A – Intermediate Calibres</span><span class="pg">p. 71</span></a>
+<a href="#a1"><span>A1 – Service cartridges</span><span class="pg">p. 71</span></a>
+<a href="#a2"><span>A2 – Prototype cartridges</span><span class="pg">p. 71</span></a>
+</div></div>
+<div class="ch"><button type="button">Appendix B – Approved Targets <span class="pg">p. 72</span></button><div class="sub">
+<a href="#appb"><span>Appendix B – Approved Targets</span><span class="pg">p. 72</span></a>
+<a href="#b1"><span>B1 – Cardboard Targets</span><span class="pg">p. 72</span></a>
+<a href="#b2"><span>B2 – Paper Targets</span><span class="pg">p. 72</span></a>
+<a href="#b3"><span>B3 – Steel Targets</span><span class="pg">p. 73</span></a>
+</div></div>
+<a href="#appc"><span>Appendix C – General Range Safety Rules</span><span class="pg">p. 74</span></a>
+  </div>
+</div>
+<button type="button" class="btn gold backtop" id="backTop">Back to top</button>
+<footer>
+  Spectre Tactical Shooting – Rules, Classes, and Divisions · Third Edition, effective 2027 · Online dark-mode edition.
+  Page badges match the 74-page Print and Screen PDFs. The rulebook PDF remains the final authority.
+  <p><a href="starter-kit.html">Starter kit</a> · <a href="archive.html">Archive</a> · <a href="links.html">Links</a></p>
+</footer>
+<script>
+
+(function(){
+  var toc = document.getElementById("tocNav");
+  var drawer = document.getElementById("drawer");
+  var contentsBtn = document.getElementById("contentsBtn");
+  var search = document.getElementById("q");
+  var meta = document.getElementById("smeta");
+  var back = document.getElementById("backTop");
+  var marks = [];
+  var mi = 0;
+
+  function closeDrawer(){ drawer.classList.remove("open"); contentsBtn.setAttribute("aria-expanded","false"); }
+  function openDrawer(){ drawer.classList.add("open"); contentsBtn.setAttribute("aria-expanded","true"); }
+  contentsBtn.addEventListener("click", function(){ drawer.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  drawer.querySelector(".scrim").addEventListener("click", closeDrawer);
+  drawer.addEventListener("click", function(e){ if(e.target.closest("a")) closeDrawer(); });
+
+  document.querySelectorAll(".ch > button").forEach(function(btn){
+    btn.addEventListener("click", function(){ btn.parentElement.classList.toggle("open"); });
+  });
+  document.querySelectorAll(".ch").forEach(function(ch){ ch.classList.add("open"); });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".tocnav a, .drawer a"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main [id]"));
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href")==="#"+id); });
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(ents){
+      var vis = ents.filter(function(e){ return e.isIntersecting; }).sort(function(a,b){ return a.boundingClientRect.top - b.boundingClientRect.top; });
+      if(vis[0]) setActive(vis[0].target.id);
+    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  window.addEventListener("scroll", function(){
+    back.classList.toggle("show", window.scrollY > 500);
+  }, {passive:true});
+  back.addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+
+  function clearMarks(){
+    document.querySelectorAll("mark").forEach(function(m){
+      var t = document.createTextNode(m.textContent);
+      m.parentNode.replaceChild(t, m);
+    });
+    document.querySelectorAll(".hitsec").forEach(function(el){ el.classList.remove("hitsec"); });
+    marks = []; mi = 0;
+  }
+  function walk(node, q){
+    if(node.nodeType === 3){
+      var txt = node.nodeValue, low = txt.toLowerCase(), i = low.indexOf(q);
+      if(i < 0) return;
+      var span = document.createElement("span");
+      var last = 0;
+      while(i >= 0){
+        span.appendChild(document.createTextNode(txt.slice(last, i)));
+        var mk = document.createElement("mark");
+        mk.textContent = txt.slice(i, i+q.length);
+        span.appendChild(mk);
+        marks.push(mk);
+        last = i + q.length;
+        i = low.indexOf(q, last);
+      }
+      span.appendChild(document.createTextNode(txt.slice(last)));
+      node.parentNode.replaceChild(span, node);
+      return;
+    }
+    if(node.nodeType !== 1) return;
+    if(/^(SCRIPT|STYLE|MARK)$/.test(node.tagName)) return;
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){ walk(c, q); });
+  }
+  function jump(n){
+    if(!marks.length) return;
+    mi = (n + marks.length) % marks.length;
+    marks[mi].scrollIntoView({behavior:"smooth", block:"center"});
+    meta.querySelector(".pos").textContent = (mi+1) + " / " + marks.length;
+  }
+  function run(){
+    clearMarks();
+    var q = search.value.trim().toLowerCase();
+    var secs = document.querySelectorAll("main section, main article");
+    if(!q){
+      secs.forEach(function(s){ s.classList.remove("hide"); });
+      document.querySelectorAll(".tocnav a, .drawer a").forEach(function(a){ a.parentElement.classList.remove("hide"); a.classList.remove("hide"); });
+      meta.innerHTML = "Search the full rulebook — try shotgun, DNF, 170, SMR, falling steel.";
+      return;
+    }
+    walk(document.getElementById("book"), q);
+    var hitIds = {};
+    marks.forEach(function(m){
+      var host = m.closest("[id]");
+      if(host) hitIds[host.id] = true;
+      var sec = m.closest("section, article");
+      if(sec) sec.classList.add("hitsec");
+    });
+    secs.forEach(function(s){
+      var ok = s.classList.contains("hitsec") || s.querySelector("mark");
+      s.classList.toggle("hide", !ok && q.length > 0);
+    });
+    document.querySelectorAll(".tocnav a, .drawer a").forEach(function(a){
+      var id = (a.getAttribute("href")||"").slice(1);
+      var show = !q || hitIds[id] || (a.textContent||"").toLowerCase().indexOf(q) >= 0;
+      a.classList.toggle("hide", !show);
+    });
+    meta.innerHTML = marks.length
+      ? '<span class="pos">1 / '+marks.length+'</span> <button type="button" id="prevHit">Prev</button> <button type="button" id="nextHit">Next</button>'
+      : "No matches.";
+    var prev = document.getElementById("prevHit"), next = document.getElementById("nextHit");
+    if(prev) prev.onclick = function(){ jump(mi-1); };
+    if(next) next.onclick = function(){ jump(mi+1); };
+    if(marks.length) jump(0);
+  }
+  var t;
+  search.addEventListener("input", function(){ clearTimeout(t); t = setTimeout(run, 120); });
+  search.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); jump(e.shiftKey ? mi-1 : mi+1); }
+    if(e.key === "Escape"){ search.value = ""; run(); }
+  });
+})();
+
+</script>
+</body>
+</html>
