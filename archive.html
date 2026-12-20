@@ -57,6 +57,8 @@ ul.shooters li{border-top:1px solid var(--border);padding:8px 0;display:flex;gap
 .rules ul{padding-left:20px;margin:6px 0}.rules li{margin:4px 0}
 .rules a.rbook{display:block;margin:10px 0 0;padding:14px 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;text-decoration:none;font-size:1.05em}
 .rules a.rbook.old{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.rules .rbooks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.rules .rbooks a.rbook{flex:1 1 220px;margin:0}
 .yrs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
 .yrs a{flex:0 0 auto;padding:8px 16px;border-radius:20px;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:700}
 .yrs a.on{background:var(--navy);color:#fff}
@@ -110,8 +112,12 @@ ul.hits{list-style:none;margin:8px 0 0;padding:0}ul.hits li{border-top:1px solid
 <main id="app"><div class="card">Loading…</div></main>
 <template id="rulesTpl"><div class="card rules">
 <h2>Club match rules</h2>
-<a class="rbook" href="spectre-rules-2027.pdf" download="spectre-rules-2027.pdf">&#11015; Download the 2027 rulebook (PDF)</a>
-<p class="small muted" style="margin:6px 0 12px">Spectre Tactical Shooting – Rules, Classes and Divisions · Third Edition, effective 2027 · 20 Dec 2026 · 91 pages, 2.8 MB</p>
+<div class="rbooks">
+<a class="rbook" href="spectre-rules-2027-screen.pdf" download="spectre-rules-2027-screen.pdf">&#11015; Screen Read Version (PDF)</a>
+<a class="rbook old" href="spectre-rules-2027.pdf" download="spectre-rules-2027.pdf">&#11015; Print Version (PDF)</a>
+</div>
+<p class="small muted" style="margin:6px 0 4px">Screen Read Version · Spectre Tactical Shooting – Rules, Classes and Divisions · Third Edition, effective 2027 · Dark Mode Screen Edition · 74 pages, 2.9 MB · for phone and screen viewing</p>
+<p class="small muted" style="margin:0 0 12px">Print Version · Spectre Tactical Shooting – Rules, Classes and Divisions · Third Edition, effective 2027 · 20 Dec 2026 · 91 pages, 2.8 MB</p>
 <a class="rbook old" href="spectre-rules-2026.pdf" download="spectre-rules-2026.pdf">&#11015; Download the 2026 rulebook (PDF)</a>
 <p class="small muted" style="margin:6px 0 12px">Spectre Tactical Shooting – Rules, Classes and Divisions · Second Edition, effective 2026 · 29 Dec 2025 · 85 pages, 0.9 MB · kept for historical matches</p>
 <p class="small muted">How Spectre Tactical club matches are scored. Summary of the Spectre Tactical Shooting Rules, Classes and Divisions, Third Edition (2027), Chapter 4. The rulebook is the final authority; page numbers are the book’s printed pages. Matches from 2025–2026 stay scored and displayed under the edition that applied when they were shot.</p>
