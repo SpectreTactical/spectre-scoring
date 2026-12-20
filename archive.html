@@ -1144,15 +1144,19 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf};
     app.innerHTML = '<div class="card">Loading the published matches…</div>';
     getList().then(function(list){
       var ys = years(); YEAR = (y && ys.indexOf(y) >= 0) ? y : (y || defYear());
-      navY(); var rows = list.filter(function(m){ return yearOf(m) === YEAR; }), nClub = rows.filter(function(m){ return !isQual(m); }).length, nQual = rows.length - nClub;
+      navY(); var rows = list.filter(function(m){ return yearOf(m) === YEAR; });
+      /* live firestore.rules may omit idx.kind; recognise a qualifier from the index or from data/main */
+      return Promise.all(rows.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })).then(function(ds){
+      function rowQual(i){ return isQual(rows[i]) || isQual(ds[i]); }
+      var nClub = rows.filter(function(m, i){ return !rowQual(i); }).length, nQual = rows.length - nClub;
       app.innerHTML = '<div class="card"><h2 style="margin-top:0">Club shoots</h2>' +
         (ys.length ? '<div class="yrs" id="yrs">' + ys.map(function(x){ return '<a href="#y=' + encodeURIComponent(x) + '"' + (x === YEAR ? ' class="on"' : "") + '>' + e(x) + '</a>'; }).join("") + '</div>' : "") +
         '<label for="lq"><b>Find your name or a match</b></label><input type="search" id="lq" placeholder="Type part of a name" autocomplete="off" value="' + e(q || "") + '">' +
         '<div class="scope"><label><input type="radio" name="sc" value="y"' + (ALLY ? "" : " checked") + '> ' + e(YEAR) + ' only</label><label><input type="radio" name="sc" value="a"' + (ALLY ? " checked" : "") + '> All years</label></div>' +
         '<ul class="hits" id="hits"></ul></div>' +
-        '<div class="card" id="yrCard"><h3 style="margin:0 0 4px">' + e(YEAR) + ' <span class="small muted">· ' + nClub + ' club shoot' + (nClub === 1 ? "" : "s") + (nQual ? ' · ' + nQual + ' qualifier' + (nQual === 1 ? "" : "s") : "") + '</span></h3>' + (nClub ? '<a class="stbtn" id="stLink" href="#y=' + encodeURIComponent(YEAR) + '&st=1">&#127942; ' + e(YEAR) + ' season standings</a>' : "") + (rows.length ? '<ul class="matches" id="mList">' + rows.map(function(m){
-          var mo = /^\d{4}-(\d{2})-(\d{2})/.exec(String(m.date || ""));
-          return '<li><div class="mon">' + (mo ? MON[+mo[1] - 1] + '<span>' + (+mo[2]) + '</span>' : "–") + '</div><div class="grow"><b>' + e(m.matchName) + '</b>' + (isQual(m) ? '<span class="qbadge">Qualifier</span>' : "") + '<br><span class="small muted">' + e(m.date) + (m.venue ? ' · ' + e(m.venue) : "") + ' · ' + e(m.shooters) + ' shooters · ' + (isQual(m) ? 'pass / fail · not counted in standings' : +m.stages === 0 ? 'results only' : e(m.stages) + ' stages') + '</span></div><a class="btn" href="#m=' + encodeURIComponent(m.id) + '" data-m="' + e(m.id) + '">Open</a></li>'; }).join("") + '</ul>' : '<p class="muted">No club shoots published for ' + e(YEAR) + ' yet.</p>') + '</div>';
+        '<div class="card" id="yrCard"><h3 style="margin:0 0 4px">' + e(YEAR) + ' <span class="small muted">· ' + nClub + ' club shoot' + (nClub === 1 ? "" : "s") + (nQual ? ' · ' + nQual + ' qualifier' + (nQual === 1 ? "" : "s") : "") + '</span></h3>' + (nClub ? '<a class="stbtn" id="stLink" href="#y=' + encodeURIComponent(YEAR) + '&st=1">&#127942; ' + e(YEAR) + ' season standings</a>' : "") + (rows.length ? '<ul class="matches" id="mList">' + rows.map(function(m, i){
+          var mo = /^\d{4}-(\d{2})-(\d{2})/.exec(String(m.date || "")), qlf = rowQual(i);
+          return '<li><div class="mon">' + (mo ? MON[+mo[1] - 1] + '<span>' + (+mo[2]) + '</span>' : "–") + '</div><div class="grow"><b>' + e(m.matchName) + '</b>' + (qlf ? '<span class="qbadge">Qualifier</span>' : "") + '<br><span class="small muted">' + e(m.date) + (m.venue ? ' · ' + e(m.venue) : "") + ' · ' + e(m.shooters) + ' shooters · ' + (qlf ? 'pass / fail · not counted in standings' : +m.stages === 0 ? 'results only' : e(m.stages) + ' stages') + '</span></div><a class="btn" href="#m=' + encodeURIComponent(m.id) + '" data-m="' + e(m.id) + '">Open</a></li>'; }).join("") + '</ul>' : '<p class="muted">No club shoots published for ' + e(YEAR) + ' yet.</p>') + '</div>';
       var inp = document.getElementById("lq"), tok = 0;
       var run = function(){ var t = inp.value.trim().toLowerCase(), my = ++tok, hits = document.getElementById("hits"), card = document.getElementById("yrCard");
         if(t.length < 2){ hits.innerHTML = ""; card.style.display = ""; return; }
@@ -1173,6 +1177,7 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf};
       inp.oninput = run;
       Array.prototype.forEach.call(document.querySelectorAll('input[name=sc]'), function(r){ r.onchange = function(){ ALLY = r.value === "a"; run(); }; });
       if(q) run();
+      });
     }).catch(fail);
   }
   function matchData(id){ if(MDATA[id]) return MDATA[id];
@@ -1432,17 +1437,18 @@ window.ROPACK={roPack:roPack,seasonPdf:seasonPdf};
     app.innerHTML = '<div class="card">Working out the standings…</div>';
     getList().then(function(list){ YEAR = y || defYear(); navY();
       /* qualifiers are listed with the club shoots but never counted here (index kind, and again by the data's own kind) */
-      var ms = list.filter(function(m){ return yearOf(m) === YEAR && !isQual(m); }).slice().sort(function(a, c){ return String(a.date).localeCompare(String(c.date)); });
-      return Promise.all(ms.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })).then(function(ds0){
-        var ds = ds0.filter(function(d){ return !isQual(d); }); ms = ms.filter(function(m, i){ return !isQual(ds0[i]); });
+      var yearMs = list.filter(function(m){ return yearOf(m) === YEAR; }).slice().sort(function(a, c){ return String(a.date).localeCompare(String(c.date)); });
+      return Promise.all(yearMs.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })).then(function(ds0){
+        var ms = [], ds = [], qNames = [];
+        yearMs.forEach(function(m, i){ if(isQual(m) || isQual(ds0[i])) qNames.push(m.matchName); else { ms.push(m); ds.push(ds0[i]); } });
         var bestN = Math.max(0, Math.min(12, parseInt(b, 10) || 0)), rows = standings(ms, ds, bestN);
         var opts = '<option value="0"' + (bestN ? "" : " selected") + '>All shoots count</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(n){ return '<option value="' + n + '"' + (bestN === n ? " selected" : "") + '>Best ' + n + ' of 12</option>'; }).join("");
         var mo = function(m){ var x = /^\d{4}-(\d{2})-(\d{2})/.exec(String(m.date || "")); return x ? MON[+x[1] - 1] + " " + (+x[2]) : e(m.date); };
         var h = '<div class="card"><div class="row"><div class="grow"><h2 style="margin:0">' + e(YEAR) + ' season standings</h2><div class="small muted">' + ms.length + ' club shoot' + (ms.length === 1 ? "" : "s") + ' published · ' + rows.length + ' shooters</div></div><a class="btn noprint" href="#y=' + encodeURIComponent(YEAR) + '">All ' + e(YEAR) + ' shoots</a></div>' +
           '<label class="noprint" for="bestN"><b>Counting</b></label><select id="bestN" class="noprint">' + opts + '</select>' +
           '<div class="how"><b>How points work.</b> Each club shoot gives match points out of 100 from the overall (all stages) result, all competitors together: on time-plus-penalties matches (lowest total wins, Spectre rules) the winner scores 100 and everyone else scores <i>winner’s total ÷ your total × 100</i>; on points matches it is <i>your total ÷ winner’s total × 100</i>. A shooter not ranked at a shoot (DNF, DQ or a missing stage) gets 0 for it. The season score is the sum of ' + (bestN ? 'each shooter’s best ' + bestN + ' shoots (struck-through scores are dropped)' : 'all their shoots') + '. Ties: more shoots, then the best single shoot.' + (ds.some(function(d){ return isRO(d) && !d.stageRes; }) ? ' <br><sup>R</sup> <b>Results-only shoots</b> (old paper results with separate handgun and long gun lists, no combined total): ' + roHow(ds.filter(function(d){ return isRO(d) && !d.stageRes; })[0]) + (ds.some(function(d){ return isRO(d) && (d.disciplines || []).length > 1; }) ? ' On two-discipline shoots, your points are the average of your two discipline scores, each out of 100, so a shooter only scores 100 for the shoot by winning both disciplines.' : '') : '') + (ds.some(function(d){ return isRO(d) && d.stageRes; }) ? ' <br><sup>R</sup> Shoots with stage results only are scored like any other time match, from the final time.' : '') + '</div></div>';
-        var nq = list.filter(function(m){ return yearOf(m) === YEAR && isQual(m); }).length + (ds0.length - ds.length);
-        if(nq) h += '<div class="card small muted" id="qualNote">' + nq + ' qualifier' + (nq === 1 ? "" : "s") + ' in ' + e(YEAR) + ' (e.g. ' + e((list.filter(function(m){ return yearOf(m) === YEAR && isQual(m); })[0] || {}).matchName || "FAM TPC") + '): qualifier, not counted in standings.</div>';
+        var nq = qNames.length, qEx = nq ? (qNames[0] || "FAM TPC") : "FAM TPC";
+        if(nq) h += '<div class="card small muted" id="qualNote">' + nq + ' qualifier' + (nq === 1 ? "" : "s") + ' in ' + e(YEAR) + ' (e.g. ' + e(qEx) + '): qualifier, not counted in standings.</div>';
         if(!ms.length) h += '<div class="card muted">No club shoots published for ' + e(YEAR) + ' yet.</div>';
         else h += '<div class="card"><div class="scroll"><table class="restable stand"><tr><th>#</th><th>Shooter</th><th class="p">Season</th><th class="p">Shoots</th><th class="p">Avg %</th>' + ms.map(function(m){ return '<th class="p"><a href="#m=' + encodeURIComponent(m.id) + '">' + mo(m) + '</a></th>'; }).join("") + '</tr>' +
           rows.map(function(r){ var cells = ms.map(function(m){ var x = r.per[m.id]; if(!x) return '<td class="p muted">–</td>';

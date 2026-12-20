@@ -2621,6 +2621,7 @@ function syncTransport(){
       putOfficer: function(code, uid, data){ return F.setDoc(F.doc(db, "rooms", code, "officers", uid), data); },
       putArchive: function(id, data){ return F.setDoc(F.doc(db, "archive", id), data, { merge: true }); },   /* merge: keeps the admin-written results pack text */
       putArchiveData: function(id, data){ return F.setDoc(F.doc(db, "archive", id, "data", "main"), data); },
+      getArchive: function(id){ return F.getDoc(F.doc(db, "archive", id)).then(function(d){ return d.exists() ? d.data() : null; }); },
       putVerify: function(tok, data){ return F.setDoc(F.doc(db, "verify", tok), data); },
       isPublisher: function(uid){ return Promise.all([F.getDoc(F.doc(db, "publishers", uid)), F.getDoc(F.doc(db, "hosts", uid))]).then(function(ds){ return ds[0].exists() || ds[1].exists(); }); },
       isHost: function(uid){ return F.getDoc(F.doc(db, "hosts", uid)).then(function(d){ return d.exists(); }); },
@@ -3775,7 +3776,114 @@ function archiveCard(){
   return '<div class="card" id="archCard"><h3>Score sheet archive</h3><p class="small muted">One tap publishes this match to the members-only archive page, so approved club members (signed in with e-mail and password) can open their own score sheet (PDF) and the full results, read-only. Names, divisions, squads and scores are visible to members; e-mail addresses and signatures are never published.' + (live ? "" : " Once it is published here, publishing the live leaderboard (Live sync card) updates it too.") + '</p>' +
     '<p class="small">' + (pr.complete ? '<span class="chip ok">All ' + pr.need + ' scores in</span>' : '<span class="chip warn">' + pr.done + ' of ' + pr.need + ' scores in</span>') + '</p>' +
     '<div class="grid2"><button type="button" class="primary" id="archPub">' + (live ? "Update archive" : "Publish to archive") + '</button><button type="button" id="archUnpub"' + (live ? "" : " disabled") + '>Unpublish</button></div>' +
-    '<p class="small" id="archState">' + (live ? 'Published ' + esc(fmtWhen(A.at)) + ' · <a href="' + esc(archiveURL()) + '" target="_blank" rel="noopener">open the archive page</a>' : A && A.id ? "Unpublished " + esc(fmtWhen(A.at)) + "." : "Not in the archive.") + '</p>' + archivePubLine() + '</div>';
+    '<p class="small" id="archState">' + (live ? 'Published ' + esc(fmtWhen(A.at)) + ' · <a href="' + esc(archiveURL()) + '" target="_blank" rel="noopener">open the archive page</a>' : A && A.id ? "Unpublished " + esc(fmtWhen(A.at)) + "." : "Not in the archive.") + '</p>' +
+    archiveQualHTML() + archivePubLine() + '</div>';
+}
+/* ---------- publish a Spectre Qualifier Export results (JSON) file ----------
+   Writes archive/{id} + archive/{id}/data/main. Live firestore.rules on main do not allow idx.kind, so the index
+   uses only the allowed keys; data.kind stays "qualifier" so archive.html can badge it and keep it out of standings. */
+var ARCHQUAL = { pending: null, last: null };
+var QUAL_ID_RE = /^[A-Z0-9]{12,20}$/;
+var QUAL_DROP_KEY = /^(idno|idnum|idnumber|id_?number|said|rsaid|identity|identitynumber|passport|cell|cellno|cellphone|mobile|phone|tel|telephone|contact|contactno|email|e-?mail|mail)$/i;
+function qualLooksEmail(v){ return typeof v === "string" && /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(v); }
+function qualLooksIdOrCell(v){ if(typeof v !== "string") return false; var d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 15 && /^[\d\s+()-]+$/.test(v.trim()); }
+function qualStrip(o){
+  if(Array.isArray(o)) return o.map(qualStrip);
+  if(o && typeof o === "object"){ var r = {}, k; for(k in o){ if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+    if(QUAL_DROP_KEY.test(String(k).replace(/[\s_-]/g, "")) || IDCELL_KEY.test(String(k).replace(/[\s_-]/g, ""))) continue;
+    var v = qualStrip(o[k]); if(qualLooksEmail(v) || (k !== "name" && k !== "matchName" && qualLooksIdOrCell(v))) continue; r[k] = v; } return r; }
+  return o;
+}
+function qualFail(msg){ throw new Error(msg); }
+function qualParseExport(raw){
+  if(typeof raw !== "string") qualFail("Choose a Spectre Qualifier Export results (JSON) file.");
+  if(raw.length > ARCH_MAX) qualFail("This file is too large for the archive (" + Math.round(raw.length / 1024) + " KB).");
+  var o; try{ o = JSON.parse(raw); }catch(e){ qualFail("This file is not valid JSON."); }
+  if(!o || typeof o !== "object" || Array.isArray(o)) qualFail("This file is not a Spectre Qualifier export.");
+  if(o.app !== "spectre-qualifier") qualFail("This file is not a Spectre Qualifier export (app must be spectre-qualifier).");
+  if(o.kind !== "qualifier-results") qualFail("This file is not a qualifier results export (kind must be qualifier-results).");
+  if(+o.schema !== 2) qualFail("This qualifier export uses an unsupported schema.");
+  var id = String(o.id || "").toUpperCase();
+  if(!QUAL_ID_RE.test(id)) qualFail("The qualifier export has no valid archive id.");
+  if(!o.idx || typeof o.idx !== "object") qualFail("The qualifier export is missing idx.");
+  if(!o.data || typeof o.data !== "object") qualFail("The qualifier export is missing data.");
+  if(o.data.kind !== "qualifier") qualFail("The qualifier export data is not a qualifier record.");
+  var results = o.data.results; if(!Array.isArray(results) || !results.length) qualFail("The qualifier export has no shooter results.");
+  var matchName = String((o.data.match && o.data.match.name) || o.idx.matchName || "").trim();
+  var date = String((o.data.match && o.data.match.date) || o.idx.date || "").trim();
+  var venue = String((o.data.match && o.data.match.venue) || o.idx.venue || "").trim();
+  if(!matchName) qualFail("The qualifier export has no match name.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) qualFail("The qualifier export has no valid match date.");
+  var np = 0, nf = 0, nd = 0;
+  results.forEach(function(r){ if(!r || typeof r !== "object") qualFail("The qualifier export has an invalid shooter row.");
+    if(!String(r.name || "").trim()) qualFail("The qualifier export has a shooter with no name.");
+    if(r.status === "PASS") np++; else if(r.status === "FAIL") nf++; else nd++; });
+  return { id: id, raw: o, matchName: matchName.slice(0, 200), date: date.slice(0, 20), venue: venue.slice(0, 120),
+    shooters: results.length, stages: Array.isArray(o.data.qualifier && o.data.qualifier.checks) ? o.data.qualifier.checks.length : (+o.idx.stages || 0),
+    pass: np, fail: nf, other: nd };
+}
+function qualBuildDocs(parsed, uid, at){
+  var src = qualStrip(JSON.parse(JSON.stringify(parsed.raw.data)));
+  var q = src.qualifier || {}, results = (src.results || []).map(function(r){
+    return { name: String(r.name || "").trim().slice(0, 80), division: String(r.division || "").slice(0, 40), pf: String(r.pf || "").slice(0, 20),
+      category: String(r.category || "").slice(0, 40), class: String(r.class || "").slice(0, 40), squad: String(r.squad || "").slice(0, 20),
+      status: r.status === "PASS" || r.status === "FAIL" ? r.status : "INCOMPLETE", points: r.points == null ? null : +r.points,
+      hits: r.hits && typeof r.hits === "object" ? r.hits : {}, par: Array.isArray(r.par) ? r.par : [], reasons: Array.isArray(r.reasons) ? r.reasons.map(function(x){ return String(x).slice(0, 200); }) : [] };
+  });
+  var data = { v: 1, kind: "qualifier", publishedAt: at, match: { name: parsed.matchName, date: parsed.date, venue: parsed.venue },
+    qualifier: { id: String(q.id || "").slice(0, 40), version: String(q.version || "").slice(0, 20), name: String(q.name || "").slice(0, 120),
+      short: String(q.short || "").slice(0, 40), rounds: +q.rounds || 0, maxPoints: +q.maxPoints || 0, minPoints: +q.minPoints || 0,
+      zones: Array.isArray(q.zones) ? q.zones.map(function(z){ return { id: String(z.id || "").slice(0, 20), label: String(z.label || "").slice(0, 40), points: +z.points || 0 }; }) : [],
+      checks: Array.isArray(q.checks) ? q.checks.map(function(c){ return { key: String(c.key || "").slice(0, 20), label: String(c.label || "").slice(0, 80), par: +c.par || 0 }; }) : [] },
+    results: results, sheets: [], stages: [] };
+  var json = JSON.stringify(data);
+  if(json.length > ARCH_MAX) qualFail("This qualifier is too large for the archive (" + Math.round(json.length / 1024) + " KB).");
+  /* idx.kind omitted: current live rules hasOnly the keys below */
+  var idx = { v: 1, matchName: parsed.matchName, date: parsed.date, venue: parsed.venue, publishedAt: at, hidden: false, createdBy: uid, shooters: results.length, stages: data.qualifier.checks.length || parsed.stages || 0 };
+  return { id: parsed.id, idx: idx, data: data, json: json };
+}
+function archiveQualURL(id){ return new URL("archive.html#m=" + encodeURIComponent(id), location.href).href; }
+function archiveQualHTML(){
+  var p = ARCHQUAL.pending, last = ARCHQUAL.last, h = '<div id="archQual" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">' +
+    '<h3 style="margin:0 0 6px">Qualifier results</h3>' +
+    '<p class="small muted">Publish a Spectre Qualifier <b>Export results (JSON)</b> file to the members’ archive. Qualifier shoots are listed with a Qualifier badge and are not counted in the season standings. ID numbers, cell numbers and e-mail addresses are never published.</p>' +
+    '<input type="file" id="archQualFile" accept=".json,application/json" hidden>' +
+    '<button type="button" class="wide" id="archQualPick">Publish qualifier JSON</button>';
+  if(p){
+    h += '<div class="msg info" id="archQualConfirm" style="margin-top:8px"><b>' + (p.update ? "Update archive entry" : "Create archive entry") + '</b><br>' +
+      esc(p.matchName) + '<br><span class="small">' + esc(p.date) + (p.venue ? " · " + esc(p.venue) : "") + " · " + p.shooters + " shooters · " + p.pass + " pass · " + p.fail + " fail" + (p.other ? " · " + p.other + " not finished" : "") +
+      "<br>" + (p.update ? "This will update the existing archive entry " : "This will create a new archive entry ") + "<b>" + esc(p.id) + "</b>.</span></div>" +
+      '<div class="grid2" style="margin-top:8px"><button type="button" class="primary" id="archQualGo">' + (p.update ? "Update qualifier" : "Publish qualifier") + '</button><button type="button" id="archQualCancel">Cancel</button></div>';
+  }
+  if(last && last.id) h += '<p class="small" id="archQualDone">Published ' + esc(last.matchName) + ' · <a href="' + esc(archiveQualURL(last.id)) + '" target="_blank" rel="noopener">open archive.html#m=' + esc(last.id) + '</a></p>';
+  return h + '</div>';
+}
+function archiveQualReadFile(file){
+  if(!file) return Promise.reject(new Error("Choose a Spectre Qualifier JSON file."));
+  if(file.size > ARCH_MAX) return Promise.reject(new Error("This file is too large for the archive (" + Math.round(file.size / 1024) + " KB)."));
+  var read = file.text ? file.text() : new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result || "")); }; r.onerror = function(){ rej(new Error("Could not read the file.")); }; r.readAsText(file); });
+  return read.then(function(txt){
+    var parsed = qualParseExport(txt);
+    return syncTransport().then(function(t){ return t.signIn().then(function(){ return t.getArchive ? t.getArchive(parsed.id) : null; }); }).then(function(ex){
+      parsed.update = !!ex; ARCHQUAL.pending = parsed; render(); return parsed;
+    }, function(){ parsed.update = false; ARCHQUAL.pending = parsed; render(); return parsed; });
+  });
+}
+function archiveQualPublish(){
+  var p = ARCHQUAL.pending; if(!p) return Promise.reject(new Error("Choose a qualifier JSON file first."));
+  if(!syncConfigured()) return Promise.reject(new Error("The archive needs the Firebase project (live sync set-up)."));
+  var at = nowISO();
+  return syncTransport().then(function(t){ return t.signIn().then(function(uid){
+    var chk = t.isPublisher ? t.isPublisher(uid).catch(function(){ return false; }) : Promise.resolve(true);
+    return chk.then(function(ok){ ARCHRT.uid = uid; ARCHRT.pub = ok; archiveRemember();
+      if(!ok) throw new Error("This phone is not allowed to publish to the archive yet. Publisher ID: " + uid + " – add it in the Firebase console (Firestore › publishers).");
+      var docs = qualBuildDocs(p, uid, at);
+      return t.putArchive(docs.id, docs.idx).then(function(){ return t.putArchiveData(docs.id, { v: 1, data: docs.json }); }).then(function(){ return docs; });
+    });
+  }); }).then(function(docs){
+    ARCHQUAL.pending = null; ARCHQUAL.last = { id: docs.id, matchName: docs.idx.matchName, at: at };
+    toast("Published qualifier to the archive"); render(); return docs.id;
+  });
 }
 function archivePaint(){ var w = $("archWho"); if(w) w.outerHTML = archivePubLine(); }
 /* confirm, then publish / update */
@@ -3801,7 +3909,13 @@ function archiveBind(){
     if(b.id === "archRecheck"){ ARCHRT.pub = null; archiveCheckPub(); }
     if(b.id === "archCopy"){ try{ navigator.clipboard.writeText(ARCHRT.uid).then(function(){ toast("Publisher ID copied"); }); }catch(er){} }
     if(b.id === "archUnpub") ask("Remove this match from the members\u2019 archive?", { ok: "Unpublish", okClass: "danger" }).then(function(ok){ if(ok) archivePublish(true).then(function(){ toast("Removed from the archive"); render(); }).catch(function(er){ alertMsg(er.message); }); });
+    if(b.id === "archQualPick"){ var f = $("archQualFile"); if(f) f.click(); }
+    if(b.id === "archQualCancel"){ ARCHQUAL.pending = null; render(); }
+    if(b.id === "archQualGo") archiveQualPublish().catch(function(er){ alertMsg(er.message); archivePaint(); });
   };
+  var qf = $("archQualFile");
+  if(qf) qf.onchange = function(){ var file = qf.files && qf.files[0]; qf.value = ""; if(!file) return;
+    archiveQualReadFile(file).catch(function(er){ ARCHQUAL.pending = null; alertMsg(er.message); }); };
 }
 /* ===================== Data protection: persistent storage + backup reminders =====================
    Match data lives only in this browser's storage (localStorage + IndexedDB for signatures). This module:
@@ -4075,7 +4189,7 @@ function boot(){
   if(!S.device.name && !U.draft) setTimeout(function(){ if(!S.device.name) ask("Welcome to Spectre Scoring.\nName this phone (e.g. Main – Gideon, RO Stage 2). Scores entered here are stamped with this name when nobody is signed in:", { input: true, ok: "Save", cancel: "Later", keepInput: true, checks: [{ label: "Large text (easier to read in sunlight)", on: !!PREFS.big, v: "big" }] }).then(function(v){ var bx = document.querySelector('#mExtra [data-i="0"]'); if(bx && !!bx.checked !== !!PREFS.big){ PREFS.big = !!bx.checked; savePrefs(); } if(v && v.trim()){ S.device.name = v.trim(); saveState(); } render(); }); }, 300);
   if("serviceWorker" in navigator && location.protocol !== "file:") setupUpdates();
 }
-window.SSS = { roTick: { on: roTickShooter, off: roUntickShooter, of: roOfShooter, name: roName }, get S(){ return S; }, U: U, calcScore: calcScore, stageResults: stageResults, matchResults: matchResults, overallViews: overallViews, regEntryDivs: typeof regEntryDivs !== "undefined" ? regEntryDivs : null, readDesignerFile: readDesignerFile, addStages: addStages, readShootersCSV: readShootersCSV, addShooters: addShooters, newScore: newScore, commitScore: commitScore, undoLast: undoLast, targetSpec: targetSpec, makeStagePack: makeStagePack, makeScoresPack: makeScoresPack, applyStagePack: applyStagePack, mergeScoresPack: mergeScoresPack, resolveConflict: resolveConflict, qrEncodePack: qrEncodePack, qrParse: qrParse, qrJoin: qrJoin, scanFeed: scanFeed, scanReset: scanReset, qrSVG: qrSVG, resultsCSV: resultsCSV, saveState: saveState, clearAll: clearAll, render: render, importFileText: importFileText, makeBackup: makeBackup, restoreBackup: restoreBackup, sigGet: sigGet, matchMethod: matchMethod, stageById: stageById, shooterById: shooterById, skey: skey, reg: { get state(){ return REG; }, rt: REGRT, create: regCreate, open: regOpenCode, toShooters: regToShooters, importNow: regImport, set: regOrgSet, update: regUpdate }, sync: { get state(){ return SYNC; }, publish: syncPublishResults, viewJoin: syncViewJoin, get results(){ return SYNCRT.results; }, snapshot: resultsSnapshot, rt: SYNCRT, create: syncCreate, join: syncJoin, leave: syncLeave, flush: syncFlush, pending: syncPending, onScores: syncOnScores, start: syncStart, label: syncLabel, configured: syncConfigured }, setS: function(x){ S = x; }, sheets: { data: sheetData }, roles: { add: roAdd, set: roSetStages, remove: roRemove, map: rolesMap, byId: roById, code: roCode, parse: roParseCode, officer: officerName }, archive: { publish: archivePublish, payload: archivePayload, url: archiveURL, progress: archiveProgress, checkPub: archiveCheckPub, rt: ARCHRT }, host: { get state(){ return HOST; }, on: hostOn, refresh: hostRefresh, take: typeof syncTake === "function" ? syncTake : null, release: typeof syncRelease === "function" ? syncRelease : null, claimReg: typeof regClaim === "function" ? regClaim : null }, split: { plan: splitPlan, dialog: splitDialog, move: moveShooters, undo: undoSquads } };
+window.SSS = { roTick: { on: roTickShooter, off: roUntickShooter, of: roOfShooter, name: roName }, get S(){ return S; }, U: U, calcScore: calcScore, stageResults: stageResults, matchResults: matchResults, overallViews: overallViews, regEntryDivs: typeof regEntryDivs !== "undefined" ? regEntryDivs : null, readDesignerFile: readDesignerFile, addStages: addStages, readShootersCSV: readShootersCSV, addShooters: addShooters, newScore: newScore, commitScore: commitScore, undoLast: undoLast, targetSpec: targetSpec, makeStagePack: makeStagePack, makeScoresPack: makeScoresPack, applyStagePack: applyStagePack, mergeScoresPack: mergeScoresPack, resolveConflict: resolveConflict, qrEncodePack: qrEncodePack, qrParse: qrParse, qrJoin: qrJoin, scanFeed: scanFeed, scanReset: scanReset, qrSVG: qrSVG, resultsCSV: resultsCSV, saveState: saveState, clearAll: clearAll, render: render, importFileText: importFileText, makeBackup: makeBackup, restoreBackup: restoreBackup, sigGet: sigGet, matchMethod: matchMethod, stageById: stageById, shooterById: shooterById, skey: skey, reg: { get state(){ return REG; }, rt: REGRT, create: regCreate, open: regOpenCode, toShooters: regToShooters, importNow: regImport, set: regOrgSet, update: regUpdate }, sync: { get state(){ return SYNC; }, publish: syncPublishResults, viewJoin: syncViewJoin, get results(){ return SYNCRT.results; }, snapshot: resultsSnapshot, rt: SYNCRT, create: syncCreate, join: syncJoin, leave: syncLeave, flush: syncFlush, pending: syncPending, onScores: syncOnScores, start: syncStart, label: syncLabel, configured: syncConfigured }, setS: function(x){ S = x; }, sheets: { data: sheetData }, roles: { add: roAdd, set: roSetStages, remove: roRemove, map: rolesMap, byId: roById, code: roCode, parse: roParseCode, officer: officerName }, archive: { publish: archivePublish, payload: archivePayload, url: archiveURL, progress: archiveProgress, checkPub: archiveCheckPub, rt: ARCHRT, qual: { parse: qualParseExport, build: qualBuildDocs, strip: qualStrip, read: archiveQualReadFile, publish: archiveQualPublish, pending: function(){ return ARCHQUAL.pending; }, last: function(){ return ARCHQUAL.last; }, max: ARCH_MAX } }, host: { get state(){ return HOST; }, on: hostOn, refresh: hostRefresh, take: typeof syncTake === "function" ? syncTake : null, release: typeof syncRelease === "function" ? syncRelease : null, claimReg: typeof regClaim === "function" ? regClaim : null }, split: { plan: splitPlan, dialog: splitDialog, move: moveShooters, undo: undoSquads } };
 document.addEventListener("DOMContentLoaded", boot);
 
 /* updates: a new version (new sw.js build hash) installs in the background; the user is told and reloads when ready */

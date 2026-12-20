@@ -12,7 +12,9 @@ Offline match-scoring app (PWA) for Spectre Tactical Shooting, the companion to 
 data model, migration, hit requirements and SVG renderer (the designer itself is not changed). QR: qrcode-generator (MIT) and jsQR (Apache-2.0).
 
 ## Tests
-`t/run-all.sh` (needs the local server: `python3 -m http.server 8765` in a folder that links `spectre-score/`). WebKit iPhone SE / 13 / 15 Pro Max and Chromium Pixel 5 / 7.
+`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names.
+
+A match director or archive publisher can publish a Spectre Qualifier **Export results (JSON)** file from the Score sheet archive card (**Publish qualifier JSON**). The file is validated, sensitive fields are stripped, and the record is written to `archive/{id}` and `archive/{id}/data/main`. Current live rules do not allow `kind` on the archive index, so the index omits `kind` and `data.kind` stays `"qualifier"`.
 
 ## Notes
 - Data lives on the phone (localStorage; signatures in IndexedDB). Install it to the Home Screen on iPhone: Safari can clear storage for sites that are not installed and not used for 7 days. Export a backup after each stage.

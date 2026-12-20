@@ -1,0 +1,102 @@
+{
+  "app": "spectre-qualifier",
+  "kind": "qualifier-results",
+  "schema": 2,
+  "exportedAt": "2026-12-20T06:53:33.000Z",
+  "id": "Q20261219TEST01",
+  "idx": {
+    "v": 1,
+    "kind": "qualifier",
+    "matchName": "Synthetic Qualifier Shoot",
+    "date": "2026-12-19",
+    "venue": "TEST RANGE",
+    "publishedAt": "2026-12-20T06:53:33.000Z",
+    "hidden": false,
+    "createdBy": "",
+    "shooters": 3,
+    "stages": 2
+  },
+  "data": {
+    "v": 1,
+    "kind": "qualifier",
+    "publishedAt": "2026-12-20T06:53:33.000Z",
+    "match": {
+      "name": "Synthetic Qualifier Shoot",
+      "date": "2026-12-19",
+      "venue": "TEST RANGE"
+    },
+    "qualifier": {
+      "id": "fam-tpc",
+      "version": "2019.1",
+      "name": "Federal Air Marshal Tactical Pistol Course",
+      "short": "FAM TPC",
+      "rounds": 30,
+      "maxPoints": 150,
+      "minPoints": 135,
+      "zones": [
+        { "id": "inner", "label": "Inner bottle", "points": 5 },
+        { "id": "outer", "label": "Outer bottle", "points": 2 },
+        { "id": "miss", "label": "Miss", "points": 0 }
+      ],
+      "checks": [
+        { "key": "s1", "label": "Stage 1 (Concealed Draw)", "par": 3.3 },
+        { "key": "s2", "label": "Stage 2 (Double Tap)", "par": 2.7 }
+      ]
+    },
+    "results": [
+      {
+        "name": "Alex Example",
+        "division": "SCP",
+        "pf": "minor",
+        "category": "Open",
+        "class": "",
+        "squad": "",
+        "status": "PASS",
+        "points": 140,
+        "hits": { "inner": 26, "outer": 4, "miss": 0 },
+        "par": [
+          { "key": "s1", "flag": "within", "time": null },
+          { "key": "s2", "flag": "within", "time": null }
+        ],
+        "reasons": [],
+        "email": "alex@example.test",
+        "cell": "0821234567",
+        "idNumber": "8001015009087"
+      },
+      {
+        "name": "Blair Sample",
+        "division": "SSP",
+        "pf": "minor",
+        "category": "Open",
+        "class": "",
+        "squad": "",
+        "status": "FAIL",
+        "points": 110,
+        "hits": { "inner": 18, "outer": 10, "miss": 2 },
+        "par": [
+          { "key": "s1", "flag": "over", "time": null },
+          { "key": "s2", "flag": "over", "time": null }
+        ],
+        "reasons": ["Points short: 110 / 135"]
+      },
+      {
+        "name": "Casey Fixture",
+        "division": "SPP",
+        "pf": "minor",
+        "category": "Senior",
+        "class": "",
+        "squad": "",
+        "status": "FAIL",
+        "points": 120,
+        "hits": { "inner": 20, "outer": 8, "miss": 2 },
+        "par": [
+          { "key": "s1", "flag": "within", "time": null },
+          { "key": "s2", "flag": "over", "time": null }
+        ],
+        "reasons": ["Points short: 120 / 135"]
+      }
+    ],
+    "sheets": [],
+    "stages": []
+  }
+}
