@@ -278,7 +278,7 @@ function sheetRender(d, sigs, printed){
   if(ov) h += '<table class="shtot"><tr><th>Match total</th><td><b>' + e(ov.total) + '</b></td><th>Overall place</th><td><b>' + e(sheetPlace(ov.place)) + '</b>' + (ov.of && /^\d/.test(sheetPlace(ov.place)) ? ' of ' + e(ov.of) : "") + '</td></tr></table>';
   if(fns.length) h += '<ol class="shfn">' + fns.map(function(f){ return '<li>Stage ' + e(f.no) + ': ' + e(f.text) + '</li>'; }).join("") + '</ol>';
   if(m.note) h += '<div class="shmnote"><b>Match note:</b> ' + e(m.note) + '</div>';
-  if((d.rows || []).concat(ov ? [ov] : []).some(function(r){ return sheetPlace(r.place) !== r.place; })) h += '<div class="shnote">Places on this older record were by class; class ranking is no longer used, so see the published match results for the open ranking.</div>';
+  if((d.rows || []).concat(ov ? [ov] : []).some(function(r){ return sheetPlace(r.place) !== r.place; })) h += '<div class="shnote">Places on this older record were by class. The published match results remain the record for that shoot.</div>';
   h += '<div class="shnote">' + (ov ? e(ov.label) + ' · ' : "") + e(d.method || "") + '. Every score is stamped digitally on the scoring phone with the Range Officer’s name and the time' + (anySig ? '; e-sig. = the shooter’s signature captured on the scoring phone' : "") + '.</div>';
   h += '<div class="shfoot">Spectre Scoring ' + e(d.ver || "") + (printed ? ' · ' + e(printed) : "") + (d.vt && typeof spVerifyBlock === "function" ? spVerifyBlock(d.vt) : "") + '</div></div>';
   return h;
