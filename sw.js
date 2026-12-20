@@ -1,6 +1,6 @@
 /* Spectre Scoring service worker: caches the whole app for full offline use. Relative URLs, so it works from any sub-path. */
-var CACHE = "spectre-scoring-d9814c5f48e1";
-var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./indemnity-pdf.js", "./indemnity-form.pdf", "./jsqr.js", "./archive.html", "./verify.html"]; /* jsqr.js: scan fallback; archive/verify open offline with a no-signal notice */ /* indemnity forms work with no signal */
+var CACHE = "spectre-scoring-html2027web";
+var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./indemnity-pdf.js", "./indemnity-form.pdf", "./jsqr.js", "./archive.html", "./verify.html", "./starter-kit.html", "./rules.html", "./fonts/Barlow-Regular.ttf", "./fonts/Barlow-Medium.ttf", "./fonts/Barlow-SemiBold.ttf", "./fonts/Barlow-Bold.ttf", "./fonts/Barlow-Italic.ttf", "./fonts/BarlowCondensed-Bold.ttf", "./fonts/BarlowCondensed-ExtraBold.ttf"]; /* jsqr.js: scan fallback; archive/verify open offline with a no-signal notice */ /* indemnity forms work with no signal */ /* starter-kit.html / rules.html and local Barlow fonts work offline at the range */
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES.map(function(f){ return new Request(f, { cache: "reload" }); })); }));
   /* no automatic skipWaiting: an installed phone keeps the running version until the user taps "Reload" (keeps a score entry safe) */
