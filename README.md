@@ -21,7 +21,7 @@ A match director or archive publisher can publish a Spectre Qualifier **Export r
 - The QR camera scanner needs HTTPS (GitHub Pages is fine). Files always work.
 
 ## Scoring and ranking rules (Third Edition, effective 2027)
-Rulebooks: `spectre-starter-kit-2027.pdf` (2027 Third Edition Starter Kit, Dark Mode Screen Edition), `spectre-rules-2027-screen.pdf` (Third Edition Screen Read Version, for phone and screen viewing) and `spectre-rules-2027.pdf` (Third Edition Print Version). `spectre-rules-2026.pdf` is kept for historical matches.
+Rulebooks: `spectre-starter-kit-2027.pdf` (2027 Third Edition Starter Kit, Dark Mode Screen Edition), `spectre-rules-2027-screen.pdf` (Third Edition Screen Read Version, for phone and screen viewing) and `spectre-rules-2027.pdf` (Third Edition Print Version).
 - One scoring model per match: importing a stage with the other model (or a file mixing both) is blocked.
   Negative match: total time, lowest wins. Positive match: total points, highest wins (equal stage points: faster time ahead).
 - Score summary (§4.2.4): Time + 1(PZ I) + 3(PZ II) + 7(Misses) + 7(No-shoots) + 3(Procedurals) − Cover bonus.
