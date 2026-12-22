@@ -43,8 +43,9 @@ ul.shooters li{border-top:1px solid var(--border);padding:8px 0;display:flex;gap
 .packbtn{display:block;width:100%;margin:0;padding:14px 16px;border-radius:10px;border:0;background:#d6a92a;color:#14284b;font-weight:800;font-size:1.05em;text-align:center;cursor:pointer}
 .packbtn small{display:block;font-weight:500;font-size:.78em;margin-top:2px}
 
-.anav{display:flex;gap:4px;background:#0e1d38;padding:0 12px}
-.anav a{color:#fff;text-decoration:none;padding:10px 16px;font-weight:700;border-bottom:3px solid transparent}
+.anav{display:flex;gap:2px;background:#0e1d38;padding:0 8px;flex-wrap:wrap}
+.anav a{color:#fff;text-decoration:none;padding:10px 10px;font-weight:700;border-bottom:3px solid transparent}
+@media (max-width:640px){.anav a{padding:10px 8px;font-size:.92em}}
 .anav a.on{border-bottom-color:#d6a92a}
 #navUser{margin-left:auto;display:flex}.gate{max-width:440px;margin:0 auto}.gate input{width:100%;box-sizing:border-box;margin:2px 0 10px}table.mem{width:100%;border-collapse:collapse;font-size:14px}table.mem td,table.mem th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
 .mnote{margin-top:6px;padding:6px 8px;background:#fff8e1;border:1px solid #e8d48a;border-radius:6px;font-size:.9em;white-space:pre-wrap}
@@ -108,7 +109,7 @@ ul.hits{list-style:none;margin:8px 0 0;padding:0}ul.hits li{border-top:1px solid
 <script>(function(){ var shown = false; function u(){ var n = document.getElementById("offNote"); if(!n) return; if(navigator.onLine === false){ n.style.display = "block"; shown = true; } else { n.style.display = "none"; if(shown) location.reload(); } }
   window.addEventListener("offline", u); window.addEventListener("online", u); if(navigator.onLine === false){ shown = true; document.getElementById("offNote").style.display = "block"; } })();</script>
 <header><h1>Spectre Tactical Shooting – score sheet archive</h1><div class="sub">Published match results. Find your name to view or download your score sheet.</div></header>
-<nav class="anav noprint"><a href="#" id="navRes">Results</a><a href="#rules" id="navRules">Rules</a><a href="#att" id="navAtt">My attendance</a><span id="navUser"></span></nav>
+<nav class="anav noprint"><a href="#" id="navRes">Results</a><a href="#rules" id="navRules">Rules</a><a href="#att" id="navAtt">My attendance</a><a href="history.html" id="navHist">My history</a><span id="navUser"></span></nav>
 <main id="app"><div class="card">Loading…</div></main>
 <template id="rulesTpl"><div class="card rules">
 <h2>Club match rules</h2>
