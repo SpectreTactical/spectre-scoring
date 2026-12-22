@@ -67,6 +67,10 @@ h3{font-family:var(--cond);font-size:1.15em;margin:0 0 8px;text-transform:upperc
 .stcard{display:flex;gap:10px;align-items:stretch;width:100%;text-align:left;padding:8px;min-height:96px;border-radius:14px;margin:0 0 10px;background:var(--card)}
 .stcard .thumb{flex:0 0 110px;height:80px;border-radius:8px;background:#fff;border:1px solid var(--line);overflow:hidden}
 .stcard .thumb svg{width:100%;height:100%}
+.stsum{margin-top:6px;font-size:.85em;line-height:1.35}
+.stsum .k{font-weight:700}
+.defthumb{background:#fff;border-radius:10px;border:1px solid var(--line);margin:6px 0;min-height:120px;overflow:hidden}
+.defthumb svg{width:100%;height:auto;display:block;max-height:240px}
 .stcard .info{flex:1;min-width:0}
 .stcard .tt{font-family:var(--cond);font-size:1.2em;font-weight:800;line-height:1.1}
 .prog{height:8px;background:var(--chip);border-radius:8px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
@@ -1284,7 +1288,7 @@ function fixState(o){
   /* the old "Your name" box (S.device.officer) is gone: outside an RO role it moves into an empty phone name once, then is dropped.
      On an RO phone with a role it keeps holding the role name (set by roApplyRole). Saved score stamps are untouched. */
   if(!(o.role === "ro" && o.device.roId) && o.device.officer !== undefined){ var of = String(o.device.officer || "").trim(); if(of && !String(o.device.name || "").trim()) o.device.name = of.slice(0, 60); delete o.device.officer; }
-  o.stages = (o.stages || []).map(function(st){ var n = normalizeStage(st); n.no = st.no || 0; return n; });
+  o.stages = (o.stages || []).map(function(st){ var n = normalizeStage(st); n.no = st.no || 0; copyStageDefMeta(st, n); return n; });
   renumber(o);
   return o;
 }
@@ -1304,6 +1308,7 @@ function readDesignerFile(txt){
   if(!String(txt || "").trim()) throw new Error("The file is empty.");
   var raw; try{ raw = JSON.parse(txt); }catch(e){ throw new Error("The file is not valid JSON."); }
   if(!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("This file is not a Spectre Stage Designer match or stage.");
+  if(raw.kind === "stagedef") return readStageDef(raw);
   if(raw.app === SS_APP) throw new Error("This is a Spectre Scoring file (" + (raw.kind || "backup") + "). Use Import pack / Restore backup instead.");
   if(raw.app && raw.app !== APP_ID) throw new Error("This file is from a different app (" + raw.app + ").");
   if((+raw.version || 1) > SCHEMA) throw new Error("This file was made by a newer version of the Stage Designer.");
@@ -1318,6 +1323,170 @@ function readDesignerFile(txt){
   var ns = normalizeState(raw);
   ns.stages.forEach(function(s, i){ s.no = i + 1; });
   return { kind: "match", match: ns.match, stages: ns.stages };
+}
+/* Stage Designer hand-off: kind "stagedef" (v: 1). full is loaded through the designer-file path so layout, targets and hit requirements stay exact. */
+var STAGEDEF_PII_KEY = /^(idno|idnum|idnumber|said|rsaid|identity|identitynumber|passport|cell|cellno|cellphone|mobile|phone|tel|telephone|contact|contactno|email|emails|mail|shooters|shooter)$/i;
+function stripStageDefPii(o){
+  if(Array.isArray(o)) return o.map(stripStageDefPii);
+  if(o && typeof o === "object"){
+    var r = {}, k, nk;
+    for(k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      nk = String(k).replace(/[\s_-]/g, "");
+      if(STAGEDEF_PII_KEY.test(nk) || (typeof IDCELL_KEY !== "undefined" && IDCELL_KEY.test(nk))) continue;
+      r[k] = stripStageDefPii(o[k]);
+    }
+    return r;
+  }
+  return o;
+}
+function sanitizeThumbSvg(svg){
+  svg = String(svg || "").trim();
+  if(!svg || svg.toLowerCase().indexOf("<svg") < 0) return "";
+  var doc;
+  try{ doc = new DOMParser().parseFromString(svg, "image/svg+xml"); }catch(e){ return ""; }
+  if(!doc || doc.querySelector("parsererror")) return "";
+  var root = doc.documentElement;
+  if(!root || String(root.nodeName || "").toLowerCase() !== "svg") return "";
+  var drop = { script: 1, foreignobject: 1, iframe: 1, object: 1, embed: 1, link: 1, meta: 1 };
+  function badUrl(v){
+    v = String(v || "").trim();
+    if(!v) return false;
+    if(v.charAt(0) === "#") return false;
+    return true;
+  }
+  function walk(el){
+    if(!el || el.nodeType !== 1) return;
+    var name = String(el.nodeName || "").toLowerCase();
+    if(drop[name]){ if(el.parentNode) el.parentNode.removeChild(el); return; }
+    var attrs = Array.prototype.slice.call(el.attributes || []), i, a, an, av;
+    for(i = 0; i < attrs.length; i++){
+      a = attrs[i]; an = String(a.name || "").toLowerCase(); av = a.value;
+      if(an.indexOf("on") === 0){ el.removeAttribute(a.name); continue; }
+      if(an === "href" || an === "xlink:href" || an === "src" || an.slice(-5) === ":href"){
+        if(badUrl(av) || /^\s*javascript:/i.test(av)) el.removeAttribute(a.name);
+        continue;
+      }
+      if(/javascript:/i.test(av) || /data:text\/html/i.test(av)) el.removeAttribute(a.name);
+    }
+    Array.prototype.slice.call(el.childNodes).forEach(walk);
+  }
+  walk(root);
+  try{ return new XMLSerializer().serializeToString(root); }catch(e){ return ""; }
+}
+function numOrNull(v){ if(v === null || v === undefined || v === "") return null; var n = +v; return isFinite(n) ? n : null; }
+function normalizeStageDefSummary(sum, st){
+  sum = sum && typeof sum === "object" && !Array.isArray(sum) ? stripStageDefPii(sum) : {};
+  var t = sum.targets && typeof sum.targets === "object" ? sum.targets : sum;
+  var paper = numOrNull(t.paper != null ? t.paper : t.paperCount);
+  var steel = numOrNull(t.steel != null ? t.steel : t.steelCount);
+  var noshoot = numOrNull(t.noshoot != null ? t.noshoot : (t.noShoot != null ? t.noShoot : t.noshoots));
+  if(st){
+    if(paper == null) paper = st.items.filter(function(it){ return isPaper(it) && !isNoShoot(it); }).length;
+    if(steel == null) steel = st.items.filter(isSteel).length;
+    if(noshoot == null) noshoot = noShoots(st).length;
+  }
+  var rounds = numOrNull(sum.rounds);
+  if(rounds == null && st) rounds = stageTotal(st).rounds;
+  var rules = sum.rules;
+  if(Array.isArray(rules)) rules = rules.map(function(x){ return String(x || "").trim(); }).filter(Boolean);
+  else rules = rules == null || rules === "" ? [] : [String(rules)];
+  return {
+    paper: paper == null ? 0 : paper,
+    steel: steel == null ? 0 : steel,
+    noshoot: noshoot == null ? 0 : noshoot,
+    rounds: rounds,
+    roundsNote: sum.roundsNote == null ? "" : String(sum.roundsNote),
+    parTime: sum.parTime === undefined ? (st && st.parTime != null ? st.parTime : null) : (sum.parTime === null || sum.parTime === "" ? null : sum.parTime),
+    rules: rules
+  };
+}
+function copyStageDefMeta(from, to){
+  if(!from || !to) return to;
+  if(from.defSummary) to.defSummary = normalizeStageDefSummary(from.defSummary, to);
+  if(from.defThumb) to.defThumb = sanitizeThumbSvg(from.defThumb);
+  return to;
+}
+function fullToDesignerText(full){
+  if(typeof full === "string"){
+    try{ full = JSON.parse(full); }catch(e){ throw new Error("This stage definition’s full layout is not valid JSON."); }
+  }
+  if(!full || typeof full !== "object" || Array.isArray(full)) throw new Error("This stage definition has no stage layout in full.");
+  full = stripStageDefPii(full);
+  if(full.kind === "stagedef") throw new Error("This stage definition’s full layout is not a Stage Designer stage.");
+  if(full.kind === "stage" || (full.stage && typeof full.stage === "object" && !Array.isArray(full.stage) && !full.items)) return JSON.stringify(full);
+  if(full.match && Array.isArray(full.stages)) return JSON.stringify(full);
+  if(full.items || full.title || full.id) return JSON.stringify({ app: APP_ID, kind: "stage", version: full.version || SCHEMA, stage: full });
+  throw new Error("This stage definition has no stage layout in full.");
+}
+function readStageDef(raw){
+  raw = stripStageDefPii(raw || {});
+  var ver = raw.v != null ? raw.v : raw.version;
+  if(ver != null && +ver !== 1) throw new Error("This stage definition was made by a newer version of the Stage Designer hand-off.");
+  if(raw.app && raw.app !== APP_ID && raw.app !== SS_APP) throw new Error("This file is from a different app (" + raw.app + ").");
+  if(raw.full == null) throw new Error("This stage definition has no full layout.");
+  var res = readDesignerFile(fullToDesignerText(raw.full));
+  var summary = raw.summary, thumb = sanitizeThumbSvg(raw.thumb);
+  res.stages.forEach(function(st){
+    st.defSummary = normalizeStageDefSummary(summary, st);
+    if(thumb) st.defThumb = thumb;
+  });
+  return { kind: "stagedef", match: res.match, stages: res.stages, summary: res.stages[0] && res.stages[0].defSummary, thumb: thumb };
+}
+function decodeCompressedPayload(s){
+  s = String(s || "").replace(/\s+/g, "");
+  try{ s = decodeURIComponent(s); }catch(e){}
+  if(!s) return Promise.reject(new Error("This stage link is empty."));
+  if(s.charAt(0) === "{" || s.charAt(0) === "["){
+    try{ return Promise.resolve(JSON.parse(s)); }catch(e){ return Promise.reject(new Error("This stage link is damaged.")); }
+  }
+  var mode = s.charAt(0), body = s;
+  if(mode === "Z" || mode === "P") body = s.slice(1);
+  else mode = "";
+  var bytes;
+  try{ bytes = unb64u(body); }catch(e){ return Promise.reject(new Error("This stage link is damaged.")); }
+  function parseBytes(b){ return JSON.parse(new TextDecoder().decode(b)); }
+  function inflate(b){
+    if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("This phone cannot unpack a compressed stage link – use the file instead."));
+    return streamBytes(b, DecompressionStream).then(parseBytes);
+  }
+  if(mode === "P"){ try{ return Promise.resolve(parseBytes(bytes)); }catch(e){ return Promise.reject(new Error("This stage link is damaged.")); } }
+  if(mode === "Z") return inflate(bytes);
+  return inflate(bytes).catch(function(){ try{ return parseBytes(bytes); }catch(e){ throw new Error("This stage link could not be unpacked."); } });
+}
+function stagedefHashPayload(){
+  var h = String(location.hash || "");
+  var m = /(?:^#|&)stagedef=([^&]*)/.exec(h);
+  return m ? m[1] : "";
+}
+function clearStageDefHash(){
+  if(!stagedefHashPayload()) return;
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){ location.hash = ""; }
+}
+function importStageDefHash(){
+  var payload = stagedefHashPayload();
+  if(!payload) return Promise.resolve(false);
+  return decodeCompressedPayload(payload).then(function(obj){
+    clearStageDefHash();
+    return importObject(obj, "stage link");
+  }).catch(function(e){
+    clearStageDefHash();
+    return alertMsg("Could not open this stage link:\n" + e.message + "\nNothing was changed.");
+  });
+}
+function stageDefSummaryHTML(st){
+  var sum = st && st.defSummary; if(!sum) return "";
+  var bits = [];
+  bits.push('<span class="k">Paper</span> ' + esc(sum.paper));
+  bits.push('<span class="k">Steel</span> ' + esc(sum.steel));
+  bits.push('<span class="k">No-shoot</span> ' + esc(sum.noshoot));
+  if(sum.rounds != null) bits.push('<span class="k">Rounds</span> ' + esc(sum.rounds) + (sum.roundsNote ? " · " + esc(sum.roundsNote) : ""));
+  else if(sum.roundsNote) bits.push('<span class="k">Rounds</span> ' + esc(sum.roundsNote));
+  if(sum.parTime != null && sum.parTime !== "") bits.push('<span class="k">Par</span> ' + esc(sum.parTime) + " s");
+  var h = '<div class="stsum" data-stagedef-summary="1">' + bits.join(" · ");
+  if(sum.rules && sum.rules.length) h += '<div class="small muted" data-stagedef-rules="1">' + sum.rules.map(esc).join(" · ") + "</div>";
+  h += "</div>";
+  return h;
 }
 /* add / replace stages: a stage with the same id is replaced (re-exported after editing), others are added */
 function addStages(res){
@@ -1875,6 +2044,7 @@ function makeBackup(){
 }
 function parsePackText(txt){
   var raw; try{ raw = JSON.parse(txt); }catch(e){ throw new Error("The file is not valid JSON."); }
+  if(raw && raw.kind === "stagedef") return { designer: true, raw: raw };
   if(!raw || raw.app !== SS_APP) {
     if(raw && (raw.app === APP_ID || (raw.match && raw.stages))) return { designer: true, raw: raw };
     throw new Error("This is not a Spectre Scoring file.");
@@ -1892,7 +2062,7 @@ function applyStagePack(p, force, asMain){
   var dev = S.device;
   if(other){ S = blankState(); S.device = dev; UNDO = []; saveUndo(); }
   S.matchId = p.matchId; S.match = p.match;
-  p.stages.forEach(function(st){ var n = normalizeStage(st); n.no = st.no; var ex = stageById(n.id); if(ex) S.stages[S.stages.indexOf(ex)] = n; else S.stages.push(n); });
+  p.stages.forEach(function(st){ var n = normalizeStage(st); n.no = st.no; copyStageDefMeta(st, n); var ex = stageById(n.id); if(ex) S.stages[S.stages.indexOf(ex)] = n; else S.stages.push(n); });
   renumber();
   p.shooters.forEach(function(sh){ var ex = shooterById(sh.id); if(ex) Object.assign(ex, sh); else S.shooters.push(clone(sh)); });
   if(asMain){ S.role = "main"; S.ro = null; delete S.device.roId; }
@@ -2014,7 +2184,10 @@ function render(){
   else if(U.tab === "shooters") renderShooters();
   else renderMatch();
 }
-function thumb(st, w, h){ try{ return diagramSVG(st, w || 110, h || 80, {}); }catch(e){ return ""; } }
+function thumb(st, w, h){
+  if(st && st.defThumb){ var clean = sanitizeThumbSvg(st.defThumb); if(clean) return clean; }
+  try{ return diagramSVG(st, w || 110, h || 80, {}); }catch(e){ return ""; }
+}
 function stageChips(st){
   var m = stageModel(st), tot = stageTotal(st);
   return '<span class="chip">' + esc(st.division) + '</span><span class="chip">' + esc(MODELS[st.scoring].n) + '</span>' +
@@ -2032,7 +2205,7 @@ function renderStages(){
   if(!S.shooters.length && list.length) h += '<div class="msg warn">No shooters yet – add them on the Shooters tab.</div>';
   list.forEach(function(st){
     var n = scoredCount(st), N = S.shooters.length;
-    h += '<button type="button" class="stcard" data-stage="' + st.id + '"><div class="thumb">' + thumb(st) + '</div><div class="info"><div class="tt">Stage ' + st.no + ' – ' + esc(st.title) + '</div><div>' + stageChips(st) + '</div>' + (stCancelled(st) ? '<div class="small"><span class="badge bad">Cancelled</span> not counted</div>' : '<div class="small muted">' + n + ' / ' + N + ' scored</div>') + '<div class="prog"><i style="width:' + (N ? Math.round(n / N * 100) : 0) + '%"></i></div></div></button>';
+    h += '<button type="button" class="stcard" data-stage="' + st.id + '"><div class="thumb">' + thumb(st) + '</div><div class="info"><div class="tt">Stage ' + st.no + ' – ' + esc(st.title) + '</div><div>' + stageChips(st) + '</div>' + stageDefSummaryHTML(st) + (stCancelled(st) ? '<div class="small"><span class="badge bad">Cancelled</span> not counted</div>' : '<div class="small muted">' + n + ' / ' + N + ' scored</div>') + '<div class="prog"><i style="width:' + (N ? Math.round(n / N * 100) : 0) + '%"></i></div></div></button>';
   });
   view().innerHTML = h;
 }
@@ -2047,6 +2220,7 @@ function renderPick(){
   var st = stageById(U.stage), order = squadSorted(S.shooters), nx = nextUp(st);
   var h = '<div class="row"><button type="button" class="slim" data-act="stages">‹ Stages</button><div class="grow"><b>Stage ' + st.no + ' – ' + esc(st.title) + '</b></div></div>';
   h += '<div class="small" style="margin:6px 0">' + stageChips(st) + '</div>';
+  if(st.defSummary) h += '<div class="card" data-stagedef-card="1"><h3>Stage summary</h3>' + stageDefSummaryHTML(st) + (st.defThumb ? '<div class="defthumb">' + thumb(st, 160, 110) + '</div>' : "") + '</div>';
   if(stCancelled(st)) h += '<div class="msg bad"><b>Stage cancelled</b> – not counted in the match. Scores entered here are kept but ignored unless the stage is reinstated.</div>';
   h += '<details class="card"><summary>Stage diagram &amp; targets</summary><div class="diag">' + thumb(st, 160, 110) + '</div><ul class="list-plain small">' + stageTargets(st).map(function(t){ var sp = targetSpec(st, t); return "<li><b>" + esc(sp.label) + "</b> " + esc(sp.type) + " – " + esc(sp.req.text) + "</li>"; }).join("") + noShoots(st).map(function(n){ return "<li><b>" + esc(n.label) + "</b> " + esc(n.text) + "</li>"; }).join("") + '</ul></details>';
   if(order.length > 8) h += '<input id="shFilter" placeholder="Find shooter…" value="' + esc(U.filter) + '" autocomplete="off">';
@@ -2397,7 +2571,7 @@ function renderMatch(){
     '<label>Name</label><input id="mName" value="' + esc(S.match.name) + '"><div class="grid2"><div><label>Date</label><input id="mDate" type="date" value="' + esc(S.match.date) + '"></div><div><label>Match Director</label><input id="mMd" value="' + esc(S.match.md) + '"></div></div><label>Venue</label><input id="mVenue" value="' + esc(S.match.venue) + '"><div class="grid2"><div><label for="mScorer">Scorer(s) on the results pack</label><input id="mScorer" value="' + esc(S.match.scorer || "") + '" placeholder="blank = names on the scores"></div><div><label>Venue short name</label><input id="mVenueTag" value="' + esc(S.match.venueTag || "") + '" placeholder="e.g. SWPC"></div></div>') + '</div>';
   h += notesCard();
   h += '<div class="card"><h3>This phone</h3><label for="devName">Phone name</label><input id="devName" value="' + esc(S.device.name) + '" placeholder="e.g. Main – Gideon"><p class="small muted" style="margin:4px 0 0">Shown on packs, in the live room and on every score. It is also the “Scored by” name when nobody is signed in (RO login or match director) – so include your name, e.g. “Main – Gideon”.</p><div class="small" id="stampAs" style="margin-top:6px">Scores entered here are stamped: <b>' + esc(officerName() || "–") + '</b> <span class="muted">(' + esc(officerSource()) + ')</span></div><div class="small muted" style="margin-top:6px">Scoring model: <b>' + esc(matchModel() || "–") + '</b>' + (isMultiGun() ? " · multi-gun (open rankings)" : "") + '<br>Role: <b>' + (ro ? "RO phone" : "Main phone") + '</b>' + (ro && S.ro ? " – stages " + S.stages.filter(function(s){ return S.ro.assigned.indexOf(s.id) >= 0; }).map(function(s){ return s.no; }).join(", ") + (S.ro.main ? ", from " + esc(S.ro.main) : "") : "") + '</div>' + (ro && !SYNC.on ? '<button type="button" class="wide" style="margin-top:8px" data-act="makemain">Make this the main phone…</button>' : "") + '</div>';
-  h += '<div class="card"><h3>Import</h3><button type="button" class="primary wide" data-act="import">Import a file…</button><p class="small muted">Stage Designer match or stage file (any version), shooters CSV, a stage pack, a scores pack or a backup – the type is detected.</p><button type="button" class="wide" data-act="scan">Scan QR codes…</button></div>';
+  h += '<div class="card"><h3>Import</h3><button type="button" class="primary wide" data-act="import">Import a file…</button><p class="small muted">Stage Designer match, stage or stage-definition file (any version), shooters CSV, a stage pack, a scores pack or a backup – the type is detected. A stage link (#stagedef=…) also imports here.</p><button type="button" class="wide" data-act="scan">Scan QR codes…</button></div>';
   if(!ro){
     h += '<div class="card"><h3>Stages (' + S.stages.length + ')</h3>' + (S.stages.length ? '<ul class="list-plain">' + S.stages.map(function(st){ return '<li class="row"><span class="grow"><b>Stage ' + st.no + '</b> – ' + esc(st.title) + (stCancelled(st) ? ' <span class="badge bad">Cancelled</span>' : '') + '<br><span class="small muted">' + st.division + ' · ' + MODELS[st.scoring].n + ' · ' + stageTotal(st).rounds + ' rds · ' + scoredCount(st) + ' scored' + (stCancelled(st) ? ' · not counted' : '') + '</span></span>' + '<button type="button" class="slim" data-cxst="' + st.id + '">' + (stCancelled(st) ? 'Reinstate' : 'Cancel stage') + '</button> <button type="button" class="slim" data-covst="' + st.id + '"' + (coverOn(st) ? '' : ' hidden') + '>Cover items' + (coverItemsOf(st) != null ? ' (' + coverItemsOf(st) + ')' : '') + '</button>' + '<button type="button" class="slim danger" data-delst="' + st.id + '">Remove</button></li>'; }).join("") + '</ul>' + '<div style="margin-top:18px;border-top:1px solid #8884;padding-top:12px"><button type="button" class="danger wide" data-act="clearst">Clear stages…</button></div>' : '<p class="muted">None yet – import the Stage Designer match file.</p>') + '</div>';
     h += '<div class="card"><h3>RO phones without live sync</h3><p class="small muted">Give each RO phone a stage pack; it scores offline and sends a scores pack back, which this phone merges. Usually up to 3 phones.</p><button type="button" class="wide primary" data-act="stagepack"' + (S.stages.length ? "" : " disabled") + '>Make a stage pack for an RO phone…</button>' +
@@ -2551,8 +2725,11 @@ function importObject(obj, name, txt){
     var p = parsePackText(txt || JSON.stringify(obj));
     if(p.designer){
       if(S.role === "ro") return alertMsg("This is an RO phone: stages come from the main phone’s stage pack.");
-      var res = readDesignerFile(txt || JSON.stringify(obj)), r = addStages(res); saveState(); render();
-      return alertMsg((res.kind === "stage" ? "Stage file" : "Match file") + " " + name + ": " + r.added + " stage(s) added" + (r.replaced ? ", " + r.replaced + " updated" : "") + "." + (r.warn.length ? "\n\n⚠ " + r.warn.join("\n⚠ ") : ""));
+      var res = readDesignerFile(txt || JSON.stringify(obj)), r = addStages(res); saveState();
+      if(res.kind === "stagedef" && res.stages[0]){ U.tab = "score"; U.screen = "shooters"; U.stage = res.stages[0].id; }
+      render();
+      var label = res.kind === "stagedef" ? "Stage definition" : res.kind === "stage" ? "Stage file" : "Match file";
+      return alertMsg(label + " " + name + ": " + r.added + " stage(s) added" + (r.replaced ? ", " + r.replaced + " updated" : "") + "." + (r.warn.length ? "\n\n⚠ " + r.warn.join("\n⚠ ") : ""));
     }
     if(p.kind === "stagepack"){
       var a = applyStagePack(p);
@@ -4197,10 +4374,12 @@ function boot(){
   syncBoot(); hostLoad(); if(HOST.uid && syncConfigured()) hostRefresh().then(function(){ if(U.tab === "match") render(); }); regLoad(); dpBoot(); cbBoot();
   sigOpen().then(function(){ render(); });
   render();
+  importStageDefHash();
+  window.addEventListener("hashchange", function(){ importStageDefHash(); });
   if(!S.device.name && !U.draft) setTimeout(function(){ if(!S.device.name) ask("Welcome to Spectre Scoring.\nName this phone (e.g. Main – Gideon, RO Stage 2). Scores entered here are stamped with this name when nobody is signed in:", { input: true, ok: "Save", cancel: "Later", keepInput: true, checks: [{ label: "Large text (easier to read in sunlight)", on: !!PREFS.big, v: "big" }] }).then(function(v){ var bx = document.querySelector('#mExtra [data-i="0"]'); if(bx && !!bx.checked !== !!PREFS.big){ PREFS.big = !!bx.checked; savePrefs(); } if(v && v.trim()){ S.device.name = v.trim(); saveState(); } render(); }); }, 300);
   if("serviceWorker" in navigator && location.protocol !== "file:") setupUpdates();
 }
-window.SSS = { roTick: { on: roTickShooter, off: roUntickShooter, of: roOfShooter, name: roName }, get S(){ return S; }, U: U, calcScore: calcScore, stageResults: stageResults, matchResults: matchResults, overallViews: overallViews, regEntryDivs: typeof regEntryDivs !== "undefined" ? regEntryDivs : null, readDesignerFile: readDesignerFile, addStages: addStages, readShootersCSV: readShootersCSV, addShooters: addShooters, newScore: newScore, commitScore: commitScore, undoLast: undoLast, targetSpec: targetSpec, makeStagePack: makeStagePack, makeScoresPack: makeScoresPack, applyStagePack: applyStagePack, mergeScoresPack: mergeScoresPack, resolveConflict: resolveConflict, qrEncodePack: qrEncodePack, qrParse: qrParse, qrJoin: qrJoin, scanFeed: scanFeed, scanReset: scanReset, qrSVG: qrSVG, resultsCSV: resultsCSV, saveState: saveState, clearAll: clearAll, render: render, importFileText: importFileText, makeBackup: makeBackup, restoreBackup: restoreBackup, sigGet: sigGet, matchMethod: matchMethod, stageById: stageById, shooterById: shooterById, skey: skey, reg: { get state(){ return REG; }, rt: REGRT, create: regCreate, open: regOpenCode, toShooters: regToShooters, importNow: regImport, set: regOrgSet, update: regUpdate }, sync: { get state(){ return SYNC; }, publish: syncPublishResults, viewJoin: syncViewJoin, get results(){ return SYNCRT.results; }, snapshot: resultsSnapshot, rt: SYNCRT, create: syncCreate, join: syncJoin, leave: syncLeave, flush: syncFlush, pending: syncPending, onScores: syncOnScores, start: syncStart, label: syncLabel, configured: syncConfigured }, setS: function(x){ S = x; }, sheets: { data: sheetData }, roles: { add: roAdd, set: roSetStages, remove: roRemove, map: rolesMap, byId: roById, code: roCode, parse: roParseCode, officer: officerName }, archive: { publish: archivePublish, payload: archivePayload, url: archiveURL, progress: archiveProgress, checkPub: archiveCheckPub, rt: ARCHRT, qual: { parse: qualParseExport, build: qualBuildDocs, strip: qualStrip, read: archiveQualReadFile, publish: archiveQualPublish, pending: function(){ return ARCHQUAL.pending; }, last: function(){ return ARCHQUAL.last; }, max: ARCH_MAX } }, host: { get state(){ return HOST; }, on: hostOn, refresh: hostRefresh, take: typeof syncTake === "function" ? syncTake : null, release: typeof syncRelease === "function" ? syncRelease : null, claimReg: typeof regClaim === "function" ? regClaim : null }, split: { plan: splitPlan, dialog: splitDialog, move: moveShooters, undo: undoSquads } };
+window.SSS = { roTick: { on: roTickShooter, off: roUntickShooter, of: roOfShooter, name: roName }, get S(){ return S; }, U: U, calcScore: calcScore, stageResults: stageResults, matchResults: matchResults, overallViews: overallViews, regEntryDivs: typeof regEntryDivs !== "undefined" ? regEntryDivs : null, readDesignerFile: readDesignerFile, readStageDef: readStageDef, addStages: addStages, sanitizeThumbSvg: sanitizeThumbSvg, decodeCompressedPayload: decodeCompressedPayload, importStageDefHash: importStageDefHash, importObject: importObject, stageDefSummaryHTML: stageDefSummaryHTML, readShootersCSV: readShootersCSV, addShooters: addShooters, newScore: newScore, commitScore: commitScore, undoLast: undoLast, targetSpec: targetSpec, makeStagePack: makeStagePack, makeScoresPack: makeScoresPack, applyStagePack: applyStagePack, mergeScoresPack: mergeScoresPack, resolveConflict: resolveConflict, qrEncodePack: qrEncodePack, qrParse: qrParse, qrJoin: qrJoin, scanFeed: scanFeed, scanReset: scanReset, qrSVG: qrSVG, resultsCSV: resultsCSV, saveState: saveState, clearAll: clearAll, render: render, importFileText: importFileText, makeBackup: makeBackup, restoreBackup: restoreBackup, sigGet: sigGet, matchMethod: matchMethod, stageById: stageById, shooterById: shooterById, skey: skey, reg: { get state(){ return REG; }, rt: REGRT, create: regCreate, open: regOpenCode, toShooters: regToShooters, importNow: regImport, set: regOrgSet, update: regUpdate }, sync: { get state(){ return SYNC; }, publish: syncPublishResults, viewJoin: syncViewJoin, get results(){ return SYNCRT.results; }, snapshot: resultsSnapshot, rt: SYNCRT, create: syncCreate, join: syncJoin, leave: syncLeave, flush: syncFlush, pending: syncPending, onScores: syncOnScores, start: syncStart, label: syncLabel, configured: syncConfigured }, setS: function(x){ S = x; }, sheets: { data: sheetData }, roles: { add: roAdd, set: roSetStages, remove: roRemove, map: rolesMap, byId: roById, code: roCode, parse: roParseCode, officer: officerName }, archive: { publish: archivePublish, payload: archivePayload, url: archiveURL, progress: archiveProgress, checkPub: archiveCheckPub, rt: ARCHRT, qual: { parse: qualParseExport, build: qualBuildDocs, strip: qualStrip, read: archiveQualReadFile, publish: archiveQualPublish, pending: function(){ return ARCHQUAL.pending; }, last: function(){ return ARCHQUAL.last; }, max: ARCH_MAX } }, host: { get state(){ return HOST; }, on: hostOn, refresh: hostRefresh, take: typeof syncTake === "function" ? syncTake : null, release: typeof syncRelease === "function" ? syncRelease : null, claimReg: typeof regClaim === "function" ? regClaim : null }, split: { plan: splitPlan, dialog: splitDialog, move: moveShooters, undo: undoSquads } };
 document.addEventListener("DOMContentLoaded", boot);
 
 /* updates: a new version (new sw.js build hash) installs in the background; the user is told and reloads when ready */

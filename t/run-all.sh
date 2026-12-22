@@ -7,3 +7,4 @@ if [ ! -d node_modules/puppeteer-core ]; then
 fi
 node t/test-qualifier.js
 node t/test-history.js
+node t/test-stagedef.js
