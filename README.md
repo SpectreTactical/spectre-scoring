@@ -12,7 +12,14 @@ Offline match-scoring app (PWA) for Spectre Tactical Shooting, the companion to 
 data model, migration, hit requirements and SVG renderer (the designer itself is not changed). QR: qrcode-generator (MIT) and jsQR (Apache-2.0).
 
 ## Tests
-`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names.
+`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js` and `t/test-history.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names. History tests cover name matching, score-history aggregation (including results-only and qualifier records) and practice-log CRUD / export / privacy scrubbing.
+
+## Member score history (`history.html`)
+Approved archive members open **My history** from `archive.html` (or the links page). The page uses the same Firebase e-mail/password sign-in and admin approval as the archive (`spectre-scoring-5ddda`) and matches published results with `users/{uid}.shooterName` and the archive name key (`Harding, Bill` = `Bill Harding`).
+
+It is read-only against `archive/{id}` / `archive/{id}/data/main`: season trend (match percentage so time and points matches share one line), place out of the field, class/division timeline, personal bests, and a separate qualifier list. Older `kind: "results"` records without per-stage detail stay blank instead of failing.
+
+The practice log is local-only (`localStorage` key `spectrePracticeLog.v1`) with a built-in fundamentals-to-advanced drills library, custom drills, JSON export/import and delete. Practice sessions never go to the archive, standings or any public view. The page and its JSON exports never show ID numbers, cell numbers, e-mail addresses or member numbers.
 
 A match director or archive publisher can publish a Spectre Qualifier **Export results (JSON)** file from the Score sheet archive card (**Publish qualifier JSON**). The file is validated, sensitive fields are stripped, and the record is written to `archive/{id}` and `archive/{id}/data/main`. Current live rules do not allow `kind` on the archive index, so the index omits `kind` and `data.kind` stays `"qualifier"`.
 

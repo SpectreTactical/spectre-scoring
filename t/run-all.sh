@@ -6,3 +6,4 @@ if [ ! -d node_modules/puppeteer-core ]; then
   npm install --no-fund --no-audit puppeteer-core@23
 fi
 node t/test-qualifier.js
+node t/test-history.js

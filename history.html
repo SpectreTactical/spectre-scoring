@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectre Scoring – Member score history</title>
+<meta name="description" content="Spectre Tactical Shooting – your published club-shoot history, qualifiers and private practice log">
+<meta name="theme-color" content="#14284b">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--navy:#14284b;--gold:#d6a92a;--border:#c9d2e0;--muted:#5a6475;--bg:#eef1f6;--card:#fff;--text:#111;--line:#ddd;--chip:#e8eefb;--cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+body.dark{--bg:#06090f;--card:#121826;--text:#eef2f8;--muted:#b7c0d0;--border:#2c3445;--line:#2c3445;--chip:#1b2740;--navy:#1b3a6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px}
+header{background:#14284b;color:#fff;padding:12px 16px}
+header h1{margin:0;font-size:1.2em;font-family:var(--cond);text-transform:uppercase;letter-spacing:.03em}
+header .sub{font-size:.85em;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.muted{color:var(--muted)}.small{font-size:.85em}
+button,.btn{font:inherit;font-size:.92em;padding:8px 12px;border-radius:8px;border:1.5px solid #14284b;background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;display:inline-block;min-height:44px}
+body.dark button,body.dark .btn{border-color:#8d97ab}
+button.primary{background:#14284b;color:#fff;border-color:#14284b}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+label{display:block;font-weight:700;margin:8px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:150px}
+.anav{display:flex;gap:4px;background:#0e1d38;padding:0 12px;flex-wrap:wrap}
+.anav a,.anav button.navb{color:#fff;text-decoration:none;padding:10px 16px;font-weight:700;border:0;border-bottom:3px solid transparent;background:transparent;min-height:44px;border-radius:0}
+.anav a.on,.anav button.navb.on{border-bottom-color:#d6a92a}
+#navUser{margin-left:auto;display:flex;align-items:center}
+.gate{max-width:440px;margin:0 auto}.gate input{margin:2px 0 10px}
+.err{color:#c0392b}body.dark .err{color:#ff7b72}
+.qbadge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:12px;background:var(--chip);border:1px solid #9fb3dc;color:#1f3a73;font-weight:700;font-size:.78em}
+body.dark .qbadge{color:#c9d8ff;border-color:#4a628f}
+.qpass{color:#1f7a35;font-weight:700}.qfail{color:#b3261e;font-weight:700}
+body.dark .qpass{color:#5fe08a}body.dark .qfail{color:#ff7b72}
+.restable{border-collapse:collapse;font-size:13px;width:100%}
+.restable th,.restable td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi{background:var(--bg);border-radius:8px;padding:10px}
+.kpi b{display:block;font-family:var(--cond);font-size:1.3em;color:#14284b}
+body.dark .kpi b{color:#f0d48a}
+.chart{width:100%;height:220px;display:block}
+.tier{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.75em;font-weight:700;text-transform:uppercase}
+.tier.fundamentals{background:#dff3e4;color:#0f7a2e}.tier.intermediate{background:#fff1cc;color:#8a5200}.tier.advanced{background:#fde3e1;color:#b0120e}
+body.dark .tier.fundamentals{background:#0f2e1a;color:#5fe08a}body.dark .tier.intermediate{background:#33270a;color:#ffc65c}body.dark .tier.advanced{background:#3a1210;color:#ff7b72}
+.how{font-size:.86em;line-height:1.4;background:var(--bg);border-left:4px solid #14284b;padding:8px 10px;margin:8px 0}
+.sess{border-top:1px solid var(--line);padding:10px 0}
+.priv{font-size:.85em;color:var(--muted)}
+a{color:#1f4f9f}
+body.dark a{color:#9ec1ff}
+.anav a,.anav a:visited,body.dark .anav a{color:#fff}
+.gate a{display:inline-block;padding:8px 4px;min-height:44px}
+@media (max-width:640px){header h1{font-size:1.05em}.anav a,.anav button.navb{padding:10px 10px}}
+</style>
+</head>
+<body>
+<div id="offNote" role="status" style="display:none;position:sticky;top:0;z-index:999;background:#33270a;color:#ffc65c;border-bottom:2px solid #ffc65c;padding:12px 14px;font:700 16px/1.35 system-ui,sans-serif;text-align:center">No signal – score history needs internet to read the archive. Your practice log stays on this phone.</div>
+<script>(function(){ var shown = false; function u(){ var n = document.getElementById("offNote"); if(!n) return; if(navigator.onLine === false){ n.style.display = "block"; shown = true; } else { n.style.display = "none"; if(shown) location.reload(); } }
+  window.addEventListener("offline", u); window.addEventListener("online", u); if(navigator.onLine === false){ shown = true; document.getElementById("offNote").style.display = "block"; } })();</script>
+<header><h1>Spectre Tactical Shooting – my score history</h1><div class="sub">Published club shoots and qualifiers for your linked results name. Practice logs stay on this phone.</div></header>
+<nav class="anav noprint">
+  <a href="archive.html">Archive</a>
+  <button type="button" class="navb on" data-view="hist" id="navHist">History</button>
+  <button type="button" class="navb" data-view="prac" id="navPrac">Practice log</button>
+  <button type="button" class="navb" data-view="drill" id="navDrill">Drills</button>
+  <button type="button" class="navb" id="navDark">Dark</button>
+  <span id="navUser"></span>
+</nav>
+<main id="app"><div class="card">Loading…</div></main>
+<script src="history-lib.js"></script>
+<script>
+var SS_TESTING = window.SS_TEST === true && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+var SS_FAKE = SS_TESTING && window.SS_ARCHIVE_FAKE || null, SS_FBTEST = SS_TESTING && window.SS_FIREBASE_TEST || null;
+var SS_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBxXZ-OuYOYHf-QDnH9k0Gr28bnI5t0T-w",
+  authDomain: "spectre-scoring-5ddda.firebaseapp.com",
+  projectId: "spectre-scoring-5ddda",
+  appId: "1:318620464890:web:568f4a9f1ed9408f1afb43"
+};
+var SS_FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+
+(function(){
+  var Q = Promise.resolve(), css = false;
+  function addCss(){ if(css) return; css = true; var s = document.createElement("style");
+    s.textContent = ".ssdlg-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}" +
+      ".ssdlg{background:#fff;color:#111;border-radius:12px;max-width:440px;width:100%;padding:18px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.4);font:16px/1.4 system-ui,Arial,sans-serif}" +
+      ".ssdlg p{margin:0 0 14px;white-space:pre-wrap}.ssdlg input{width:100%;box-sizing:border-box;font-size:16px;padding:9px;margin:0 0 14px;border:1px solid #888;border-radius:8px}" +
+      ".ssdlg .b{display:flex;gap:10px;justify-content:flex-end}.ssdlg button{font-size:16px;padding:10px 16px;border-radius:8px;border:1px solid #14284b;background:#fff;color:#14284b;min-height:44px}" +
+      ".ssdlg button.ok{background:#14284b;color:#fff}.ssdlg button.ok.danger{background:#b3261e;border-color:#b3261e}";
+    document.head.appendChild(s); }
+  function show(kind, msg, o){ o = o || {};
+    var run = function(){ return new Promise(function(res){ addCss();
+      var prev = document.activeElement, bg = document.createElement("div"), id = "ssdlg" + Date.now();
+      bg.className = "ssdlg-bg"; bg.innerHTML = '<div class="ssdlg" role="' + (kind === "alert" ? "alertdialog" : "dialog") + '" aria-modal="true" aria-labelledby="' + id + '"><p id="' + id + '"></p>' +
+        (kind === "prompt" ? '<input type="text" aria-labelledby="' + id + '">' : "") + '<div class="b">' + (kind === "alert" ? "" : '<button type="button" class="no"></button>') + '<button type="button" class="ok"></button></div></div>';
+      bg.querySelector("p").textContent = String(msg == null ? "" : msg);
+      var ok = bg.querySelector(".ok"), no = bg.querySelector(".no"), inp = bg.querySelector("input");
+      ok.textContent = o.ok || "OK"; if(o.danger) ok.className += " danger"; if(no) no.textContent = o.cancel || "Cancel"; if(inp) inp.value = o.value || "";
+      function done(v){ document.removeEventListener("keydown", key, true); bg.remove(); try{ prev && prev.focus && prev.focus(); }catch(e){} res(v); }
+      function key(ev){ if(ev.key === "Escape"){ ev.preventDefault(); done(kind === "alert" ? undefined : kind === "prompt" ? null : false); }
+        else if(ev.key === "Enter" && (ev.target === inp || ev.target === ok)){ ev.preventDefault(); ok.click(); } }
+      ok.onclick = function(){ done(kind === "alert" ? undefined : kind === "prompt" ? inp.value : true); };
+      if(no) no.onclick = function(){ done(kind === "prompt" ? null : false); };
+      document.addEventListener("keydown", key, true); document.body.appendChild(bg); (inp || ok).focus(); }); };
+    var p = Q.then(run); Q = p.then(function(){}, function(){}); return p; }
+  window.uiAlert = function(m, o){ return show("alert", m, o); };
+  window.uiConfirm = function(m, o){ return show("confirm", m, o); };
+  window.alert = function(m){ uiAlert(m); };
+})();
+
+(function(){
+  var F = null, db = null, app = document.getElementById("app"), e = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var AU = null, auth = null, ME = { ready: false, user: null, prof: null, admin: false }, GATE = { view: "in", msg: "", busy: false };
+  var LIST = null, MDATA = {}, HIST = null, VIEW = "hist", CHART = "pct";
+  var store = window.localStorage;
+
+  function darkPref(){ try{ var v = localStorage.getItem("spectreHistory.dark"); if(v === "1" || v === "0") return v === "1"; }catch(e){} return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+  function applyDark(on){ document.body.classList.toggle("dark", !!on); document.getElementById("navDark").textContent = on ? "Light" : "Dark"; try{ localStorage.setItem("spectreHistory.dark", on ? "1" : "0"); }catch(e){} }
+  applyDark(darkPref());
+  document.getElementById("navDark").onclick = function(){ applyDark(!document.body.classList.contains("dark")); };
+
+  function sdk(){
+    if(db) return Promise.resolve();
+    var cfg = SS_FBTEST || window.SS_FIREBASE_CONFIG, base = window.SS_FIREBASE_SDK;
+    return Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")]).then(function(m){
+      var a = m[0].initializeApp(cfg, "history"); F = m[1]; db = F.getFirestore(a); AU = m[2]; auth = AU.getAuth(a);
+      if(cfg.emulator){ F.connectFirestoreEmulator(db, cfg.emulator, 8085); AU.connectAuthEmulator(auth, "http://" + cfg.emulator + ":9099", { disableWarnings: true }); }
+    });
+  }
+  function member(){ return !!(SS_FAKE || (ME.user && (ME.admin || (ME.prof && ME.prof.approved === true)))); }
+  function loadMe(u){
+    ME.user = u && !u.isAnonymous ? u : null; ME.prof = null; ME.admin = false; LIST = null; MDATA = {}; HIST = null;
+    if(!ME.user) return Promise.resolve();
+    var uid = u.uid;
+    return Promise.all([F.getDoc(F.doc(db, "users", uid)).catch(function(){ return null; }), F.getDoc(F.doc(db, "admins", uid)).then(function(d){ return d.exists(); }, function(){ return false; })]).then(function(r){
+      ME.admin = r[1];
+      if(r[0] && r[0].exists()){ ME.prof = r[0].data(); return; }
+      if(!GATE.first || !GATE.last) return;
+      var p = { email: u.email, first: GATE.first, last: GATE.last, approved: false, createdAt: new Date().toISOString() };
+      return F.setDoc(F.doc(db, "users", uid), p).then(function(){ ME.prof = p; }, function(){ ME.prof = null; });
+    });
+  }
+  function gateStart(){
+    if(SS_FAKE){ ME.ready = true; route(); return; }
+    sdk().then(function(){ AU.onAuthStateChanged(auth, function(u){ if(ME.ready && !u && !ME.user) return; ME.ready = false; loadMe(u).then(function(){ ME.ready = true; userBar(); route(); }); }); }).catch(function(er){ ME.ready = true; fail(er); });
+  }
+  function userBar(){ var n = document.getElementById("navUser"); if(!n) return;
+    n.innerHTML = ME.user ? '<a href="#" id="navOut">Sign out</a>' : "";
+    var o = document.getElementById("navOut"); if(o) o.onclick = function(ev){ ev.preventDefault(); AU.signOut(auth).then(function(){ LIST = null; MDATA = {}; HIST = null; GATE.view = "in"; GATE.msg = "You are signed out."; route(); }); }; }
+  function authErr(er){ var c = String(er && er.code || ""); return /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? "That e-mail and password do not match an account." : /email-already-in-use/.test(c) ? "There is already an account with that e-mail – sign in, or reset the password." : /weak-password/.test(c) ? "Use a password of at least 8 characters." : /too-many-requests/.test(c) ? "Too many tries – wait a few minutes." : /operation-not-allowed/.test(c) ? "E-mail sign-in is not switched on yet (Firebase console)." : (er && er.message || String(er)); }
+  function showGate(){
+    var v = GATE.view, m = GATE.msg ? '<div class="msg small" id="gMsg">' + e(GATE.msg) + '</div>' : "";
+    var intro = '<p class="small muted">Score history uses the same club member sign-in as the results archive. Register once with your e-mail; the club admin approves new accounts. We only keep your first name, surname, e-mail and whether you are approved – never ID or cell numbers.</p>';
+    if(v === "reg") app.innerHTML = '<div class="card gate"><h3>Register</h3>' + intro + m + '<form id="gForm"><label for="gFirst"><b>First name</b></label><input id="gFirst" autocomplete="given-name" required maxlength="60"><label for="gLast"><b>Surname</b></label><input id="gLast" autocomplete="family-name" required maxlength="60"><label for="gEmail"><b>E-mail</b></label><input id="gEmail" type="email" autocomplete="email" required><label for="gPw"><b>Password</b> (8+ characters)</label><input id="gPw" type="password" autocomplete="new-password" required minlength="8"><p><button class="primary" id="gGo">Register</button></p></form><p class="small"><a href="#" id="gIn">I already have an account</a></p></div>';
+    else if(v === "reset") app.innerHTML = '<div class="card gate"><h3>Reset password</h3>' + m + '<form id="gForm"><label for="gEmail"><b>E-mail</b></label><input id="gEmail" type="email" autocomplete="email" required><p><button class="primary" id="gGo">Send reset e-mail</button></p></form><p class="small"><a href="#" id="gIn">Back to sign in</a></p></div>';
+    else app.innerHTML = '<div class="card gate"><h3>Sign in</h3>' + intro + m + '<form id="gForm"><label for="gEmail"><b>E-mail</b></label><input id="gEmail" type="email" autocomplete="email" required><label for="gPw"><b>Password</b></label><input id="gPw" type="password" autocomplete="current-password" required><p><button class="primary" id="gGo">Sign in</button></p></form><p class="small"><a href="#" id="gReg">Register</a> &middot; <a href="#" id="gReset">Forgot password?</a></p></div>';
+    function sw(id, to){ var x = document.getElementById(id); if(x) x.onclick = function(ev){ ev.preventDefault(); GATE.view = to; GATE.msg = ""; showGate(); }; }
+    sw("gIn", "in"); sw("gReg", "reg"); sw("gReset", "reset");
+    document.getElementById("gForm").onsubmit = function(ev){ ev.preventDefault(); if(GATE.busy) return;
+      var em = document.getElementById("gEmail").value.trim(), pw = (document.getElementById("gPw") || {}).value, p;
+      GATE.busy = true; document.getElementById("gGo").disabled = true;
+      if(v === "reg"){ GATE.first = document.getElementById("gFirst").value.trim().slice(0, 60); GATE.last = document.getElementById("gLast").value.trim().slice(0, 60);
+        p = AU.createUserWithEmailAndPassword(auth, em, pw).then(function(c){ return loadMe(c.user).then(function(){ ME.ready = true; userBar(); route(); }); }); }
+      else if(v === "reset") p = AU.sendPasswordResetEmail(auth, em).then(function(){ GATE.view = "in"; GATE.msg = "If that e-mail has an account, a reset link is on its way. Check your spam folder too."; showGate(); });
+      else p = AU.signInWithEmailAndPassword(auth, em, pw);
+      p.catch(function(er){ GATE.msg = authErr(er); showGate(); }).then(function(){ GATE.busy = false; var b = document.getElementById("gGo"); if(b) b.disabled = false; });
+    };
+  }
+  function showPending(){
+    var p = ME.prof;
+    app.innerHTML = '<div class="card gate"><h3>Waiting for approval</h3><p>Signed in as <b>' + e(ME.user.email) + '</b>' + (p ? ' (' + e(p.first + " " + p.last) + ')' : "") + '.</p><p class="small muted">' + (p ? "The club admin still has to approve this account" + (p.approvedAt ? " (access was removed on " + e(String(p.approvedAt).slice(0, 10)) + ")" : "") + ". Once approved, reload this page." : "Your member profile could not be created – reload, or ask the club admin.") + '</p><p><button type="button" id="gReload">Check again</button></p></div>';
+    document.getElementById("gReload").onclick = function(){ ME.ready = false; loadMe(ME.user).then(function(){ ME.ready = true; userBar(); route(); }); };
+  }
+  function fail(er){ app.innerHTML = '<div class="card err">Could not load score history: ' + e(er && er.message || er) + '</div>'; }
+  function shooterName(){ return (ME.prof && ME.prof.shooterName) || (SS_FAKE && SS_FAKE.shooterName) || ""; }
+  function getList(){
+    if(LIST) return Promise.resolve(LIST);
+    if(SS_FAKE) return Promise.resolve(LIST = SS_FAKE.list.slice());
+    return sdk().then(function(){ return F.getDocs(F.query(F.collection(db, "archive"), F.where("hidden", "==", false))); }).then(function(q){
+      return LIST = q.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }); });
+  }
+  function matchData(id){
+    if(MDATA[id]) return MDATA[id];
+    if(SS_FAKE){ var fx = SS_FAKE.data[id] ? JSON.parse(JSON.stringify(SS_FAKE.data[id])) : null; if(fx) fx.id = fx.id || id; return MDATA[id] = Promise.resolve(fx); }
+    return MDATA[id] = sdk().then(function(){ return Promise.all([F.getDoc(F.doc(db, "archive", id, "data", "main")), F.getDoc(F.doc(db, "archive", id)).catch(function(){ return null; })]); }).then(function(r){
+      var d = r[0]; if(!d.exists() || !d.data().data) return null; var x = JSON.parse(d.data().data); x.id = id; return x; });
+  }
+  function loadHistory(){
+    var nm = shooterName();
+    if(!nm) return Promise.resolve(null);
+    return getList().then(function(list){
+      return Promise.all(list.map(function(m){ return matchData(m.id).catch(function(){ return null; }); })).then(function(ds){
+        var recs = list.map(function(m, i){ return { id: m.id, idx: m, data: ds[i], kind: (ds[i] && ds[i].kind) || m.kind }; }).filter(function(r){ return r.data; });
+        HIST = SSH.aggregate(nm, recs);
+        return HIST;
+      });
+    });
+  }
+  function setNav(){
+    ["hist","prac","drill"].forEach(function(v){ var b = document.getElementById(v === "hist" ? "navHist" : v === "prac" ? "navPrac" : "navDrill"); if(b) b.className = "navb" + (VIEW === v ? " on" : ""); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function(b){ b.onclick = function(){ VIEW = b.getAttribute("data-view"); setNav(); route(); }; });
+
+  function chartSVG(hist, sessions){
+    var pts = (hist.trend || []).filter(function(p){ return p.pct != null; });
+    var prac = sessions || [];
+    if(!pts.length && !prac.length) return '<p class="muted">No club shoots to plot yet.</p>';
+    var dates = pts.map(function(p){ return p.date; }).concat(prac.map(function(s){ return s.date; })).filter(Boolean).sort();
+    var minD = dates[0], maxD = dates[dates.length - 1];
+    function xOf(d){ if(minD === maxD) return 40; var a = Date.parse(minD), b = Date.parse(maxD), t = Date.parse(d); if(!isFinite(a) || !isFinite(b) || b === a) return 40; return 36 + (t - a) / (b - a) * 520; }
+    var yMax = CHART === "raw" ? Math.max.apply(null, pts.map(function(p){ return p.total || 0; }).concat([1])) : 100;
+    function yOf(v){ var n = CHART === "raw" ? (v || 0) : (v || 0); return 180 - (n / yMax) * 150; }
+    var line = pts.map(function(p, i){ var yv = CHART === "raw" ? (p.total || 0) : (p.pct || 0); return (i ? "L" : "M") + xOf(p.date).toFixed(1) + " " + yOf(yv).toFixed(1); }).join(" ");
+    var dots = pts.map(function(p){ var yv = CHART === "raw" ? (p.total || 0) : (p.pct || 0); return '<circle cx="' + xOf(p.date).toFixed(1) + '" cy="' + yOf(yv).toFixed(1) + '" r="4.5" fill="#d6a92a"><title>' + e(p.date + " " + p.match + " · " + (CHART === "raw" ? p.total : p.pct)) + '</title></circle>'; }).join("");
+    var marks = prac.map(function(s){ return '<polygon points="' + xOf(s.date).toFixed(1) + ',188 ' + (xOf(s.date) - 5).toFixed(1) + ',198 ' + (xOf(s.date) + 5).toFixed(1) + ',198" fill="#7eb0ff"><title>Practice ' + e(s.date + " " + s.drillName) + '</title></polygon>'; }).join("");
+    var ylab = CHART === "raw" ? "Raw total" : "Match %";
+    return '<svg class="chart" viewBox="0 0 580 210" role="img" aria-label="Season trend">' +
+      '<text x="8" y="18" fill="currentColor" font-size="11">' + ylab + '</text>' +
+      '<line x1="36" y1="30" x2="36" y2="180" stroke="currentColor" opacity=".3"/>' +
+      '<line x1="36" y1="180" x2="560" y2="180" stroke="currentColor" opacity=".3"/>' +
+      (line ? '<path d="' + line + '" fill="none" stroke="#d6a92a" stroke-width="2.5"/>' : "") + dots + marks +
+      '<text x="36" y="208" fill="currentColor" font-size="10">' + e(minD || "") + '</text>' +
+      '<text x="500" y="208" fill="currentColor" font-size="10">' + e(maxD || "") + '</text></svg>' +
+      '<p class="small muted">Gold line = club shoots. Blue markers = private practice sessions on this phone. Qualifiers stay off this line.</p>';
+  }
+
+  function showHistory(){
+    var nm = shooterName();
+    if(!nm){ app.innerHTML = '<div class="card"><h2 style="margin:0">My score history</h2><p>Your account is not linked to a name in the results yet. Ask an admin to link it on the archive Members page (they match your account to the name used on the results sheets).</p><p><a class="btn" href="archive.html">Open the archive</a></p></div>'; return; }
+    app.innerHTML = '<div class="card"><p>Building your history…</p></div>';
+    loadHistory().then(function(h){
+      var log = SSH.readStore(store);
+      if(!h.shoots.length && !h.qualifiers.length){
+        app.innerHTML = '<div class="card"><h2 style="margin:0">My score history</h2><p>No published results list <b>' + e(nm) + '</b> yet.</p></div>';
+        return;
+      }
+      var b = h.bests || {};
+      var html = '<div class="card"><h2 style="margin:0">My score history</h2><p class="small muted">Results name <b>' + e(nm) + '</b> · ' + h.shoots.length + ' club shoot' + (h.shoots.length === 1 ? "" : "s") + (h.qualifiers.length ? " · " + h.qualifiers.length + " qualifier" + (h.qualifiers.length === 1 ? "" : "s") : "") + '. Read-only from the published archive.</p>' +
+        '<div class="kpis">' +
+        '<div class="kpi"><span class="small muted">Best place</span><b>' + e(b.place ? b.place.text : "–") + '</b><span class="small">' + e(b.place ? b.place.match : "") + '</span></div>' +
+        '<div class="kpi"><span class="small muted">Best shoot points</span><b>' + e(b.pct ? b.pct.pct.toFixed(2) : "–") + '</b><span class="small">' + e(b.pct ? b.pct.match : "") + '</span></div>' +
+        '<div class="kpi"><span class="small muted">Best stages</span><b>' + e((b.stages || []).length) + '</b><span class="small">where stage detail exists</span></div>' +
+        '</div></div>';
+      html += '<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">Season trend</h3></div>' +
+        '<button type="button" id="chPct"' + (CHART === "pct" ? ' class="primary"' : "") + '>Match %</button>' +
+        '<button type="button" id="chRaw"' + (CHART === "raw" ? ' class="primary"' : "") + '>Raw total</button></div>' +
+        '<div class="how">Match percentage puts time matches (lowest wins) and points matches (highest wins) on one line: the winner scores 100. Raw totals keep the published match total, so a time shoot and a points shoot do not share a scale.</div>' +
+        chartSVG(h, log.sessions) + '</div>';
+      html += '<div class="card"><h3 style="margin:0 0 6px">Place and field</h3><div class="scroll"><table class="restable" id="histTbl"><tr><th>Date</th><th>Match</th><th>Place</th><th>Total</th><th>Match %</th><th>Class / division</th></tr>' +
+        h.shoots.map(function(s){ return '<tr><td>' + e(s.date) + '</td><td>' + e(s.match) + (s.resultsOnly ? ' <span class="small muted">results only</span>' : "") + '<br><span class="small muted">' + e(s.venue) + '</span></td><td>' + e(s.placeText) + '</td><td>' + e(s.total == null ? "–" : s.total) + '</td><td>' + e(s.pct ? s.pct.toFixed(2) : "0") + '</td><td>' + e([s.cls, s.divs, s.cat].filter(Boolean).join(" · ") || "–") + '</td></tr>' +
+          (s.hasStages ? '<tr><td></td><td colspan="5" class="small muted">' + s.stages.filter(function(st){ return !st.blank; }).map(function(st){ return e((st.title || ("Stage " + st.no)) + " " + (st.score == null ? "–" : st.score) + (st.place ? " (#" + st.place + ")" : "")); }).join(" · ") + '</td></tr>' : (s.resultsOnly ? '<tr><td></td><td colspan="5" class="small muted">Per-stage detail was not published for this older results-only record.</td></tr>' : "")); }).join("") +
+        '</table></div></div>';
+      html += '<div class="card"><h3 style="margin:0 0 6px">Class and division timeline</h3><div class="scroll"><table class="restable" id="clsTbl"><tr><th>Date</th><th>Match</th><th>Class</th><th>Division</th><th>Category</th></tr>' +
+        h.classDiv.map(function(r){ return '<tr><td>' + e(r.date) + '</td><td>' + e(r.match) + '</td><td>' + e(r.cls || "–") + '</td><td>' + e(r.divs || "–") + '</td><td>' + e(r.cat || "–") + '</td></tr>'; }).join("") + '</table></div></div>';
+      html += '<div class="card"><h3 style="margin:0 0 6px">Personal bests</h3>' +
+        (b.stages && b.stages.length ? '<div class="scroll"><table class="restable" id="pbTbl"><tr><th>Stage</th><th>Best score</th><th>Match</th><th>Date</th></tr>' + b.stages.map(function(st){ return '<tr><td>' + e(st.title) + '</td><td>' + e(st.score) + (st.unit ? " " + e(st.unit) : "") + '</td><td>' + e(st.match) + '</td><td>' + e(st.date) + '</td></tr>'; }).join("") + '</table></div>' : '<p class="muted">No per-stage scores in the published records yet. Older results-only shoots leave this blank.</p>') + '</div>';
+      html += '<div class="card"><h3 style="margin:0 0 6px">Qualifiers</h3>' +
+        (h.qualifiers.length ? '<div class="scroll"><table class="restable" id="qualTbl"><tr><th>Date</th><th>Qualifier</th><th>Result</th><th>Points</th><th>Reasons</th></tr>' +
+          h.qualifiers.map(function(q){ return '<tr><td>' + e(q.date) + '</td><td>' + e(q.match) + '<br><span class="small muted">' + e(q.course) + '</span> <span class="qbadge">Qualifier</span></td><td class="' + (q.status === "PASS" ? "qpass" : "qfail") + '">' + e(q.status) + '</td><td>' + e(q.points == null ? "–" : q.points) + (q.maxPoints != null ? " / " + e(q.maxPoints) : "") + '</td><td>' + e((q.reasons || []).join(" · ") || "–") + '</td></tr>'; }).join("") + '</table></div>'
+          : '<p class="muted">No qualifier records for this name.</p>') +
+        '<p class="small muted">Qualifiers are pass / fail and are kept off the club-shoot season trend.</p></div>';
+      html += '<p class="priv">This page never shows ID numbers, cell numbers, e-mail addresses or member numbers.</p>';
+      app.innerHTML = html;
+      document.getElementById("chPct").onclick = function(){ CHART = "pct"; showHistory(); };
+      document.getElementById("chRaw").onclick = function(){ CHART = "raw"; showHistory(); };
+    }).catch(fail);
+  }
+
+  function drillOptions(log, selected){
+    return SSH.allDrills(log).map(function(d){ return '<option value="' + e(d.id) + '"' + (d.id === selected ? " selected" : "") + '>' + e(d.name) + " · " + e(d.tier) + '</option>'; }).join("") + '<option value="__custom"' + (selected === "__custom" ? " selected" : "") + '>Custom drill / stage</option>';
+  }
+  function showPractice(){
+    var log = SSH.readStore(store);
+    var html = '<div class="card"><h2 style="margin:0">Practice log</h2><p class="small muted">Stored only in this browser (<code>spectrePracticeLog.v1</code>). Nothing is written to the archive, standings or any public page.</p>' +
+      '<form id="pForm"><label for="pDate">Date</label><input id="pDate" type="date" required>' +
+      '<label for="pDrill">Drill</label><select id="pDrill">' + drillOptions(log) + '</select>' +
+      '<div id="pCustomWrap" style="display:none"><label for="pCustom">Custom drill or stage name</label><input id="pCustom" maxlength="80" placeholder="e.g. Club stage 3 dry run"></div>' +
+      '<div class="row"><div class="grow"><label for="pTime">Time (s)</label><input id="pTime" inputmode="decimal"></div><div class="grow"><label for="pHits">Hits</label><input id="pHits" inputmode="numeric"></div><div class="grow"><label for="pRounds">Rounds</label><input id="pRounds" inputmode="numeric"></div></div>' +
+      '<label for="pNotes">Notes</label><textarea id="pNotes" rows="2" maxlength="400"></textarea>' +
+      '<p><button class="primary" type="submit">Save session</button></p></form></div>';
+    html += '<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">Sessions</h3></div>' +
+      '<button type="button" id="pExp">Export JSON</button><label class="btn" for="pImp" style="margin:0">Import JSON</label><input id="pImp" type="file" accept="application/json,.json" hidden></div>' +
+      (log.sessions.length ? log.sessions.slice().sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); }).map(function(s){
+        var run = (s.runs && s.runs[0]) || {};
+        return '<div class="sess" data-id="' + e(s.id) + '"><b>' + e(s.drillName) + '</b> <span class="small muted">' + e(s.date) + (s.tier ? " · " + e(s.tier) : "") + (s.dryFire ? " · dry fire" : "") + '</span><br><span class="small">Time ' + e(run.time == null ? "–" : run.time) + ' · hits ' + e(run.hits == null ? "–" : run.hits) + ' · rounds ' + e(run.rounds == null ? "–" : run.rounds) + (s.notes ? " · " + e(s.notes) : "") + '</span> <button type="button" class="pDel">Delete</button></div>';
+      }).join("") : '<p class="muted">No sessions yet.</p>') + '</div>';
+    app.innerHTML = html;
+    document.getElementById("pDate").value = new Date().toISOString().slice(0, 10);
+    var sel = document.getElementById("pDrill"), wrap = document.getElementById("pCustomWrap");
+    sel.onchange = function(){ wrap.style.display = sel.value === "__custom" ? "" : "none"; };
+    document.getElementById("pForm").onsubmit = function(ev){
+      ev.preventDefault();
+      var id = sel.value, custom = id === "__custom";
+      SSH.addSession(store, { date: document.getElementById("pDate").value, drillId: custom ? "" : id, drillName: custom ? (document.getElementById("pCustom").value.trim() || "Custom drill") : "", time: document.getElementById("pTime").value, hits: document.getElementById("pHits").value, rounds: document.getElementById("pRounds").value, notes: document.getElementById("pNotes").value });
+      showPractice();
+    };
+    app.onclick = async function(ev){
+      var b = ev.target.closest(".pDel"); if(!b) return;
+      var id = b.closest(".sess").getAttribute("data-id");
+      if(await uiConfirm("Delete this practice session from this phone?", { ok: "Delete", danger: true })){ SSH.deleteSession(store, id); showPractice(); }
+    };
+    document.getElementById("pExp").onclick = function(){
+      try{
+        var text = SSH.exportLog(store);
+        if(!SSH.privacyClean(text)) throw new Error("Export blocked.");
+        var blob = new Blob([text], { type: "application/json" }), a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "spectre-practice-log.json"; a.click();
+      }catch(er){ uiAlert(er.message || er); }
+    };
+    document.getElementById("pImp").onchange = function(){
+      var f = this.files && this.files[0]; if(!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){ try{ SSH.importLog(store, String(rd.result || ""), "merge"); showPractice(); }catch(er){ uiAlert("Could not import: " + (er.message || er)); } };
+      rd.readAsText(f);
+    };
+  }
+
+  function showDrills(){
+    var log = SSH.readStore(store), drills = SSH.allDrills(log);
+    var html = '<div class="card"><h2 style="margin:0">Drills library</h2><p class="small muted">Fundamentals through advanced pistol drills, in the Spectre Training Drills Planner multi-string format. Add your own below.</p></div>';
+    ["fundamentals","intermediate","advanced"].forEach(function(tier){
+      html += '<div class="card"><h3 style="margin:0 0 8px">' + tier.charAt(0).toUpperCase() + tier.slice(1) + '</h3>' +
+        drills.filter(function(d){ return d.tier === tier; }).map(function(d){
+          return '<div class="sess"><b>' + e(d.name) + '</b> <span class="tier ' + e(d.tier) + '">' + e(d.tier) + '</span> <span class="small muted">' + e(d.firearm) + (d.builtin ? "" : " · custom") + '</span>' +
+            (d.notes ? '<p class="small">' + e(d.notes) + '</p>' : "") +
+            '<div class="scroll"><table class="restable"><tr><th>Reps</th><th>Rounds</th><th>Distance</th><th>Start</th><th>Gun</th><th>Targets</th><th>Par</th><th>Dry</th></tr>' +
+            (d.strings || []).map(function(s){ return '<tr><td>' + e(s.reps) + '</td><td>' + e(s.rounds) + '</td><td>' + e(s.distance) + '</td><td>' + e(s.start) + '</td><td>' + e(s.gun) + '</td><td>' + e(s.targets) + '</td><td>' + e(s.par == null ? "–" : s.par) + '</td><td>' + (s.dryFire ? "yes" : "no") + '</td></tr>'; }).join("") +
+            '</table></div></div>';
+        }).join("") + '</div>';
+    });
+    html += '<div class="card"><h3>Add a custom drill</h3><form id="dForm"><label for="dName">Name</label><input id="dName" required maxlength="80">' +
+      '<label for="dTier">Tier</label><select id="dTier"><option value="fundamentals">Fundamentals</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>' +
+      '<label for="dFire">Firearm</label><input id="dFire" value="pistol" maxlength="40">' +
+      '<label for="dDist">Distance</label><input id="dDist" placeholder="7 m">' +
+      '<label for="dRounds">Rounds</label><input id="dRounds" inputmode="numeric" value="6">' +
+      '<label for="dNotes">Notes</label><textarea id="dNotes" rows="2" maxlength="400"></textarea>' +
+      '<p><button class="primary" type="submit">Save custom drill</button></p></form></div>';
+    app.innerHTML = html;
+    document.getElementById("dForm").onsubmit = function(ev){
+      ev.preventDefault();
+      SSH.addCustomDrill(store, { name: document.getElementById("dName").value.trim(), tier: document.getElementById("dTier").value, firearm: document.getElementById("dFire").value.trim() || "pistol", notes: document.getElementById("dNotes").value, strings: [{ reps: 1, rounds: document.getElementById("dRounds").value, distance: document.getElementById("dDist").value, start: "ready", gun: "loaded", targets: "as briefed", par: null, dryFire: false }] });
+      showDrills();
+    };
+  }
+
+  function route(){
+    setNav();
+    if(!ME.ready){ app.innerHTML = '<div class="card">Loading…</div>'; return; }
+    if(!SS_FAKE && !ME.user) return showGate();
+    if(!member()) return showPending();
+    if(VIEW === "prac") return showPractice();
+    if(VIEW === "drill") return showDrills();
+    showHistory();
+  }
+  if(SS_TESTING) window.SSH_PAGE = { route: route, get hist(){ return HIST; }, setView: function(v){ VIEW = v; route(); } };
+  gateStart();
+})();
+</script>
+</body>
+</html>
