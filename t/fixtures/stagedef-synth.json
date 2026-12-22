@@ -1,0 +1,49 @@
+{
+  "kind": "stagedef",
+  "v": 1,
+  "app": "spectre-stage-designer",
+  "idNumber": "8001015009087",
+  "cell": "0821234567",
+  "email": "alex@example.test",
+  "full": {
+    "app": "spectre-stage-designer",
+    "kind": "stage",
+    "version": 2,
+    "from": { "match": "Hand-off Fixture", "date": "2026-12-22", "stageNo": 1 },
+    "stage": {
+      "id": "sd-handoff-1",
+      "title": "Hand-off Alley",
+      "division": "DB",
+      "firearms": ["handgun"],
+      "limited": true,
+      "scoring": "negative",
+      "parTime": 12,
+      "items": [
+        { "id": "sp1", "type": "sp", "x": 0, "y": 0, "rot": 0, "label": "SP1" },
+        { "id": "t1", "type": "ipsc", "x": 0, "y": 7, "rot": 0, "label": "T1" },
+        { "id": "t2", "type": "ipsc", "x": 1.5, "y": 7, "rot": 0, "label": "T2" },
+        { "id": "p1", "type": "steel_fall", "x": -1.5, "y": 8, "rot": 0, "label": "P1" },
+        { "id": "ns1", "type": "noshoot", "x": 3, "y": 6, "rot": 0, "label": "NS1", "nsKind": "noshoot", "shape": "ipsc" }
+      ],
+      "engagements": [
+        { "id": "e1", "pos": "sp1", "target": "t1", "firearm": "handgun", "rounds": 2, "note": "", "ammo": "" },
+        { "id": "e2", "pos": "sp1", "target": "t2", "firearm": "handgun", "rounds": 2, "note": "", "ammo": "" },
+        { "id": "e3", "pos": "sp1", "target": "p1", "firearm": "handgun", "rounds": 1, "note": "", "ammo": "" }
+      ],
+      "req": {
+        "t1": { "mode": "custom", "n": 2, "text": "2 body hits" },
+        "t2": { "mode": "custom", "n": 2, "text": "2 body hits" }
+      }
+    }
+  },
+  "summary": {
+    "paper": 2,
+    "steel": 1,
+    "noshoot": 1,
+    "rounds": 5,
+    "roundsNote": "limited 5",
+    "parTime": 12,
+    "rules": ["Negative model", "No-shoot hits always penalised"]
+  },
+  "thumb": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 30\" onclick=\"alert(1)\"><script>alert(2)</script><a href=\"https://evil.example/x\"><rect width=\"10\" height=\"10\" fill=\"#14284b\" onload=\"alert(3)\"/></a><rect x=\"12\" y=\"8\" width=\"16\" height=\"14\" fill=\"#c9971f\"/></svg>"
+}

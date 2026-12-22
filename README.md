@@ -12,7 +12,7 @@ Offline match-scoring app (PWA) for Spectre Tactical Shooting, the companion to 
 data model, migration, hit requirements and SVG renderer (the designer itself is not changed). QR: qrcode-generator (MIT) and jsQR (Apache-2.0).
 
 ## Tests
-`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js` and `t/test-history.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names. History tests cover name matching, score-history aggregation (including results-only and qualifier records) and practice-log CRUD / export / privacy scrubbing.
+`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js`, `t/test-history.js` and `t/test-stagedef.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names. History tests cover name matching, score-history aggregation (including results-only and qualifier records) and practice-log CRUD / export / privacy scrubbing. Stage-definition tests cover file, SSQ1 QR and `#stagedef=` hash import, SVG sanitization, summary rendering, and that imported stage definitions never store shooter ID, cell or email fields.
 
 ## Member score history (`history.html`)
 Approved archive members open **My history** from `archive.html` (or the links page). The page uses the same Firebase e-mail/password sign-in and admin approval as the archive (`spectre-scoring-5ddda`) and matches published results with `users/{uid}.shooterName` and the archive name key (`Harding, Bill` = `Bill Harding`).
@@ -26,6 +26,7 @@ A match director or archive publisher can publish a Spectre Qualifier **Export r
 ## Notes
 - Data lives on the phone (localStorage; signatures in IndexedDB). Install it to the Home Screen on iPhone: Safari can clear storage for sites that are not installed and not used for 7 days. Export a backup after each stage.
 - The QR camera scanner needs HTTPS (GitHub Pages is fine). Files always work.
+- Stage Designer hand-off: a `kind: "stagedef"` (`v: 1`) file, SSQ1 QR, or `index.html#stagedef=…` link loads `full` through the designer-file import path. The Score tab shows the summary (paper / steel / no-shoot counts, rounds, par time, rules) and a sanitized SVG thumb. The hash payload stays in the browser and is never sent to a server.
 
 ## Scoring and ranking rules (Third Edition, effective 2027)
 Rulebooks: `spectre-starter-kit-2027.pdf` (2027 Third Edition Starter Kit, Dark Mode Screen Edition), `spectre-rules-2027-screen.pdf` (Third Edition Screen Read Version, for phone and screen viewing) and `spectre-rules-2027.pdf` (Third Edition Print Version).
