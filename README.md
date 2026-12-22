@@ -6,13 +6,14 @@ Offline match-scoring app (PWA) for Spectre Tactical Shooting, the companion to 
 - `index.html` – the whole app (all CSS and JS inline, ~350 KB, includes the QR libraries)
 - `sw.js` – service worker, caches everything for offline use (cache name changes with each build)
 - `register.html` – public shooter registration page (online only, opened from the organiser's link/QR)
+- `live.html` – match-day live leaderboard (`live.html?m=CODE`); read-only published snapshot, works from the main phone QR
 - `manifest.webmanifest`, `icons/` (180 px apple-touch-icon, 192, 512)
 
 `src/` is the source, `build.sh` rebuilds `index.html` and `sw.js`. `src/vendor/a-data.js`, `b-logic.js` and `c-svg.js` are exact copies of the Stage Designer's
 data model, migration, hit requirements and SVG renderer (the designer itself is not changed). QR: qrcode-generator (MIT) and jsQR (Apache-2.0).
 
 ## Tests
-`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js`, `t/test-history.js` and `t/test-stagedef.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names. History tests cover name matching, score-history aggregation (including results-only and qualifier records) and practice-log CRUD / export / privacy scrubbing. Stage-definition tests cover file, SSQ1 QR and `#stagedef=` hash import, SVG sanitization, summary rendering, and that imported stage definitions never store shooter ID, cell or email fields.
+`t/run-all.sh` serves this folder on `127.0.0.1:8765` and runs `t/test-qualifier.js`, `t/test-history.js`, `t/test-stagedef.js` and `t/test-live.js` (Chrome). Qualifier JSON validation, archive publish payloads, the Qualifier badge, and season-standings exclusion are covered with synthetic names. History tests cover name matching, score-history aggregation (including results-only and qualifier records) and practice-log CRUD / export / privacy scrubbing. Stage-definition tests cover file, SSQ1 QR and `#stagedef=` hash import, SVG sanitization, summary rendering, and that imported stage definitions never store shooter ID, cell or email fields. Live-leaderboard tests cover overall/class/stage tabs, hidden and unpublished states, offline cache fallback, room-code URL parsing, PII scrubbing, and the main-phone QR / copy link.
 
 ## Member score history (`history.html`)
 Approved archive members open **My history** from `archive.html` (or the links page). The page uses the same Firebase e-mail/password sign-in and admin approval as the archive (`spectre-scoring-5ddda`) and matches published results with `users/{uid}.shooterName` and the archive name key (`Harding, Bill` = `Bill Harding`).
@@ -63,7 +64,9 @@ Rulebooks: `spectre-starter-kit-2027.pdf` (2027 Third Edition Starter Kit, Dark 
 
 ## Live sync (optional, Firebase)
 
-**Published results:** the main phone's Live sync card has *Publish results* / *Unpublish*. Nothing is shared until pressed; it writes a read-only snapshot (overall, class and stage rankings, no signatures or conflict data) to `rooms/{CODE}/results/current`, with a warning first if merge conflicts are unresolved. RO phones and phones that join with *View results only (no scoring)* see a live read-only leaderboard stamped *Published HH:MM*. Unpublish overwrites the snapshot with a hidden flag (deletes are denied).
+**Published results:** the main phone's Live sync card has *Publish live leaderboard* / *Hide leaderboard*. Nothing is shared until pressed; it writes a read-only snapshot (overall, class and stage rankings, no signatures or conflict data) to `rooms/{CODE}/results/current`, with a warning first if merge conflicts are unresolved. RO phones and phones that join with *View results only (no scoring)* see a live read-only leaderboard stamped *Published HH:MM*. Unpublish overwrites the snapshot with a hidden flag (deletes are denied).
+
+**Match-day live board (`live.html`):** shooters open `live.html?m=CODE` (or type the room code). The page signs in anonymously, listens to `rooms/{CODE}/results/current`, and shows Overall first, with Class and Stage behind tabs. It displays only place, shooter name, class, stage scores and totals from the published snapshot — never ID, cell, e-mail or member numbers. The last snapshot is cached in `localStorage` so the board reopens offline with a cached / last-updated notice. The main phone Live sync card shows a **Live leaderboard QR** and **Copy live leaderboard link**. No `firestore.rules` change is required.
 - Off by default; the app is unchanged without it. Match tab → **Live sync**: the main phone creates a room (6-character match code + QR),
   RO phones join with the code/QR and tick their stages. Firebase SDK 10.14.1 (modular ESM from gstatic) loads only when sync is on and is
   cached by sw.js for offline starts. Config: `src/firebase-config.js` (project spectre-scoring-5ddda).

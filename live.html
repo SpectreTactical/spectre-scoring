@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectre Scoring – Live leaderboard</title>
+<meta name="description" content="Spectre Tactical Shooting – match-day live leaderboard">
+<meta name="theme-color" content="#14284b">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --bg:#f2f3f6; --card:#fff; --text:#111; --muted:#3a4150; --border:#5d6576; --line:#c9cdd6;
+  --navy:#14284b; --gold:#c9971f; --chip:#e7eaf0; --ok:#0f7a2e; --ok-bg:#dff3e4; --warn:#8a5200; --warn-bg:#fff1cc; --bad:#b0120e; --bad-bg:#fde3e1;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+body.dark{
+  --bg:#06090f; --card:#121826; --text:#fff; --muted:#c3c9d6; --border:#8d97ab; --line:#2c3445;
+  --chip:#222b3d; --ok:#5fe08a; --ok-bg:#0f2e1a; --warn:#ffc65c; --warn-bg:#33270a; --bad:#ff7b72; --bad-bg:#3a1210;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.35 var(--body);min-height:100vh;padding-bottom:calc(16px + var(--safe-b))}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:#fff;padding:calc(8px + var(--safe-t)) 12px 8px}
+.brand{font-family:var(--cond);font-size:1.25em;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.brand b{color:var(--gold)}
+.top button{min-height:44px;padding:6px 12px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;font:inherit;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+h1{font-family:var(--cond);font-size:1.45em;margin:0 0 6px;letter-spacing:.02em;text-transform:uppercase}
+h2{font-family:var(--cond);font-size:1.15em;margin:0 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.muted{color:var(--muted)}.small{font-size:.88em}
+label{display:block;font-weight:700;margin:10px 0 4px;color:var(--muted)}
+input{font:inherit;color:var(--text);background:var(--card);border:2px solid var(--border);border-radius:10px;padding:10px 12px;width:100%;min-height:50px;text-transform:uppercase}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+body.dark button.primary{background:#2a5bd7;border-color:#2a5bd7}
+button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+body.dark button.on{background:#2a5bd7;border-color:#2a5bd7}
+button.wide{width:100%}
+.msg{border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
+.msg.bad{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad)}
+.msg.warn{background:var(--warn-bg);color:var(--warn);border:2px solid var(--warn)}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border:2px solid var(--ok)}
+.msg.info{background:var(--chip)}
+.stamp{font-variant-numeric:tabular-nums}
+.tabs,.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:8px 0;-webkit-overflow-scrolling:touch}
+.tabs button,.subtabs button{flex:0 0 auto;min-height:48px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:2px solid var(--line)}
+table.board{width:100%;border-collapse:collapse;font-size:1em;background:var(--card)}
+table.board th,table.board td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.board th{font-size:.78em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+table.board td.n,table.board th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.board .pl{font-weight:800;font-size:1.15em;width:36px}
+table.board tr.un td{color:var(--muted)}
+table.board td.who b{display:block}
+table.board .stg{display:block;margin-top:2px;color:var(--muted);font-size:.82em}
+.meta{margin:4px 0 8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>SPECTRE</b> Live</div>
+  <button type="button" id="darkB">Dark</button>
+</header>
+<main id="app"><div class="card">Loading…</div></main>
+<script>
+/* ===================== FIREBASE CONFIG =====================
+   Same project as index.html / register.html. Only apiKey, authDomain, projectId and appId are used.
+   Access is controlled by firestore.rules + Anonymous Auth. rooms/{CODE}/results/current is readable by code. */
+var SS_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBxXZ-OuYOYHf-QDnH9k0Gr28bnI5t0T-w",
+  authDomain: "spectre-scoring-5ddda.firebaseapp.com",
+  projectId: "spectre-scoring-5ddda",
+  appId: "1:318620464890:web:568f4a9f1ed9408f1afb43"
+};
+var SS_FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+/* ========================================================== */
+
+var SS_TESTING = window.SS_TEST === true && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+var CACHE_PREFIX = "spectreLive.v1.";
+var DARK_KEY = "spectreLive.dark";
+var PII_KEY = /^(idno|idnum|idnumber|id_?number|said|rsaid|identity|identitynumber|passport|cell|cellno|cellphone|mobile|phone|tel|telephone|contact|contactno|email|e-?mail|member|memberno|membernumber|membership)$/i;
+var PII_HEAD = /^(member|e-?mail|id|id number|id no|cell|cellphone|phone|mobile|tel)$/i;
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function cleanCode(c){ c = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return /^[A-Z0-9]{6,8}$/.test(c) ? c : ""; }
+function parseRoomCode(search){
+  var q = search == null ? location.search : String(search);
+  if(q.charAt(0) === "?") q = q.slice(1);
+  var P = new URLSearchParams(q);
+  return cleanCode(P.get("m") || P.get("code") || "");
+}
+function hhmm(iso){ var d = new Date(iso); return isNaN(d) ? "" : ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+function cacheKey(code){ return CACHE_PREFIX + code; }
+function readCache(code){
+  try{ var x = JSON.parse(localStorage.getItem(cacheKey(code)) || "null"); return x && x.code === code ? x : null; }catch(e){ return null; }
+}
+function writeCache(code, doc){
+  try{
+    localStorage.setItem(cacheKey(code), JSON.stringify({
+      code: code, v: doc && doc.v || 1, hidden: !!(doc && doc.hidden), publishedAt: doc && doc.publishedAt || "",
+      matchName: doc && doc.matchName || "", data: doc && !doc.hidden ? String(doc.data || "") : "", cachedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+}
+function scrubText(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "");
+  s = s.replace(/\b\d{13}\b/g, "");
+  s = s.replace(/(?:\+27|0)[\s-]?\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/g, "");
+  s = s.replace(/\b(?:member|swpc)\s*[#:]?\s*[A-Z0-9-]{3,}\b/gi, "");
+  return s.replace(/\s{2,}/g, " ").trim();
+}
+function scrubValue(v){
+  if(v == null) return "";
+  if(typeof v === "number" || typeof v === "boolean") return String(v);
+  if(typeof v === "string") return scrubText(v);
+  return "";
+}
+function keepHeader(h){ return !PII_HEAD.test(String(h || "").trim()); }
+function scrubTable(t){
+  t = t && typeof t === "object" ? t : {};
+  var h = Array.isArray(t.h) ? t.h.map(function(x){ return String(x == null ? "" : x); }) : [];
+  var keep = h.map(keepHeader);
+  var headers = h.filter(function(_, i){ return keep[i]; }).map(scrubText);
+  var rows = Array.isArray(t.r) ? t.r.map(function(row){
+    row = Array.isArray(row) ? row : [];
+    return headers.map(function(_, j){
+      var src = 0, k;
+      for(k = 0; k < keep.length; k++){ if(!keep[k]) continue; if(src === j) return scrubValue(row[k]); src++; }
+      return "";
+    });
+  }) : [];
+  return { t: scrubText(t.t || ""), s: scrubText(t.s || ""), h: headers, r: rows };
+}
+function scrubSnapshot(raw){
+  var snap = raw;
+  if(typeof raw === "string"){ try{ snap = JSON.parse(raw); }catch(e){ return null; } }
+  if(!snap || typeof snap !== "object") return null;
+  var match = snap.match && typeof snap.match === "object" ? snap.match : {};
+  var out = {
+    match: { name: scrubText(match.name || ""), date: scrubText(match.date || ""), venue: scrubText(match.venue || "") },
+    tables: Array.isArray(snap.tables) ? snap.tables.map(scrubTable) : []
+  };
+  return out;
+}
+function tableKind(t){
+  var n = String(t && t.t || "");
+  if(/^stage\s+\d+/i.test(n)) return "stage";
+  if(/class/i.test(n)) return "class";
+  return "overall";
+}
+function groupTables(tables){
+  var g = { overall: [], class: [], stage: [] };
+  (tables || []).forEach(function(t){ g[tableKind(t)].push(t); });
+  return g;
+}
+function darkPref(){
+  try{ var v = localStorage.getItem(DARK_KEY); if(v === "1" || v === "0") return v === "1"; }catch(e){}
+  try{ var p = JSON.parse(localStorage.getItem("spectreScoring.prefs") || "{}"); if(p && typeof p.dark === "boolean") return p.dark; }catch(e){}
+  return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function applyDark(on){
+  document.body.classList.toggle("dark", !!on);
+  var b = document.getElementById("darkB"); if(b) b.textContent = on ? "Light" : "Dark";
+  try{ localStorage.setItem(DARK_KEY, on ? "1" : "0"); }catch(e){}
+}
+
+var STATE = {
+  code: "", tab: "overall", sub: 0, doc: null, snap: null, cached: false, cachedAt: "",
+  status: "idle", err: "", unsub: null, watching: false
+};
+var app = document.getElementById("app");
+
+function paintGate(msg){
+  app.innerHTML = '<div class="card"><h1>Live leaderboard</h1>' +
+    (msg ? '<div class="msg bad">' + esc(msg) + '</div>' : "") +
+    '<p class="muted">Enter the 6-character match code from the main phone, or scan the live leaderboard QR.</p>' +
+    '<label for="codeI">Match code</label><input id="codeI" maxlength="8" autocapitalize="characters" placeholder="e.g. K7M2QX" value="">' +
+    '<button type="button" class="primary wide" id="codeGo" style="margin-top:10px">Open leaderboard</button></div>';
+  var go = function(){
+    var c = cleanCode(document.getElementById("codeI").value);
+    if(!c){ paintGate("A match code has 6 to 8 letters or digits."); return; }
+    var u = new URL(location.href); u.searchParams.set("m", c); history.replaceState(null, "", u.pathname + u.search);
+    start(c);
+  };
+  document.getElementById("codeGo").onclick = go;
+  document.getElementById("codeI").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); go(); } });
+}
+
+function statusLine(){
+  if(STATE.cached){
+    var when = hhmm(STATE.cachedAt) || hhmm(STATE.doc && STATE.doc.publishedAt);
+    return '<div class="msg warn" id="cacheNote"><b>Cached</b> · last updated ' + esc(when || "unknown") + (navigator.onLine === false ? " · no signal" : " · waiting for a live update") + "</div>";
+  }
+  if(STATE.status === "connecting") return '<div class="msg info" id="liveNote">Connecting…</div>';
+  if(STATE.status === "error") return '<div class="msg warn" id="liveNote">' + esc(STATE.err || "Could not reach the live board. Showing the last copy if this phone has one.") + "</div>";
+  if(STATE.status === "live") return '<div class="msg ok" id="liveNote">Live · updates as the main phone publishes</div>';
+  return "";
+}
+
+function colIndex(h, names){
+  var i, n;
+  for(i = 0; i < h.length; i++){ n = String(h[i] || "").toLowerCase(); if(names.indexOf(n) >= 0) return i; }
+  return -1;
+}
+function renderTable(t){
+  if(!t) return '<div class="msg info">No table published.</div>';
+  var h = '<div class="small muted meta">' + esc(t.s || t.t) + '</div>';
+  var iPlace = colIndex(t.h, ["#"]), iName = colIndex(t.h, ["shooter"]), iClass = colIndex(t.h, ["class"]);
+  var iTotal = colIndex(t.h, ["total"]), iScore = colIndex(t.h, ["score"]), iTime = colIndex(t.h, ["time (s)", "time"]);
+  var compact = iName >= 0 && (iTotal >= 0 || iScore >= 0);
+  if(compact){
+    h += '<div class="scroll"><table class="board"><tr><th class="n">#</th><th>Shooter</th><th class="n">' + esc(iTotal >= 0 ? "Total" : "Score") + "</th></tr>";
+    if(!t.r.length) h += '<tr><td colspan="3">No scores yet.</td></tr>';
+    else t.r.forEach(function(r){
+      var un = !(iPlace >= 0 ? r[iPlace] : r[0]);
+      var stages = [];
+      t.h.forEach(function(name, i){
+        if(i === iPlace || i === iName || i === iClass || i === iTotal || i === iScore || i === iTime) return;
+        if(!String(name || "").trim() || !String(r[i] || "").trim()) return;
+        stages.push(esc(name) + " " + esc(r[i]));
+      });
+      if(iTime >= 0 && r[iTime]) stages.unshift("Time " + esc(r[iTime]));
+      var note = "";
+      t.h.forEach(function(name, i){ if(!String(name || "").trim() && r[i]) note = r[i]; });
+      h += '<tr' + (un ? ' class="un"' : "") + '><td class="pl">' + esc((iPlace >= 0 ? r[iPlace] : "") || "–") + '</td><td class="who"><b>' +
+        esc(r[iName] || "") + "</b>" + (iClass >= 0 && r[iClass] ? '<span class="small muted">' + esc(r[iClass]) + "</span>" : "") +
+        (stages.length ? '<span class="stg">' + stages.join(" · ") + "</span>" : "") +
+        (note ? '<span class="stg">' + esc(note) + "</span>" : "") +
+        '</td><td class="n"><b>' + esc((iTotal >= 0 ? r[iTotal] : r[iScore]) || (un ? "not ranked" : "")) + "</b></td></tr>";
+    });
+    return h + "</table></div>";
+  }
+  h += '<div class="scroll"><table class="board"><tr>' +
+    t.h.map(function(c, i){ return '<th' + (i === 0 || i > 2 ? ' class="n"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
+  if(!t.r.length) h += '<tr><td colspan="' + Math.max(1, t.h.length) + '">No scores yet.</td></tr>';
+  else t.r.forEach(function(r){
+    var un = !r[0];
+    h += '<tr' + (un ? ' class="un"' : "") + ">" + r.map(function(c, i){
+      return '<td' + (i === 0 ? ' class="pl"' : i > 2 ? ' class="n"' : "") + ">" + esc(c) + "</td>";
+    }).join("") + "</tr>";
+  });
+  return h + "</table></div>";
+}
+
+function paintBoard(){
+  var d = STATE.doc, snap = STATE.snap;
+  var name = (snap && snap.match && snap.match.name) || (d && d.matchName) || "Match";
+  var stamp = d && d.publishedAt ? hhmm(d.publishedAt) : "";
+  var h = '<div class="card"><h1>' + esc(name) + '</h1><div class="small muted">Room <b>' + esc(STATE.code) + "</b>";
+  if(snap && snap.match && snap.match.date) h += " · " + esc(snap.match.date);
+  if(snap && snap.match && snap.match.venue) h += " · " + esc(snap.match.venue);
+  h += "</div>";
+  if(stamp) h += '<div class="stamp" id="pubStamp"><b>Published ' + esc(stamp) + "</b></div>";
+  h += statusLine();
+
+  if(!d){
+    h += '<div class="msg info" id="unpubNote">Results are not published yet. This board updates by itself when the main phone publishes.</div></div>';
+    app.innerHTML = h; return;
+  }
+  if(d.hidden || !d.data){
+    h += '<div class="msg warn" id="hiddenNote">Results are hidden. The main phone has unpublished the live leaderboard.</div></div>';
+    app.innerHTML = h; return;
+  }
+  if(!snap){
+    h += '<div class="msg bad">Published results could not be read.</div></div>';
+    app.innerHTML = h; return;
+  }
+
+  var g = groupTables(snap.tables);
+  if(["overall", "class", "stage"].indexOf(STATE.tab) < 0) STATE.tab = "overall";
+  h += '<div class="tabs" id="mainTabs">' +
+    '<button type="button" data-tab="overall" class="' + (STATE.tab === "overall" ? "on" : "") + '">Overall</button>' +
+    '<button type="button" data-tab="class" class="' + (STATE.tab === "class" ? "on" : "") + '">Class</button>' +
+    '<button type="button" data-tab="stage" class="' + (STATE.tab === "stage" ? "on" : "") + '">Stage</button></div>';
+
+  var list = g[STATE.tab] || [];
+  if(STATE.sub >= list.length) STATE.sub = 0;
+  if(STATE.tab === "class" && !list.length){
+    h += '<div class="msg info" id="noClass">No class rankings in this snapshot. Class rankings are published only for classes with three or more ranked competitors.</div>';
+  } else if(STATE.tab === "stage" && !list.length){
+    h += '<div class="msg info">No stage tables in this snapshot.</div>';
+  } else {
+    if(list.length > 1){
+      h += '<div class="subtabs" id="subTabs">' + list.map(function(t, i){
+        return '<button type="button" data-sub="' + i + '" class="' + (i === STATE.sub ? "on" : "") + '">' + esc(t.t || ("Table " + (i + 1))) + "</button>";
+      }).join("") + "</div>";
+    }
+    h += '<div id="boardTable">' + renderTable(list[STATE.sub] || list[0]) + "</div>";
+  }
+  h += "</div>";
+  app.innerHTML = h;
+  var tabs = document.getElementById("mainTabs");
+  if(tabs) tabs.onclick = function(e){ var b = e.target.closest("button"); if(!b || !b.dataset.tab) return; STATE.tab = b.dataset.tab; STATE.sub = 0; paintBoard(); };
+  var sub = document.getElementById("subTabs");
+  if(sub) sub.onclick = function(e){ var b = e.target.closest("button"); if(!b || b.dataset.sub == null) return; STATE.sub = +b.dataset.sub; paintBoard(); };
+}
+
+function applyDoc(doc, fromCache){
+  STATE.doc = doc || null;
+  STATE.cached = !!fromCache;
+  if(!fromCache && navigator.onLine !== false){ writeCache(STATE.code, doc || { v: 1, hidden: false, publishedAt: "", matchName: "", data: "" }); STATE.cachedAt = new Date().toISOString(); }
+  else if(fromCache && doc){ STATE.cachedAt = doc.cachedAt || doc.publishedAt || ""; }
+  STATE.snap = doc && !doc.hidden && doc.data ? scrubSnapshot(doc.data) : null;
+  if(doc && !doc.hidden && doc.data && !STATE.snap) STATE.err = "Published results could not be read.";
+  paintBoard();
+}
+
+function applyCacheFirst(){
+  var c = readCache(STATE.code);
+  if(!c) return false;
+  applyDoc({ v: c.v, hidden: c.hidden, publishedAt: c.publishedAt, matchName: c.matchName, data: c.data, cachedAt: c.cachedAt }, true);
+  return true;
+}
+
+function stopWatch(){
+  if(STATE.unsub){ try{ STATE.unsub(); }catch(e){} STATE.unsub = null; }
+  STATE.watching = false;
+}
+
+function fakeTransport(){
+  var fake = window.SS_LIVE_FAKE || {};
+  return {
+    signIn: function(){ return Promise.resolve("test-anon"); },
+    getResults: function(code){ return Promise.resolve((fake.results && fake.results[code]) || null); },
+    watchResults: function(code, cb, onErr){
+      fake._cb = cb; fake._err = onErr; fake._code = code;
+      cb((fake.results && fake.results[code]) || null);
+      return function(){ fake._cb = null; };
+    }
+  };
+}
+
+function loadFirebase(){
+  if(SS_TESTING && window.SS_LIVE_TRANSPORT) return Promise.resolve(window.SS_LIVE_TRANSPORT);
+  if(SS_TESTING && window.SS_LIVE_FAKE) return Promise.resolve(fakeTransport());
+  if(window.SS_LIVE_TRANSPORT) return Promise.resolve(window.SS_LIVE_TRANSPORT);
+  var cfg = window.SS_FIREBASE_TEST || SS_FIREBASE_CONFIG, base = SS_FIREBASE_SDK;
+  return Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]).then(function(m){
+    var A = m[0], Au = m[1], F = m[2], app0 = A.initializeApp(cfg), auth = Au.getAuth(app0), db = F.getFirestore(app0);
+    if(cfg.emulator){ Au.connectAuthEmulator(auth, "http://" + cfg.emulator + ":9099", { disableWarnings: true }); F.connectFirestoreEmulator(db, cfg.emulator, 8085); }
+    return {
+      signIn: function(){ return (auth.authStateReady ? auth.authStateReady() : Promise.resolve()).then(function(){ return auth.currentUser ? auth.currentUser.uid : Au.signInAnonymously(auth).then(function(c){ return c.user.uid; }); }); },
+      getResults: function(code){ return F.getDoc(F.doc(db, "rooms", code, "results", "current")).then(function(d){ return d.exists() ? d.data() : null; }); },
+      watchResults: function(code, cb, onErr){ return F.onSnapshot(F.doc(db, "rooms", code, "results", "current"), function(d){ cb(d.exists() ? d.data() : null); }, onErr); }
+    };
+  });
+}
+
+function startWatch(){
+  if(!STATE.code) return Promise.resolve();
+  STATE.status = STATE.doc ? STATE.status : "connecting";
+  if(!STATE.doc) paintBoard();
+  return loadFirebase().then(function(t){
+    return t.signIn().then(function(){
+      stopWatch();
+      STATE.watching = true;
+      STATE.unsub = t.watchResults(STATE.code, function(doc){
+        STATE.status = navigator.onLine === false ? "offline" : "live";
+        STATE.err = "";
+        /* a missing doc while offline is a dropped signal, not an unpublish – keep the last cached board */
+        if(!doc && navigator.onLine === false && applyCacheFirst()) return;
+        applyDoc(doc, false);
+      }, function(e){
+        STATE.status = "error";
+        STATE.err = navigator.onLine === false ? "No signal – showing the last cached board." : ("Live updates paused: " + (e && e.message || e));
+        if(!applyCacheFirst()) paintBoard();
+        else { STATE.cached = true; paintBoard(); }
+      });
+    });
+  }).catch(function(e){
+    STATE.status = "error";
+    STATE.err = navigator.onLine === false ? "No signal – showing the last cached board." : ("Could not connect (" + (e && e.message || e) + ").");
+    if(!applyCacheFirst()) paintBoard();
+  });
+  if(navigator.onLine === false) applyCacheFirst();
+}
+
+function refresh(){
+  if(!STATE.code) return;
+  if(navigator.onLine === false){
+    STATE.status = "offline";
+    if(!applyCacheFirst()){ STATE.err = "No signal and no cached results on this phone."; paintBoard(); }
+    return;
+  }
+  startWatch();
+}
+
+function start(code){
+  STATE.code = code; STATE.tab = "overall"; STATE.sub = 0; STATE.doc = null; STATE.snap = null; STATE.cached = false; STATE.err = "";
+  applyCacheFirst();
+  if(navigator.onLine === false){
+    STATE.status = "offline";
+    if(!readCache(code)){
+      app.innerHTML = '<div class="card"><h1>Live leaderboard</h1><div class="msg warn" id="cacheNote">No signal and no cached results for room ' + esc(code) + " on this phone.</div></div>";
+    }
+    return;
+  }
+  startWatch();
+}
+
+applyDark(darkPref());
+document.getElementById("darkB").onclick = function(){ applyDark(!document.body.classList.contains("dark")); };
+
+window.SSLIVE = {
+  parseRoomCode: parseRoomCode, cleanCode: cleanCode, scrubSnapshot: scrubSnapshot, groupTables: groupTables,
+  hhmm: hhmm, cacheKey: cacheKey, readCache: readCache, writeCache: writeCache,
+  get state(){ return STATE; }, refresh: refresh, start: start, paint: paintBoard,
+  pushFake: function(code, doc){
+    if(!window.SS_LIVE_FAKE) window.SS_LIVE_FAKE = { results: {} };
+    window.SS_LIVE_FAKE.results = window.SS_LIVE_FAKE.results || {};
+    window.SS_LIVE_FAKE.results[code] = doc;
+    if(window.SS_LIVE_FAKE._cb && window.SS_LIVE_FAKE._code === code) window.SS_LIVE_FAKE._cb(doc);
+  }
+};
+
+(function boot(){
+  var raw = new URLSearchParams(location.search).get("m");
+  if(raw == null || String(raw).trim() === ""){ paintGate(""); return; }
+  var code = parseRoomCode(location.search);
+  if(!code){ paintGate("That match code is not valid. A match code has 6 to 8 letters or digits."); return; }
+  start(code);
+})();
+
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") refresh(); });
+window.addEventListener("online", refresh);
+window.addEventListener("offline", function(){
+  STATE.status = "offline";
+  if(STATE.code) applyCacheFirst() || paintBoard();
+});
+if("serviceWorker" in navigator && location.protocol !== "file:"){
+  navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(function(){});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "code": "K7M2QX",
+  "publishedAt": "2026-12-22T10:15:00.000Z",
+  "matchName": "December Club Shoot",
+  "hidden": false,
+  "data": {
+    "match": { "name": "December Club Shoot", "date": "2026-12-22", "venue": "SWPC", "note": "Call 0821234567 or alex@example.test" },
+    "notes": [{ "stage": 1, "title": "Stage 1", "shooter": "Alex Example", "text": "ID 8001015009087 member M-999" }],
+    "tables": [
+      {
+        "t": "Overall",
+        "s": "Overall – open ranking (all competitors) · Total of stage scores (time + penalties) – lowest wins",
+        "h": ["#", "Shooter", "Class", "S1", "S2", "Total", "", "Member", "Email"],
+        "r": [
+          ["1", "Alex Example", "SSP minor", "20.00", "80.00", "100.00 s", "", "M-999", "alex@example.test"],
+          ["2", "Blair Sample", "SCP minor", "25.00", "95.00", "120.00 s", "", "M-111", "blair@example.test"],
+          ["", "Casey Fixture", "SSP minor", "–", "–", "", "DNF", "M-222", "casey@example.test"]
+        ]
+      },
+      {
+        "t": "Class rankings",
+        "s": "Class rankings – classes with 3 or more ranked competitors (§4.7.3)",
+        "h": ["#", "Shooter", "Class", "S1", "S2", "Total", ""],
+        "r": [
+          ["1", "Alex Example", "SSP minor", "20.00", "80.00", "100.00 s", ""],
+          ["2", "Dana Placeholder", "SSP minor", "22.00", "84.00", "106.00 s", ""],
+          ["3", "Eden Sample", "SSP minor", "24.00", "88.00", "112.00 s", ""]
+        ]
+      },
+      {
+        "t": "Stage 1",
+        "s": "Stage 1 – Bay 1 · open ranking",
+        "h": ["#", "Shooter", "Class", "Time (s)", "Score", ""],
+        "r": [
+          ["1", "Alex Example", "SSP minor", "18.20", "20.00", ""],
+          ["2", "Blair Sample", "SCP minor", "21.00", "25.00", ""]
+        ]
+      },
+      {
+        "t": "Stage 2",
+        "s": "Stage 2 – Bay 2 · open ranking",
+        "h": ["#", "Shooter", "Class", "Time (s)", "Score", ""],
+        "r": [
+          ["1", "Alex Example", "SSP minor", "70.00", "80.00", ""],
+          ["2", "Blair Sample", "SCP minor", "88.00", "95.00", ""]
+        ]
+      }
+    ]
+  }
+}

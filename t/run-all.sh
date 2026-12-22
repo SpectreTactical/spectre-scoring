@@ -8,3 +8,4 @@ fi
 node t/test-qualifier.js
 node t/test-history.js
 node t/test-stagedef.js
+node t/test-live.js
