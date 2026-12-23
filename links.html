@@ -1,40 +1,104 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark">
 <title>Spectre Tactical Shooting – Links</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-@font-face{font-family:BC;src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-display:swap}
-@font-face{font-family:B;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-display:swap}
-:root{--navy:#14284b;--gold:#c9971f;--bg:#eef1f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1b2433;font-family:B,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:22px 16px;text-align:center}
-header img{width:72px;height:72px;border-radius:14px;display:block;margin:0 auto 10px}
-h1{font-family:BC,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0;font-size:1.6rem}
-header p{margin:4px 0 0;color:#d9c48f;font-size:.95rem}
-main{max-width:560px;margin:0 auto;padding:18px 14px 30px}
-a.l{display:flex;align-items:center;gap:14px;background:#fff;border-left:6px solid var(--gold);border-radius:10px;padding:14px 16px;margin:0 0 12px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(20,40,75,.15)}
-a.l:active,a.l:hover{background:#fbf7ec}
-.i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:BC,sans-serif;font-size:1.1rem}
-.t b{display:block;font-family:BC,sans-serif;font-size:1.2rem;color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
-.t span{font-size:.9rem;color:#556}
-footer{text-align:center;color:#778;font-size:.8rem;padding:0 14px 24px}
-</style></head><body>
-<header><img src="icons/icon-192.png" alt="Spectre Tactical"><h1>Spectre Tactical Shooting</h1><p>Club shoot links</p></header>
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/Barlow-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --bg:#070b14; --card:#121a2b; --card2:#172033; --line:#2a3650;
+  --text:#eef2f8; --muted:#b7c0d0; --navy:#14284b; --gold:#d6a92a; --gold2:#f0d48a;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 var(--body);min-height:100vh}
+a{color:inherit}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:calc(18px + var(--safe-t)) 16px 16px;text-align:center}
+header img{width:64px;height:64px;border-radius:14px;display:block;margin:0 auto 8px}
+h1{font-family:var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:0;font-size:1.45rem;font-weight:800}
+header p{margin:4px 0 0;color:var(--gold2);font-size:.92rem}
+main{max-width:560px;margin:0 auto;padding:16px 14px calc(20px + var(--safe-b))}
+.sec{margin:0 0 18px}
+.sec h2,.orgs>summary{font-family:var(--cond);font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--gold);font-weight:700}
+.list,.guide{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.list .row:first-child{border-top:0}
+.row:hover,.row:focus-visible,.guide-main:hover,.guide-main:focus-visible{background:var(--card2)}
+.row:focus-visible,.guide-main:focus-visible,.pill:focus-visible,.orgs>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.row b,.guide-main b{display:block;font-family:var(--cond);font-size:1.18rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+.row span,.guide-main span{display:block;margin-top:2px;color:var(--muted);font-size:.88rem}
+.chev{margin-left:auto;flex:none;color:var(--gold);font-size:1.35rem;line-height:1}
+.guide{margin:0 0 10px}
+.guide-main{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px 8px;text-decoration:none;color:inherit}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 16px;border-radius:999px;border:1.5px solid #3d5278;background:#0e1830;color:var(--gold2);text-decoration:none;font:700 .86rem/1 var(--body);letter-spacing:.02em}
+.pill:hover,.pill:active{background:#1b2a44;border-color:var(--gold)}
+.orgs{background:transparent;border:0;margin:0}
+.orgs>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--gold)}
+.orgs>summary::-webkit-details-marker{display:none}
+.orgs>summary::after{content:"Show";font-family:var(--body);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.orgs[open]>summary::after{content:"Hide"}
+.orgs[open]>summary{margin-bottom:8px}
+footer{text-align:center;color:#8b97ab;font-size:.8rem;padding:0 14px calc(22px + var(--safe-b))}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="Spectre Tactical">
+  <h1>Spectre Tactical Shooting</h1>
+  <p>Club shoot links</p>
+</header>
 <main>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/"><div class="i">1</div><div class="t"><b>Scoring app</b><span>Score a match on the phone (works offline)</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/register.html"><div class="i">2</div><div class="t"><b>Shooter registration</b><span>Register for a club shoot</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/live.html"><div class="i">3</div><div class="t"><b>Live leaderboard</b><span>Match-day results – scan the QR on the main phone or enter the room code</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/archive.html"><div class="i">4</div><div class="t"><b>Results archive</b><span>Published results, packs and score sheets</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/history.html"><div class="i">5</div><div class="t"><b>My score history</b><span>Your club-shoot trend, qualifiers and private practice log</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/verify.html"><div class="i">6</div><div class="t"><b>Verify a score sheet</b><span>Check a printed sheet against the record</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-stage-designer/"><div class="i">7</div><div class="t"><b>Stage Designer</b><span>Design stages and export them to the scoring app</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/spectre-starter-kit-2027.pdf"><div class="i">8</div><div class="t"><b>Starter Kit 2027 (PDF)</b><span>4-page Dark Mode Screen Edition for newcomers and match-day lookups</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/starter-kit.html"><div class="i">9</div><div class="t"><b>Starter Kit 2027 – Read online (Dark Mode)</b><span>4-page quick-start for newcomers and match-day lookups</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/spectre-rules-2027-screen.pdf"><div class="i">10</div><div class="t"><b>Rules 2027 – Screen Read Version (PDF)</b><span>Third Edition for phone and screen viewing</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/spectre-rules-2027.pdf"><div class="i">11</div><div class="t"><b>Rules 2027 – Print Version (PDF)</b><span>Third Edition print rule book</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-scoring/rules.html"><div class="i">12</div><div class="t"><b>Rules 2027 – Read online (Dark Mode)</b><span>Complete Third Edition rulebook with search and contents</span></div></a>
-<a class="l" href="https://spectretactical.github.io/spectre-qualifier/"><div class="i">13</div><div class="t"><b>Qualifier app</b><span>Score a qualification course, like the Air Marshal TPC</span></div></a>
+  <section class="sec" aria-labelledby="match-day">
+    <h2 id="match-day">Match Day &amp; Members</h2>
+    <div class="list">
+      <a class="row" href="register.html"><div><b>Shooter registration</b><span>Register for a club shoot</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="live.html"><div><b>Live leaderboard</b><span>Match-day results</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="archive.html"><div><b>Results archive</b><span>Published results, packs and score sheets</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="history.html"><div><b>My score history</b><span>Your club-shoot trend, qualifiers and practice log</span></div><span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="rules-guides">
+    <h2 id="rules-guides">Rules &amp; Guides</h2>
+    <article class="guide">
+      <a class="guide-main" href="starter-kit.html"><div><b>Starter Kit 2027</b><span>Read online</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <div class="pills">
+        <a class="pill" href="spectre-starter-kit-2027.pdf" download="spectre-starter-kit-2027.pdf">PDF</a>
+      </div>
+    </article>
+    <article class="guide">
+      <a class="guide-main" href="rules.html"><div><b>Rules 2027</b><span>Read online</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <div class="pills">
+        <a class="pill" href="spectre-rules-2027-screen.pdf" download="spectre-rules-2027-screen.pdf">Screen PDF</a>
+        <a class="pill" href="spectre-rules-2027.pdf" download="spectre-rules-2027.pdf">Print PDF</a>
+      </div>
+    </article>
+  </section>
+
+  <details class="orgs">
+    <summary>Organisers &amp; ROs</summary>
+    <div class="list">
+      <a class="row" href="https://spectretactical.github.io/spectre-scoring/" rel="noopener"><div><b>Scoring app</b><span>Score a match on the phone, works offline</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="https://spectretactical.github.io/spectre-qualifier/" rel="noopener"><div><b>Qualifier app</b><span>Qualification course scoring</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="https://spectretactical.github.io/spectre-stage-designer/" rel="noopener"><div><b>Stage Designer</b><span>Design stages and export them to the scoring app</span></div><span class="chev" aria-hidden="true">›</span></a>
+      <a class="row" href="verify.html"><div><b>Verify a score sheet</b><span>Check a printed sheet against the record</span></div><span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </details>
 </main>
 <footer>No tracking, no cookies.</footer>
-</body></html>
+</body>
+</html>
